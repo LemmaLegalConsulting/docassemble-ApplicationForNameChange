@@ -3,8 +3,9 @@ generic object: ALIndividual
 id: child applicant authority
 question: What is your legal relationship to ${ x.name.full() }?
 subquestion: |
-  Answer for the adult named as the primary applicant. We check each child separately.
-  Living with or caring for a child does not by itself tell us which court forms fit.
+  Answer about your own relationship to this child. We ask about each child separately.
+  A legal parent is someone the law recognizes as the child's parent.
+  Caring for a child does not always make you their legal parent.
 fields:
   - Your relationship: x.name_change_parent_role
     input type: radio
@@ -18,25 +19,29 @@ fields:
 ---
 generic object: ALIndividual
 id: child parentage basis
-question: What establishes that you are ${ x.name.full() }'s legal parent?
+question: What record shows that you are ${ x.name.full() }'s legal parent?
 subquestion: |
-  You do not need to upload a document here. Bring the relevant records to your hearing.
-  A parentage or adoption order can establish a legal parent-child relationship.
+  You do not need to upload a document here. Bring the records to your court hearing.
+  A court order about who the parents are, including an adoption order, may show
+  that you are a legal parent.
 fields:
-  - Record establishing parentage: x.name_change_parent_basis
+  - Record showing you are a parent: x.name_change_parent_basis
     input type: radio
     choices:
       - I am named as a parent on this child's birth certificate: birth_certificate
       - A court order establishes that I am this child's legal parent: court_order
-      - I rely on a Recognition of Parentage or another basis: other_basis
+      - A Recognition of Parentage or a different record: other_basis
       - I am not sure: unsure
-  - Is parentage uncertain, or might a court order limit your right to apply?: x.name_change_authority_uncertain
+  - Are you unsure who the legal parents are, or could a court order limit your right to apply?: x.name_change_authority_uncertain
     datatype: yesnoradio
-    help: This is different from another parent disagreeing with the new name. Sole custody does not by itself excuse notice to another legal parent.
+    help: A Recognition of Parentage is a form used to legally recognize a parent. Ask for help if you are unsure what your records or court orders mean. Another parent disagreeing with the new name is a different issue. Even if you have sole custody, the other legal parent may still need to be told about the case.
 ---
 generic object: ALIndividual
 id: child request scope
 question: Check the request for ${ x.name.full() }
+subquestion: |
+  This app can include a child who lives with you and needs only a name change.
+  If the answers show that different forms may be needed, we will explain where to get help.
 fields:
   - Has this child lived in Minnesota for at least 6 months?: x.name_change_resident_six_months
     datatype: yesnoradio
@@ -47,15 +52,17 @@ fields:
     choices:
       - Only a legal name change: name_only
       - A birth-record change as well: birth_record
-      - Another kind of court relief: other_relief
+      - Another change that needs a judge's approval: other_relief
       - I am not sure: unsure
 ---
 generic object: ALIndividual
 id: child other legal parent
 question: What is the other-parent situation for ${ x.name.full() }?
 subquestion: |
-  Notice is about legal parentage, not just custody or whether another parent agrees.
-  A name missing from a birth certificate does not always mean notice can be omitted.
+  The other legal parent may need to be told about the name change case and hearing.
+  This is called giving notice. It can be required even if you have sole custody
+  or the other parent agrees with the new name.
+  A parent may need notice even if their name is not on the birth certificate.
 fields:
   - Other-parent situation: x.name_change_other_parent_status
     input type: radio
@@ -72,7 +79,8 @@ generic object: ALIndividual
 id: child shared other parent
 question: Is ${ parents_nonapplicant_name_first } ${ parents_nonapplicant_name_last } the other parent of ${ x.name.full() }?
 subquestion: |
-  This packet currently supports one shared non-applicant parent.
+  This app can prepare the forms when the children have the same other parent
+  who is not applying with you.
   Choose No if a different person must receive notice for this child.
 fields:
   - This is the other parent for this child: x.name_change_shared_parent_confirmed
@@ -109,7 +117,14 @@ id: county parent notice method
 question: How did the court tell you to notify the other parent?
 subquestion: |
   Ask court administration in ${ district_court_county } County which method to use.
-  You are responsible for arranging notice and providing the required proof.
+  Court administration means the staff at the court where you will file.
+  Personal service means someone delivers the papers by hand under the court's rules.
+  Certified mail is a Postal Service option that gives you a mailing record;
+  a return receipt is a record of delivery.
+
+  **The app does not send or deliver the papers.** You must arrange delivery and
+  give the court proof. If the court requires certified mail, ask staff for the
+  correct proof-of-mailing form. This app does not prepare that form.
 fields:
   - Method confirmed by court administration: parent_service_method
     input type: radio
@@ -124,44 +139,62 @@ question: Get guidance for ${ parent_child_referral_child.name.full() }'s reques
 subquestion: |
   % if parent_child_referral_kind == 'authority':
   A parent, legal guardian, or next of kin may be able to apply for a child.
-  This version prepares the combined parent-and-child packet only when the primary
-  applicant is the child's legal parent. Ask which forms fit your relationship.
+  This app prepares forms for an adult and child together only when the adult
+  is the child's legal parent. Ask court staff or a Self-Help Center which forms
+  you need for your relationship to this child.
   You do not necessarily need guardianship to apply as next of kin.
   % elif parent_child_referral_kind == 'parentage_review':
-  A Recognition of Parentage or other record may establish parentage. Ask the court
-  or a lawyer to review the records and any orders affecting your authority.
-  This interview cannot decide an uncertain parentage question.
+  A Recognition of Parentage or other record may show who the legal parents are.
+  Ask a Self-Help Center or a lawyer to review your records and any court orders.
+  This app cannot decide who the child's legal parents are.
   % elif parent_child_referral_kind == 'residence':
-  This packet cannot make its shared-address and 6-month residency statements for
-  this child based on your answers. Ask how to handle this child's residence.
+  The forms this app prepares say the child lives with you and has lived in
+  Minnesota for at least 6 months. Your answers do not match both statements.
+  Ask court staff or a Self-Help Center which forms to use for this child.
   % elif parent_child_referral_kind == 'relief':
-  This version prepares only legal name changes for included children. Ask which
-  forms are needed for birth-record changes or other relief for this child.
+  This app prepares only name changes for children applying with an adult.
+  Ask a Self-Help Center which forms you need to change this child's birth record
+  or ask the judge for something else.
   % elif parent_child_referral_kind == 'mixed_birth_record':
-  You requested birth-record relief for an adult and name changes only for children.
-  Ask the court which packet should cover this combination before including the children.
+  You asked to change an adult's birth record and the children's names.
+  Ask a Self-Help Center which forms to use for these requests together
+  before including the children's requests here.
   % elif parent_child_referral_kind == 'notice_method':
-  Ask court administration how to give notice to the other parent. Confirm the method
-  before continuing. This packet supports personal service or certified mail as
-  directed by the court. It does not include a mailing affidavit.
+  Ask court staff how to tell the other parent about the case and hearing.
+  You need their instructions before continuing. This app supports delivery by hand
+  or certified mail when the court says to use that method. For mailing, ask staff
+  for the form used to prove that you mailed the papers. This app does not prepare it.
   % elif parent_child_referral_kind == 'notice_exception':
-  At least one parentage fact does not support omitting notice under these instructions.
-  Ask the court who must receive notice. The application must not describe a known
-  person as unknown, or omit an established legal parent.
+  Your answers do not show that you can skip telling the other parent about the case.
+  Ask court staff or a Self-Help Center who needs to be told. If you know who the
+  other parent is, do not list that person as unknown.
   % elif parent_child_referral_kind == 'notice_exception_county':
-  Ask court administration to confirm whether notice may be omitted for these children.
-  The interview does not apply another district's exception automatically in your county.
+  Ask court staff whether you can apply without telling another parent about the case.
+  Do not assume instructions from a different county apply where you will file.
   % else:
-  Ask court administration or a lawyer who must receive notice and how to give it.
-  This version cannot prepare the child's packet for different parent groups,
-  a joining parent, uncertain parentage, or a special notice situation.
+  Ask court staff, a Self-Help Center, or a lawyer who needs to be told about the case
+  and how to tell them. Your answers show a situation this app cannot prepare forms
+  for, such as children with different other parents, both parents applying,
+  uncertainty about who the legal parents are, or special rules about notice.
   A known person's identity must not be described as unknown on the application.
-  For Hennepin cases with an unknown address, ask about the required signed,
-  notarized search affidavit and any court-ordered alternative notice.
+  For Hennepin cases with an unknown address, ask for the form used to explain
+  how you tried to find the parent, called a search affidavit. You must sign it
+  in front of a notary. Ask what to do next; the judge may require another way
+  to notify the parent. This app does not prepare that form or approve another method.
   % endif
 
-  This referral means the situation needs different paperwork or guidance. It does
+  This means you need help finding the right paperwork or next step. It does
   not mean that the law prevents you from applying.
+
+  **What you can do now:**
+
+  * If an answer is wrong, use an edit button below to correct it.
+  * If your answers are right, contact a Self-Help Center using the link below.
+    Explain what you want to change and why this app stopped. Have the child's
+    birth certificate and any court orders about the child ready.
+  * To finish the adult's forms now, you can leave a child listed as a family member
+    without asking to change that child's name. Use one of the buttons below.
+    You will need separate help with that child's request.
 
   [Court Self-Help Centers](https://mncourts.gov/help-topics/self-help-centers)
   | [LawHelpMN legal help](https://www.lawhelpmn.org/providers-and-clinics)

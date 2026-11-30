@@ -31,7 +31,7 @@ class PacketTemplates(unittest.TestCase):
   text,_=render('Application_for_name_change_next_steps.docx',c)
   self.assertIn('14 days',text);self.assertIn('February 2026',text)
   self.assertIn('included minor signature sheet',text)
-  self.assertIn('mailing affidavit',text);self.assertNotIn('Personal service: Use',text)
+  self.assertIn('mailing affidavit',text);self.assertNotIn('Personal service means delivery by hand',text)
   self.assertIn('court parentage/adoption order',text)
  def test_core_release_and_order(self):
   c=context();text,_=render('criminal_history_releases.docx',c)

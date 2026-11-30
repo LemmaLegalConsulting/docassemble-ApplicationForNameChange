@@ -387,17 +387,24 @@ continue button field: Application_for_name_change_intro
 question: |
   Apply for a Minnesota name change
 subquestion: |
-  This interview prepares the forms an adult needs to ask the court for a name change.
-  You can also include your spouse and up to 5 children under 18.
+  Answer questions about yourself and the name change you want. This app uses your
+  answers to fill out court forms. You do not need to know the form numbers.
 
-  We will prepare the Application for Name Change (NAM102), criminal history releases,
-  and a proposed order. We will add other forms if your answers show you need them.
+  An adult must be asking for a change. You may also be able to include your spouse
+  and up to 5 children under 18. We will ask about each child to check whether this
+  app can prepare their forms.
+
+  At the end, you can download your forms and a list of next steps. **The app does
+  not file the forms, notify anyone, or change your name.** You will need to follow
+  the court's instructions. A judge decides whether to approve your request.
 
   Have this information ready:
 
   * Current names, new names, and birth dates for everyone applying
   * Any criminal history
   * Any land in Minnesota that someone applying owns or has a claim to
+  * If you ask for help paying court fees, information about benefits, income,
+    expenses, and property
 
   ${ collapse_template(name_change_limits_template) }
 
@@ -407,7 +414,11 @@ template: name_change_limits_template
 subject: |
   What this interview cannot do
 content: |
-  * If only children under 18 need a name change, use the [court’s minor packet](https://mncourts.gov/getforms/name-change).
+  * If only children under 18 need a name change, use the [court’s forms for a child's name change](https://mncourts.gov/getforms/name-change/forms-packet-minor-name-change).
+  * To include a child here, you must be their legal parent. If you are a guardian,
+    another relative, or unsure about your legal relationship, we will show you where
+    to get help finding the right forms. This does not mean you cannot ask the court
+    for a name change.
   * If you have more than 5 children, more than 5 felony offenses, or children with different
     other parents, you will need extra forms or help from court administration.
 
@@ -998,13 +1009,21 @@ subquestion: |
   % if parent_service_method_active == 'personal_service':
   * The person who delivers papers to the other parent must fill out the personal-service form.
   % elif parent_service_method_active == 'certified_mail':
-  * Obtain the court's mailing affidavit and keep the actual mailing and delivery records.
+  * Ask court staff for the form used to show that you mailed the papers to the other
+    parent. This app does not prepare that form. Keep the mailing and delivery records.
+    Fill out the proof only after you mail the papers.
+  % if hennepin_packet:
+  * After you get a hearing date, fill in the hearing notice. Send it with a copy
+    of the application by certified mail with return receipt requested, at least
+    14 days before the hearing. Keep copies and receipts for the hearing.
+  % endif
   % endif
   % if hennepin_packet:
   * Read the [current Hennepin supplemental guide (February 2026)](https://mncourts.gov/getforms/name-change/form-nam101-supp-dist-4-fourth-judicial-district-supplemental-name-change-guide).
   % endif
   % if request_fee_waiver:
-  * Keep the fee waiver affidavit separate from your other forms. It is confidential.
+  * Keep the request for help paying court fees separate from your public court forms.
+    It contains private financial information. Follow the fee instructions in your packet.
   % endif
   * Read the next steps and the court instructions in your packet.
 

@@ -285,12 +285,22 @@ fields:
     input type: area
 ---
 id: fee waiver choice
-question: Do you want to ask the court to waive the filing fee?
+question: Do you want to ask for help paying court fees?
 subquestion: |
-  If you cannot afford the fee, the judge may waive all or part of it.
-  Your fee waiver affidavit is confidential.
+  The court charges a fee to start a name change case. If you cannot afford it,
+  you can ask the judge to let you pay less or pay nothing. This is called a fee waiver.
 
-  * If you have a felony conviction, read NAM101 first. It may limit when you can ask.
+  Choose Yes to prepare a request. We will ask about benefits or a free legal-aid
+  lawyer first. Depending on your answers, we may also ask about the people in your
+  household, money you receive, bills, and property. The court decides whether to
+  approve your request; using this app does not guarantee a fee waiver.
+
+  The request contains private financial information. Keep it separate from your
+  public court forms and follow the filing instructions included with it.
+
+  * If you have a felony conviction, read the
+    [court's name change instructions](https://mncourts.gov/getforms/name-change)
+    first. There may be limits on when you can ask for a fee waiver.
   * If you are changing your name because of a divorce or marriage, you may not need to pay.
     Ask court administration.
 fields:
@@ -299,11 +309,14 @@ fields:
 ---
 id: inmate fee waiver guidance
 continue button field: inmate_fee_waiver_help
-question: Fill out the inmate fee waiver form by hand
+question: Complete a separate fee request for someone in a correctional facility
 subquestion: |
-  People in a correctional facility use a different fee waiver form (FEE201).
-  Your packet will include a blank copy. Read its instructions and fill it out before you file.
-  If FEE201 does not fit your situation, ask court administration which form to use.
+  People in a correctional facility use a different form to ask for help paying
+  court fees. Your downloads will include a blank copy called the Inmate's Affidavit
+  to Request Fee Waiver (FEE201). **This app does not fill it out for you.**
+  Read its instructions and complete it, including the required account records
+  and permission to release them, before you file. Ask court staff for help if you
+  are unsure whether this is the right form.
 ---
 id: fee waiver legal services
 question: Do you have a free lawyer from a legal aid or volunteer lawyer program?
@@ -319,6 +332,10 @@ fields:
 ---
 id: fee waiver benefits
 question: Do you receive public assistance?
+subquestion: |
+  Public assistance means help from a government program, such as food, cash,
+  medical, or energy assistance. This helps the court review your request to pay
+  less or no court fees. Choose the programs you receive now.
 fields:
   - Which is true?: fee_public_assistance
     input type: radio
@@ -358,6 +375,9 @@ subquestion: |
   Include wages, unemployment, Social Security, child or spousal support, and any other money you get.
   Use the amount before taxes and other deductions. If your income changes from month to month,
   use your average for the last 6 months.
+  Before deductions means the full amount, before money is taken out for taxes,
+  insurance, or other payments. List where the money comes from, such as a job
+  or Social Security. Enter $0 if you have no income.
 fields:
   - Income sources: fee_income_sources
     input type: area
@@ -375,6 +395,9 @@ fields:
 ---
 id: fee waiver spouse income
 question: What is your spouse’s income?
+subquestion: |
+  Enter the full monthly amount before taxes, insurance, or other payments are taken out.
+  List where the money comes from. Enter $0 if your spouse has no income.
 fields:
   - Total monthly income before deductions: fee_spouse_monthly_income
     datatype: currency
@@ -393,6 +416,10 @@ fields:
 
 id: fee waiver debt and cash
 question: What debt and available money do you have?
+subquestion: |
+  Debt is money you still owe. For the debt amount, leave out car loans and mortgages;
+  we ask about those with your property. Enter cash you have on hand separately
+  from money in bank or credit union accounts. Enter $0 where you have none.
 fields:
   - Debt, not counting car loans or mortgages: fee_debt
     datatype: currency

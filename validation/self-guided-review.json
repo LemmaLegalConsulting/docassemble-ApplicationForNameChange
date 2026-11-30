@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-30",
+  "base_application_commit": "e54bc530c53c782ec174ca5168da76c5106c0cd6",
+  "choices": {
+    "applicant_scope": "Keep supported parent/child cases; refer other situations for the right paperwork.",
+    "parent_notification": "Keep court-specified mailing/search forms separate and explain how to obtain and complete them.",
+    "fee_waiver": "Refine the current questions and instructions."
+  },
+  "source_sha256": {
+    "docassemble/ApplicationForNameChange/data/questions/Application_for_name_change.yml": "04911fc2dd14270f3ac751349e9aeaeb666c9a6841821cb1309c387ec9f049de",
+    "docassemble/ApplicationForNameChange/data/questions/parent_child_eligibility.yml": "d62534b0f684c9d15e942e555e42f5c6ca7dd7d8ca005a78b55174447d5bbcc4",
+    "docassemble/ApplicationForNameChange/data/questions/name_change_packet.yml": "946e131d8752b7e7ed79a19565b00af7edcb9cf437b489c28b38e369c26b29ef",
+    "docassemble/ApplicationForNameChange/data/questions/financial_validation.yml": "aa391f3d85be69197f1e1e6d3dd0f4bd009276058e46a0fb4b8a2285072d9a00",
+    "docassemble/ApplicationForNameChange/data/templates/Application_for_name_change_next_steps.docx": "a91d69548724e6992772d060c1c502f3d41b51f5573bea542f46f2f56c9231d3"
+  },
+  "checks": {
+    "python_template_tests": {
+      "passed": 29,
+      "failed": 0
+    },
+    "navigation_tests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "yaml_checker": {
+      "errors": 0,
+      "warnings": 14,
+      "infos": 43
+    },
+    "visual_layout": {
+      "method": "Strict synthetic template rendering followed by render_docx.py and inspection of every PNG",
+      "examples": {
+        "adult_fees": 1,
+        "hennepin_parent": 2,
+        "correctional_facility": 1
+      },
+      "result": "passed"
+    },
+    "docker": {
+      "status": "passed",
+      "distinct_scenarios": 16,
+      "runs": [
+        {
+          "run": "20261130-112501",
+          "passed": 7,
+          "failed": 2
+        },
+        {
+          "run": "20261130-113055",
+          "passed": 7,
+          "failed": 2
+        },
+        {
+          "run": "20261130-113559",
+          "passed": 2,
+          "failed": 0
+        }
+      ],
+      "latest_results": [
+        {
+          "scenario": "A county notice exception needs court confirmation",
+          "status": "passed",
+          "run": "20261130-113055"
+        },
+        {
+          "scenario": "Adult birth-record-only relief plus child changes needs court guidance",
+          "status": "passed",
+          "run": "20261130-113559"
+        },
+        {
+          "scenario": "Child birth-record relief needs review",
+          "status": "passed",
+          "run": "20261130-113559"
+        },
+        {
+          "scenario": "Different child residence needs review",
+          "status": "passed",
+          "run": "20261130-113055"
+        },
+        {
+          "scenario": "Different other parent needs review",
+          "status": "passed",
+          "run": "20261130-113055"
+        },
+        {
+          "scenario": "Guardian continues adults only and keeps the child listed",
+          "status": "passed",
+          "run": "20261130-112501"
+        },
+        {
+          "scenario": "Hennepin known address uses certified mail",
+          "status": "passed",
+          "run": "20261130-112501"
+        },
+        {
+          "scenario": "Hennepin unknown address needs a search affidavit",
+          "status": "passed",
+          "run": "20261130-113055"
+        },
+        {
+          "scenario": "Mixed parent groups refer and one child can remain listed without a request",
+          "status": "passed",
+          "run": "20261130-113055"
+        },
+        {
+          "scenario": "Recognition of Parentage needs review",
+          "status": "passed",
+          "run": "20261130-113055"
+        },
+        {
+          "scenario": "Robin applies alone with no criminal history",
+          "status": "passed",
+          "run": "20261130-112501"
+        },
+        {
+          "scenario": "Robin explains expenses and assets for a fee waiver",
+          "status": "passed",
+          "run": "20261130-112501"
+        },
+        {
+          "scenario": "Robin prepares notice for the children’s other parent",
+          "status": "passed",
+          "run": "20261130-112501"
+        },
+        {
+          "scenario": "Robin receives SNAP and requests a fee waiver",
+          "status": "passed",
+          "run": "20261130-112501"
+        },
+        {
+          "scenario": "Robin requests a first name change during confinement",
+          "status": "passed",
+          "run": "20261130-112501"
+        },
+        {
+          "scenario": "Unconfirmed county service method needs review",
+          "status": "passed",
+          "run": "20261130-113055"
+        }
+      ],
+      "initial_failure_resolution": "First two assertions expected replaced wording. Two later assertions matched straight apostrophes while Docassemble displayed curly apostrophes. Assertions now check the same guidance without depending on apostrophe formatting. Original reports retained; no application or assertion failures were ignored."
+    },
+    "referral_visual_review": {
+      "result": "readable",
+      "method": "Inspected retained desktop screenshots of unconfirmed-notice and Hennepin unknown-address referral screens; not a complete manual journey."
+    }
+  },
+  "limits": "Focused regression coverage, not a complete manual usability or accessibility audit. The local Docker interview uses fictional test facts. No live review server or public release is established by these checks."
+}

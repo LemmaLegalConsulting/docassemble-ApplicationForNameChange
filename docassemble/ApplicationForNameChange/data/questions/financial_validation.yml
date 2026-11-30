@@ -16,6 +16,10 @@ fields:
 ---
 id: fee household member
 question: Tell us about household member ${ i + 1 }
+subquestion: |
+  Take-home income is the money left after taxes and other deductions are taken out.
+  For this person, use the amount they receive in a month. We ask about your spouse's
+  income separately.
 fields:
   - Full name: fee_household_people[i].full_name
   - Age: fee_household_people[i].age
@@ -95,8 +99,11 @@ subquestion: |
   Your household has ${ fee_household_size } ${ noun_plural("person", fee_household_size) }, including you.
 
   % if fee_poverty_threshold is not None:
-  The ${ today().year } guideline at 125% for this household size is **${ currency(fee_poverty_threshold) } a year**.
-  We will compare your total with that figure for the affidavit.
+  For this household size, the ${ today().year } income guideline used on the fee
+  request is **${ currency(fee_poverty_threshold) } a year** (125% of the federal
+  poverty guideline). We compare your total with that amount to fill out your request.
+  Income at or above this amount does not stop you from asking for help; we will
+  ask more about your expenses and property. The judge makes the decision.
   % else:
   Read the [court's fee-waiver instructions](https://mncourts.gov/getforms/fee-waiver)
   and find the current 125% guideline for your household size.
@@ -217,6 +224,9 @@ id: review fee property
 continue button field: fee_property.revisit
 question: Review your property
 subquestion: |
+  Value is what an item could sell for. Equity is that value minus what you still owe.
+  Check each item and correct any amount that is wrong.
+
   ${ fee_property.table }
   ${ fee_property.add_action() }
 ---
@@ -236,8 +246,11 @@ confirm: true
 ---
 id: review fee finances
 continue button field: review_fee_finances
-question: Review your fee-waiver finances
+question: Check the money information for your fee request
 subquestion: |
+  These answers will go on your request for help paying court fees. Check them
+  before continuing. Use the edit buttons to correct anything that is wrong.
+
   **Household size:** ${ fee_household_size }, including you
 
   **Other household members:** ${ fee_household_members }

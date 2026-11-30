@@ -4,6 +4,8 @@ Updated 2026-11-25 after parent/child eligibility, document-layout integration, 
 
 ## Implemented
 
+On November 30, the user chose to keep the tested applicant scope, retain separate court-specified parent-notification paperwork, and improve the existing fee-waiver experience. The interview and printable next steps now explain these paths for people without legal training. Broader applicant categories and automated mailing/search affidavits remain future work. See DECISIONS.md for the wording standard.
+
 Core NAM102/NAM103/NAM107 packet, conditional felony/inmate/parental forms, current fee-waiver content, court instructions, Hennepin individual orders, and a conditional checklist. Added age/residency/no-relief/referral guards, verified dissolution-exception handling, per-person release data, actual parent-search facts, and fee-waiver branching. Confidential FEE102 is excluded from the combined public bundle. Template labels and rendering are checked. LawHelpMN remains linked throughout.
 
 Local editing-reliability work on 2026-11-24 preserves requested names when children are deleted or added and preserves felony-notice selections when the applying family changes. A removed notice recipient requires review instead of silently selecting another person. Browser coverage now exercises notice-route changes, family branch removal/restoration, child deletion/addition, and two felony notices. Tests isolate browser storage, retain sanitized request timing, and fail explicitly on page-expiry alerts. The intermittent interview-time expiry cause is not established; see TEST_RESULTS.md.

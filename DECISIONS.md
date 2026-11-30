@@ -1,5 +1,15 @@
 # Implementation decisions
 
+## Self-guided use and current scope — 2026-11-30
+
+The user selected the current supported parent/child scope, separate court-specified mailing/search paperwork, and focused refinements to the existing fee-waiver process. Additional applicant categories and automated county affidavits remain separate work after court confirmation. Do not turn unsupported automation into a statement that a person cannot apply.
+
+Write the interview for people using it on their own, without legal training. Explain each unfamiliar term where it is needed and describe what the user should do next. Use court form numbers only as secondary labels to help users match a document. Keep court declarations and legal conditions intact. Explain what the app fills in, what must be completed separately, and what users must file, deliver, sign, or bring to court. Give correction links and a concrete help route when the app cannot prepare a request.
+
+The current changes explain parent records, delivery by hand and certified mail, separate proof of mailing, public assistance, income before deductions, take-home income, equity, and private financial filing. Printable next steps retain these instructions. No eligibility conditions, financial calculations, or official court declarations were changed.
+
+Sources checked November 30: [Minnesota name change information](https://mncourts.gov/help-topics/name-change), [Hennepin supplemental guide](https://mncourts.gov/getforms/name-change/form-nam101-supp-dist-4-fourth-judicial-district-supplemental-name-change-guide), and [court fee-waiver forms](https://mncourts.gov/getforms/fee-waiver).
+
 ## Working conventions — 2026-10-04
 
 - **Prioritize implementation over estimating remaining agent time.** Quinten wants most human hours reserved for feedback and iteration. Keep unresolved choices visible, but make ordinary development decisions without repeatedly seeking confirmation.
