@@ -14,6 +14,8 @@ Financial/family validation now includes structured household members, expense c
 
 ## Remaining priorities
 
+Manual review on November 30 covered the mobile adult/child/fee path, guardian referral recovery, keyboard interaction, errors, conditional fields, and document review/editing. Local fixes address review-menu and download-button overflow, ambiguous Edit labels, and stale requested-name summaries. See `validation/manual-accessibility-review.json` and TEST_RESULTS.md. Broader screen-reader reading-order and physical-device evaluation remain distinct follow-up work.
+
 1. **P0 — Client/court review of packet content and local acceptance.** Confirm the FEE102 content adaptation, Hennepin individual-order treatment, birth-record requests, service requirements, the dissolution exception, and unidentified-parent conditions. Compare representative family/felony/fee-waiver LHI outputs or source ZIPs. Obtain the correct Hennepin mailing affidavit and generate it without fabricating service facts.
 
 2. **P1 — Broader packet configurations.** Add multiple non-applicant parents and overflow rows for more than five children/felonies. NAM102 now has measured-fit continuation pages and individual signature blocks for included minors age 14 or older; broader companion-form capacity still needs review. Decide whether to implement the separate minor-only NAM202 packet and existing-case NAM113/114 workflow. Finish the distinct FEE201 financial interview; currently the official blank form is included for manual completion.

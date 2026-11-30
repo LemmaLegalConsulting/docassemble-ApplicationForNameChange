@@ -799,10 +799,10 @@ review:
     **County where you will file:** ${ district_court_county }
 - Edit: request_for_applicant_name_change
   button: |
-    **Your new name:** ${ applicant_requested_name if request_for_applicant_name_change else "No change" }
+    **Your new name:** ${ " ".join(part for part in [users1_name_first_change, users1_name_middle_change, users1_name_last_change] if part.strip()) if request_for_applicant_name_change else "No change" }
 - Edit: request_for_applicant_name_change_on_birth_record
   button: |
-    **Name on birth record:** ${ birth_requested_name if request_for_applicant_name_change_on_birth_record else "No change" }
+    **Name on birth record:** ${ " ".join(part for part in [users1_name_first_change_birth_record, users1_name_middle_change_birth_record, users1_name_last_change_birth_record] if part.strip()) if request_for_applicant_name_change_on_birth_record else "No change" }
 - Edit: request_sex_change_on_birth_record
   button: |
     **Sex on birth record:** ${ sex_change if request_sex_change_on_birth_record else "No change" }
@@ -818,7 +818,7 @@ review:
   show if: not not_married
 - Edit: request_applicant_spouse_name_change
   button: |
-    **Spouse's new name:** ${ spouse_requested_name or "No change" }
+    **Spouse's new name:** ${ " ".join(part for part in [spouses_name_first_change, spouses_name_middle_change, spouses_name_last_change] if part.strip()) if request_applicant_spouse_name_change else "No change" }
   show if: not not_married and application_includes_spouse == "yes_includes_spouse"
 - Edit: no_minor_children
   button: |

@@ -4,6 +4,8 @@ comment: |
   Keep the same theme settings while referencing the asset package explicitly.
 features:
   bootstrap theme: docassemble.LawHelpMNBranding:LawHelpMNBranding_custom.css
+  css: name_change_mobile.css
+  javascript: name_change_accessibility.js
 ---
 objects:
 - al_logo: DAStaticFile.using(filename="docassemble.LawHelpMNBranding:LawHelpMN2x_002_resized.png", alt_text="LawHelpMN")

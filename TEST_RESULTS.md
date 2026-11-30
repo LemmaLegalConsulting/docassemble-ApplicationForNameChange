@@ -1,5 +1,15 @@
 # Verified local packet tests
 
+## November 30, 2026: Manual mobile and accessibility review after PR 9
+
+PR 9 was merged and local main fast-forwarded to `9e6626d`. With the user's confirmation to accept the terms for a fictional session, a hands-on Hennepin adult/child case reached the document screen on mobile. Checks exercised required-field errors and their accessible descriptions, keyboard radios/checkboxes, labelled date inputs, conditional fields, guardian referral and keyboard recovery, parent notification, SNAP fee request, answer review, editing, and regenerated document values.
+
+Four observed issues were fixed locally on `codex/manual-accessibility`: the review-menu button overflowed at 320px; download-button padding caused phone overflow; review controls all exposed only “Edit”; and requested-name review summaries could show an earlier value until Resume. The narrow stylesheet, answer-specific accessible labels, and live name summaries were verified in the browser. Final review and download pages measured equal scroll/client widths of 305px at a 320px viewport; downloads also fit the 390px viewport. Normal viewport and the original Docker configuration were restored. The package version is 1.0.2 for the new static assets.
+
+The same fictional edit was checked in regenerated files: the application field held the changed surname and the proposed order text held the changed full name. Four representative PDFs have structure trees, marked-document flags, declared language, and extractable text; all 152 application fields have tooltips. This does not establish correct screen-reader reading order. No physical-device or installed screen-reader speech audit was performed.
+
+All **33 Python/template tests**, including four new review-name regressions, and **10 navigation/expiry tests** passed. JavaScript syntax passed. The checker reports **0 errors, 14 warnings, 43 informational findings**. See `validation/manual-accessibility-review.json` for the final Docker regression result, observations, source hashes, and remaining scope limits. These are targeted manual checks, not a formal WCAG conformance certification.
+
 ## November 30, 2026: Self-guided wording and instructions
 
 The application keeps the agreed supported applicant scope, separate court-specified mailing/search forms, and existing fee-waiver process. Interview explanations and printable next steps now use everyday language for parent records, delivering papers, proof of mailing, benefits, income, expenses, and private financial filing. Eligibility conditions, calculations, and official court declarations are unchanged.
