@@ -1,5 +1,15 @@
 # Verified local packet tests
 
+## November 30, 2026: Self-guided wording and instructions
+
+The application keeps the agreed supported applicant scope, separate court-specified mailing/search forms, and existing fee-waiver process. Interview explanations and printable next steps now use everyday language for parent records, delivering papers, proof of mailing, benefits, income, expenses, and private financial filing. Eligibility conditions, calculations, and official court declarations are unchanged.
+
+Validation: **29 Python/template tests passed**, **10 navigation/expiry tests passed**, and the interview/style checker reported **0 errors, 14 warnings, 43 informational findings**. The warnings remain review items, including long labels and inherited/conditional guidance. Strictly rendered adult/fee, Hennepin-parent, and correctional-facility instruction examples produced four pages total. Every page was visually inspected. Desktop screenshots of two referral messages were also inspected.
+
+Docker runs `20261130-112501`, `20261130-113055`, and `20261130-113559` cover **16 distinct scenarios, all passing on their latest run**. Coverage includes adult forms, both fee-request paths, correctional-facility forms, personal delivery, Hennepin certified mail and unknown-address guidance, parent-record/residence/request referrals, county confirmation, and correcting/removing child requests. Initial failures were old wording assertions; two follow-up failures concerned straight versus curly apostrophes. The assertions were updated to verify the intended guidance without fragile punctuation matching, then the affected cases passed. Original reports remain retained.
+
+`validation/self-guided-review.json` records source hashes, per-run totals, and the latest status for each scenario. Raw fictional reports and downloads stay ignored under `.alkiln-artifacts/`. This is focused regression and layout verification, not a completed manual mobile/accessibility audit or a public-release approval. Manual browser testing still stops before accepting the terms of use pending user confirmation.
+
 ## November 25, 2026: GitHub container dependency setup
 
 The first PR #7 isolated browser run (`45640989660`, head `f9ee64f`) failed at interview import with `ModuleNotFoundError: No module named pypdf`. Host-side PDF validation dependencies were installed successfully, but the Docassemble container used a separate virtual environment. This failure did not exercise the document stress assertions.

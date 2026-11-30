@@ -233,7 +233,7 @@ Feature: Supported parent and child packet routes
       | spouse_other_relief | False | |
       | parent_service_method | personal_service | |
       | parent_notice_exception_court_confirmed | True | |
-    Then I should see the phrase "shared-address"
+    Then I should see the phrase "child lives with you"
 
   @child_relief_referral
   Scenario: Child birth-record relief needs review
@@ -311,7 +311,8 @@ Feature: Supported parent and child packet routes
       | spouse_other_relief | False | |
       | parent_service_method | personal_service | |
       | parent_notice_exception_court_confirmed | True | |
-    Then I should see the phrase "birth-record changes"
+    Then I should see the phrase "only name changes for children applying with an adult"
+    And I should see the phrase "birth record"
 
   @known_identity_referral
   Scenario: Known identity cannot become an unknown-parent checkbox
@@ -467,7 +468,7 @@ Feature: Supported parent and child packet routes
       | spouse_other_relief | False | |
       | parent_service_method | personal_service | |
       | parent_notice_exception_court_confirmed | True | |
-    Then I should see the phrase "different parent groups"
+    Then I should see the phrase "children with different other parents"
 
   @unconfirmed_notice_referral
   Scenario: Unconfirmed county service method needs review
@@ -545,7 +546,7 @@ Feature: Supported parent and child packet routes
       | spouse_other_relief | False | |
       | parent_service_method | unsure | |
       | parent_notice_exception_court_confirmed | True | |
-    Then I should see the phrase "Confirm the method"
+    Then I should see the phrase "You need their instructions before continuing"
 
   @hennepin_address_referral
   Scenario: Hennepin unknown address needs a search affidavit
@@ -621,7 +622,8 @@ Feature: Supported parent and child packet routes
       | spouse_other_relief | False | |
       | parent_service_method | personal_service | |
       | parent_notice_exception_court_confirmed | True | |
-    Then I should see the phrase "notarized search affidavit"
+    Then I should see the phrase "search affidavit"
+    And I should see the phrase "sign it in front of a notary"
 
   @court_order_parent
   Scenario: Court-established parent can prepare the packet
@@ -963,7 +965,8 @@ Feature: Supported parent and child packet routes
       | spouse_other_relief | False | |
       | parent_service_method | personal_service | |
       | parent_notice_exception_court_confirmed | True | |
-    Then I should see the phrase "birth-record relief for an adult"
+    Then I should see the phrase "You asked to change an adult"
+    And I should see the phrase "birth record"
 
 
   @spouse_relief_referral
@@ -1117,7 +1120,7 @@ Feature: Supported parent and child packet routes
       | spouse_other_relief | False | |
       | parent_service_method | personal_service | |
       | parent_notice_exception_court_confirmed | False | |
-    Then I should see the phrase "confirm whether notice may be omitted"
+    Then I should see the phrase "whether you can apply without telling another parent"
     And I should see the phrase "Edit the county confirmation"
     When I follow the review link containing "Edit the other-parent situation"
     And I get to "download Application_for_name_change" with this data:
@@ -1231,7 +1234,7 @@ Feature: Supported parent and child packet routes
       | children[1].name_change_other_parent_status | none_unknown | |
       | children2_name_first_change | Second | |
       | children2_name_last_change | Newname | |
-    Then I should see the phrase "different parent groups"
+    Then I should see the phrase "children with different other parents"
     And I should see the phrase "Edit other-parent situation for Second ListedOnlyChild"
     When I follow the review link containing "Leave this child listed"
     And I get to "download Application_for_name_change" with this data:
