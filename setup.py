@@ -44,7 +44,7 @@ def find_package_data(where='.', package='', exclude=standard_exclude, exclude_d
     return out
 
 setup(name='docassemble.ApplicationForNameChange',
-      version='1.0.1',
+      version='1.0.2',
       description=('Application for name change'),
       long_description='# docassemble.ApplicationForNameChange\r\n\r\nApplication for name change\r\n\r\n## Author\r\n\r\nColeman Silver\r\n\r\n',
       long_description_content_type='text/markdown',

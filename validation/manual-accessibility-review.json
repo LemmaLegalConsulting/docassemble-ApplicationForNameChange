@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-30",
+  "merged_pr": 9,
+  "main_commit": "9e6626d879db2f05d4e04b5f601786b9e3d04c27",
+  "fix_branch": "codex/manual-accessibility",
+  "environment": "Local namechange-test Docker container; development debug information temporarily disabled for manual checks and original configuration restored afterwards.",
+  "manual_scenario": "Fictional adult plus one child age 17 in Hennepin, known other-parent address, no criminal history, SNAP fee request. A guardian referral was tested and corrected through its keyboard-accessible edit link.",
+  "user_terms_confirmation": true,
+  "completed_checks": [
+    "390px introduction: no horizontal overflow after removing developer-only output.",
+    "320px review-menu button overflow reproduced, fixed, and rechecked.",
+    "Required-name errors shown; aria-invalid and aria-describedby associate messages with affected controls; focus moves to the missing first name.",
+    "Month, day, and year controls have accessible labels and accept normal keyboard entry.",
+    "Keyboard radio/checkbox selection, Next, scope disclosure, referral recovery, and review editing exercised.",
+    "Conditional interpreter language, requested-name, parent-address, and benefits fields appear when needed.",
+    "Guardian referral retains a route to correct an answer and gives concrete help steps.",
+    "Supported parent/child notification and SNAP fee-request route reaches the document screen.",
+    "Phone download controls overflow reproduced, fixed, and rechecked at 320 and 390 CSS pixels.",
+    "Download View/Download links have document-specific accessible names.",
+    "Review Edit buttons now have answer-specific accessible names; checked in the browser after Ajax navigation.",
+    "An edited name now appears in review before Resume; manually changed Robin Reviewed to Robin Finalcheck and checked the immediate display.",
+    "Regenerated application canonical field contains the edited surname; regenerated proposed-order text contains the edited full name.",
+    "Observed white-on-blue and white-on-green button contrast ratios are 4.74:1 and 4.57:1; keyboard focus is visibly outlined.",
+    "Visible introductory page language is English, with main/banner/footer landmarks, a primary question heading, and logo alternative text."
+  ],
+  "fixed_findings": [
+    {
+      "issue": "Wide Review your answers button forced sideways scrolling at 320px",
+      "fix": "Constrain width and allow wrapping in an interview-specific mobile stylesheet."
+    },
+    {
+      "issue": "Theme padding made document download buttons overflow on phones",
+      "fix": "Use wrapping flex buttons with bounded widths and smaller horizontal padding on narrow screens."
+    },
+    {
+      "issue": "Answer-review buttons all exposed only Edit as their accessible name",
+      "fix": "Label each button with its visible answer heading on initial load and daPageLoad."
+    },
+    {
+      "issue": "Review displayed a cached requested name until Resume",
+      "fix": "Render adult, birth-record, and spouse name summaries from the current input fields; add regression coverage."
+    }
+  ],
+  "pdf_structure_checks": [
+    {
+      "file": "Application_for_name_change.pdf",
+      "scenario_folder": "Robin applies alone with no criminal history-1796059646369",
+      "pages": 6,
+      "has_structure_tree": true,
+      "marked": true,
+      "language": "EN-US",
+      "form_fields": 152,
+      "fields_without_tooltip": 0,
+      "has_extractable_text": true
+    },
+    {
+      "file": "proposed_name_change_order.pdf",
+      "scenario_folder": "Robin applies alone with no criminal history-1796059646369",
+      "pages": 3,
+      "has_structure_tree": true,
+      "marked": true,
+      "language": "en-US",
+      "form_fields": 0,
+      "fields_without_tooltip": 0,
+      "has_extractable_text": true
+    },
+    {
+      "file": "Application_for_name_change_next_steps.pdf",
+      "scenario_folder": "Hennepin known address uses certified mail-1796059570019",
+      "pages": 2,
+      "has_structure_tree": true,
+      "marked": true,
+      "language": "en-US",
+      "form_fields": 0,
+      "fields_without_tooltip": 0,
+      "has_extractable_text": true
+    },
+    {
+      "file": "fee_waiver_affidavit.pdf",
+      "scenario_folder": "Robin explains expenses and assets for a fee waiver-1796059710222",
+      "pages": 2,
+      "has_structure_tree": true,
+      "marked": true,
+      "language": "en-US",
+      "form_fields": 0,
+      "fields_without_tooltip": 0,
+      "has_extractable_text": true
+    }
+  ],
+  "portal_spot_checks": {
+    "320px_reflow": "passed",
+    "visible_input_labels": "passed",
+    "show_all_nine_routes": "passed",
+    "decision_choice_and_note_persist_after_reload": "passed",
+    "temporary_test_entries_removed": "passed",
+    "csv_download": "not verified; browser download wait stalled and its execution session expired",
+    "original_site_tab_and_viewport_restored": true
+  },
+  "validation": {
+    "python_template_tests": 33,
+    "navigation_tests": 10,
+    "yaml_errors": 0,
+    "yaml_warnings": 14,
+    "yaml_infos": 43,
+    "javascript_syntax": "passed",
+    "docker_regression": {
+      "status": "passed",
+      "run": "20261130-150149",
+      "scenarios": 1,
+      "steps": 20,
+      "initial_run": "20261130-145923",
+      "initial_failure": "The new test supplied a header-only data table, which ALKiln does not accept. Added an explicit unchanged fee-choice row and reran successfully. No application failure was ignored."
+    }
+  },
+  "limits": [
+    "These are targeted hands-on mobile, keyboard, accessible-name, error, and PDF-structure checks, not a formal WCAG conformance certification.",
+    "No physical iOS/Android device or installed screen-reader speech/read-order audit was performed. A structure tree and PDF text do not prove correct assistive reading order.",
+    "Independent external live review still needs an approved Docassemble host and accurate privacy/support/feedback settings.",
+    "Existing literal footer icon names and local placeholder support/feedback settings remain deployment follow-up items."
+  ],
+  "sources": [
+    "https://www.w3.org/WAI/test-evaluate/preliminary/",
+    "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+  ],
+  "source_sha256": {
+    "docassemble/ApplicationForNameChange/data/questions/Application_for_name_change.yml": "2f90b6fce14bdbae335c2c2d0bc0c6242c1d528e56e700a00b6c813c7d605347",
+    "docassemble/ApplicationForNameChange/data/questions/lawhelpmn_theme.yml": "7f7d07195cce29db23d1b509f988e3d878c911908eb84044eb03ba0373637a96",
+    "docassemble/ApplicationForNameChange/data/static/name_change_accessibility.js": "dd9a83a40f765663841622f2347ce570e7fc24e3c73829a947bae30391177b60",
+    "docassemble/ApplicationForNameChange/data/static/name_change_mobile.css": "bb277e2d5f2c1a10adfa2e3a4d058bd9b933e71c585c69956d976926fa97bef8"
+  },
+  "installed_application_hashes_verified": true,
+  "local_test_configuration_restored": true
+}

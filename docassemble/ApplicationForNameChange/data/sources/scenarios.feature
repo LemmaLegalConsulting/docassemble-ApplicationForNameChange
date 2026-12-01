@@ -67,6 +67,21 @@ Feature: Narrative regression scenarios
     And I download "criminal_history_releases.pdf"
     And the downloaded PDF "criminal_history_releases.pdf" should contain "Robin Former"
 
+    When I follow the review link containing "Edit answers"
+    And I follow the review link containing "Your new name:"
+    And I get to "Application for name change review screen" with this data:
+      | var | value | trigger |
+      | users1_name_last_change | Reviewed | |
+    Then I should see the phrase "Robin Reviewed"
+    When I tap to continue
+    And I get to "download Application_for_name_change" with this data:
+      | var | value | trigger |
+      | request_fee_waiver | False | |
+    Then I download "Application_for_name_change.pdf"
+    And the downloaded PDF "Application_for_name_change.pdf" should contain "Reviewed"
+    When I download "proposed_name_change_order.pdf"
+    Then the downloaded PDF "proposed_name_change_order.pdf" should contain "Robin Reviewed"
+
   @spouse_not_applying
   Scenario: Robin lists a spouse who is not applying
     # Only applicable people and requests should be gathered; entered data and overflow must survive document assembly.

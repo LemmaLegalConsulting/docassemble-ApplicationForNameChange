@@ -1,0 +1,24 @@
+/* Keep the theme's review and download controls within a narrow viewport. */
+@media (max-width: 575.98px) {
+  #daDropdownSections {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .al_buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .al_buttons .al_button {
+    flex: 1 1 8rem;
+    min-width: 0;
+    max-width: 100%;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
