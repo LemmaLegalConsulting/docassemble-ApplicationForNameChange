@@ -2206,7 +2206,7 @@ Feature: Narrative regression scenarios
     And the downloaded PDF "proposed_name_change_order.pdf" should contain "Robin"
     And the downloaded PDF "proposed_name_change_order.pdf" should contain "Jamie"
     And the downloaded PDF "proposed_name_change_order.pdf" should contain "IT IS ORDERED that:" exactly 2 times
-    And I should see the phrase "current Hennepin supplemental guide"
+    And I should see the phrase "Fourth Judicial District Supplemental Name Change Guide (February 2026)"
 
   @fee_below_guideline
   Scenario: Robin uses the below-guideline financial route
