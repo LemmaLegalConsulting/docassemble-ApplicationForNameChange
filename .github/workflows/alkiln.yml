@@ -1,8 +1,10 @@
 name: ALKiln end-to-end interviews
 on:
   pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
   push:
-    branches: [main]
+    # Also run on working-branch pushes if a PR synchronize event is not delivered.
+    branches: [main, 'codex/**']
   workflow_dispatch:
     inputs:
       tags:
@@ -12,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: alkiln-${{ github.event.pull_request.number || github.ref }}
+  group: alkiln-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
   interviews:

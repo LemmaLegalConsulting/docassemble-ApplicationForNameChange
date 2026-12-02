@@ -1,5 +1,13 @@
 # Verified local packet tests
 
+## December 2, 2026: PDF verification and automatic working-branch tests
+
+The final CI PDF check now compares field names and field types against the application template, excluding only the applicant/spouse drawn-image placement fields. It also verifies that every expected field has a page widget. This replaces the outdated 152-field count; current completed applications retain 156 answer/signing fields. Existing canonical-value, checkbox-state, embedded-font, font-size, and appearance checks remain active.
+
+All **53 local Python/template tests pass**, including regressions that reject a same-count field substitution and a changed field type. The corrected checker also passes against **all 30 generated applications** in the artifact from GitHub run `46933550779`, whose 58 interview scenarios and 772 steps passed before the obsolete count assertion failed. Earlier saved development PDFs from before image-placeholder cleanup are correctly rejected.
+
+ALKiln keeps its pull-request triggers and now also runs on pushes to `codex/**` working branches, alongside `main`. Explicit PR events include updates (`synchronize`) and ready-for-review. Push and PR runs for the same repository/branch share a cancellation group so the latest run replaces duplicates. The prior missing PR-triggered run is not attributed to a confirmed GitHub root cause; branch pushes provide an independent automatic trigger. A new remote run must still complete before merge readiness is established.
+
 ## December 1, 2026: Official FEE102 replaces the adaptation
 
 The application now fills the official six-page FEE102 PDF (Rev 07/24). The former Word adaptation and its builder output are removed. Unit checks compare every original court page content stream and media box byte for byte. The source has 117 answer/signature-placement widgets; completed output removes only the drawn-image placement widget and retains 116 editable answer fields. Court wording, identifiers, instructions, and QR codes remain intact. Confidential, labeled continuations preserve overflowing names, narrative answers, household rows, income rows, and property entries.
