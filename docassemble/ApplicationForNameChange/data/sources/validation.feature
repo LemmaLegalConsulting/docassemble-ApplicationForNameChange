@@ -8,6 +8,7 @@ Feature: Financial and family validation
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | True | |
       | users[0].release_other_names | Robin Former | |
@@ -47,6 +48,7 @@ Feature: Financial and family validation
       | fee_household_people[0].monthly_take_home | 500 | |
       | fee_household_people[0].income_source | Part-time job | |
       | fee_household_people.there_is_another | False | |
+      | fee_income_types["job"] | True | |
       | fee_income_sources | Job | |
       | fee_monthly_income | 3000 | |
       | fee_income_is_average | False | |
@@ -82,9 +84,12 @@ Feature: Financial and family validation
       | parent_service_method | personal_service | |
       | parent_notice_exception_court_confirmed | True | |
     Then I download "fee_waiver_affidavit.pdf"
-    And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "Jamie Partner, age 28, partner"
-    And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "Total monthly expenses: $1740.00"
-    And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "Total equity: $3200.00"
+    And the fee PDF should use the six official court pages
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "household_1_name" should equal "Jamie Partner"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "household_1_age" should equal "28"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "household_1_relationship" should equal "partner"
+    And the official fee PDF expenses should total "1740.00"
+    And the official fee PDF equity should total "3200.00"
     And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "42000.00"
     When I follow the review link containing "Edit packet information"
     And I follow the review link containing "Housing and living expenses"
@@ -94,8 +99,9 @@ Feature: Financial and family validation
     When I tap to continue
     And I discard the previous download "fee_waiver_affidavit.pdf"
     And I download "fee_waiver_affidavit.pdf"
-    Then the downloaded PDF "fee_waiver_affidavit.pdf" should contain "Total monthly expenses: $1840.00"
-    And the downloaded PDF "fee_waiver_affidavit.pdf" should not contain "Total monthly expenses: $1740.00"
+    And the fee PDF should use the six official court pages
+    Then the official fee PDF expenses should total "1840.00"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "expense_housing" should equal "1100.00"
     When I follow the review link containing "Edit packet information"
     And I follow the review link containing "Property and equity"
     And I edit the table row containing "2015 Example Car"
@@ -105,7 +111,8 @@ Feature: Financial and family validation
     When I tap to continue
     And I discard the previous download "fee_waiver_affidavit.pdf"
     And I download "fee_waiver_affidavit.pdf"
-    Then the downloaded PDF "fee_waiver_affidavit.pdf" should contain "Total equity: $1200.00"
+    And the fee PDF should use the six official court pages
+    Then the official fee PDF equity should total "1200.00"
     When I follow the review link containing "Edit packet information"
     And I follow the review link containing "Yearly household income"
     And I get to "review packet choices" with this data:
@@ -119,8 +126,9 @@ Feature: Financial and family validation
     Then the question id should be "download Application_for_name_change"
     When I discard the previous download "fee_waiver_affidavit.pdf"
     And I download "fee_waiver_affidavit.pdf"
+    And the fee PDF should use the six official court pages
     And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "20000.00"
-    And the downloaded PDF "fee_waiver_affidavit.pdf" should not contain "Total monthly expenses"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "expense_housing" should equal ""
     And the downloaded PDF "fee_waiver_affidavit.pdf" should not contain "2015 Example Car"
     When I follow the review link containing "Edit packet information"
     And I follow the review link containing "Household members"
@@ -137,8 +145,11 @@ Feature: Financial and family validation
       | fee_household_people[0].income_source | Updated job | |
     When I discard the previous download "fee_waiver_affidavit.pdf"
     And I download "fee_waiver_affidavit.pdf"
-    Then the downloaded PDF "fee_waiver_affidavit.pdf" should contain "Morgan Partner, age 28, partner"
-    And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "$750.00 monthly take-home"
+    And the fee PDF should use the six official court pages
+    Then the downloaded PDF "fee_waiver_affidavit.pdf" field "household_1_name" should equal "Morgan Partner"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "household_1_age" should equal "28"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "household_1_relationship" should equal "partner"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "other_income_1_amount" should equal "750.00"
     And the downloaded PDF "fee_waiver_affidavit.pdf" should not contain "Jamie Partner"
     When I follow the review link containing "Edit packet information"
     And I follow the review link containing "Household members"
@@ -149,10 +160,11 @@ Feature: Financial and family validation
       | fee_manual_below_guideline | False | |
     When I discard the previous download "fee_waiver_affidavit.pdf"
     And I download "fee_waiver_affidavit.pdf"
-    Then the downloaded PDF "fee_waiver_affidavit.pdf" should contain "My household size is 1."
+    And the fee PDF should use the six official court pages
+    Then the downloaded PDF "fee_waiver_affidavit.pdf" field "household_size" should equal "1"
     And the downloaded PDF "fee_waiver_affidavit.pdf" should not contain "Morgan Partner"
-    And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "Total monthly expenses: $1840.00"
-    And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "Total equity: $1200.00"
+    And the official fee PDF expenses should total "1840.00"
+    And the official fee PDF equity should total "1200.00"
 
 
   @child_partial_name
@@ -162,6 +174,7 @@ Feature: Financial and family validation
     When I get to "child 1 requested name" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -281,6 +294,7 @@ Feature: Financial and family validation
     When I get to "child age help" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -392,6 +406,7 @@ Feature: Financial and family validation
     And I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -502,6 +517,7 @@ Feature: Financial and family validation
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -580,6 +596,19 @@ Feature: Financial and family validation
     Then the downloaded PDF "proposed_name_change_order.pdf" should contain "IT IS ORDERED that:" exactly 1 times
     And the downloaded PDF "proposed_name_change_order.pdf" should contain "Second"
     And the downloaded PDF "proposed_name_change_order.pdf" should not contain "Fourth"
+    When I follow the review link containing "Edit answers"
+    And I follow the review link containing "County where you will file"
+    And I get to "Application for name change review screen" with this data:
+      | var | value | trigger |
+      | district_court_county | Hennepin | |
+    When I tap to continue
+    Then the question id should be "download Application_for_name_change"
+    When I discard the previous download "proposed_name_change_order.pdf"
+    And I download "proposed_name_change_order.pdf"
+    Then the downloaded PDF "proposed_name_change_order.pdf" should contain "IT IS ORDERED that:" exactly 2 times
+    And the downloaded PDF "proposed_name_change_order.pdf" should contain "Fourth"
+    When I download "Application_for_name_change_next_steps.pdf"
+    Then the downloaded PDF "Application_for_name_change_next_steps.pdf" should contain "February 2026"
 
   @dependent_household
   Scenario: An older dependent keeps their actual relationship in the affidavit
@@ -588,6 +617,7 @@ Feature: Financial and family validation
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | True | |
       | users[0].release_other_names | Robin Former | |
@@ -627,6 +657,7 @@ Feature: Financial and family validation
       | fee_household_people[0].relationship_detail | mother | |
       | fee_household_people[0].monthly_take_home | 0 | |
       | fee_household_people.there_is_another | False | |
+      | fee_income_types["job"] | True | |
       | fee_income_sources | Part-time job | |
       | fee_monthly_income | 500 | |
       | fee_income_is_average | False | |
@@ -636,6 +667,9 @@ Feature: Financial and family validation
       | parent_service_method | personal_service | |
       | parent_notice_exception_court_confirmed | True | |
     Then I download "fee_waiver_affidavit.pdf"
-    And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "My household size is 2."
-    And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "Pat Relative, age 65, mother"
+    And the fee PDF should use the six official court pages
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "household_size" should equal "2"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "household_1_name" should equal "Pat Relative"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "household_1_age" should equal "65"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "household_1_relationship" should equal "mother"
     And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "6000.00"

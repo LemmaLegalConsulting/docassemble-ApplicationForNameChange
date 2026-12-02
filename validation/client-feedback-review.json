@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-01",
+  "branch": "codex/client-review-feedback",
+  "base_commit": "2fa72842455894ff8ec31b1247d402d74764103f",
+  "scope": "Client feedback: optional per-person signatures, X marks, full-title instructions, matching application/order data, Hennepin February 2026 routing. PDFs remain editable.",
+  "python_template_tests_passed": 44,
+  "navigation_expiry_tests_passed": 10,
+  "interview_checker": {
+    "errors": 0,
+    "warnings": 16,
+    "infos": 50
+  },
+  "source_checkout_checker": {
+    "errors": 0,
+    "warnings": 31,
+    "infos": 62
+  },
+  "latest_focused_scenarios": {
+    "Robin types a signature and signs again after editing the requested name": {
+      "run": "20261201-144026",
+      "result": "passed"
+    },
+    "Hennepin family selects distinct signature methods and matching individual orders": {
+      "run": "20261201-142543",
+      "result": "passed"
+    },
+    "Hennepin known address uses certified mail": {
+      "run": "20261201-141314",
+      "result": "passed"
+    },
+    "Robin applies alone with no criminal history": {
+      "run": "20261201-141314",
+      "result": "passed"
+    },
+    "Spouses choose different signatures and keep the financial request private": {
+      "run": "20261201-142543",
+      "result": "passed"
+    },
+    "Long Latin names and multi-page declarations survive assembly": {
+      "run": "20261201-141314",
+      "result": "passed"
+    },
+    "CJK names survive PDF form fields and companion documents": {
+      "run": "20261201-141314",
+      "result": "passed"
+    },
+    "Five long family names paginate across Hennepin orders and releases": {
+      "run": "20261201-142543",
+      "result": "passed"
+    },
+    "Changing filing county recalculates district and order count": {
+      "run": "20261201-142543",
+      "result": "passed"
+    }
+  },
+  "runs": [
+    {
+      "run": "20261201-140257",
+      "passed": 4,
+      "failed": 0,
+      "scenarios": [
+        {
+          "name": "Robin types a signature and signs again after editing the requested name",
+          "result": "passed"
+        },
+        {
+          "name": "Hennepin family selects distinct signature methods and matching individual orders",
+          "result": "passed"
+        },
+        {
+          "name": "Hennepin known address uses certified mail",
+          "result": "passed"
+        },
+        {
+          "name": "Robin applies alone with no criminal history",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "run": "20261201-141314",
+      "passed": 5,
+      "failed": 4,
+      "scenarios": [
+        {
+          "name": "Robin types a signature and signs again after editing the requested name",
+          "result": "failed"
+        },
+        {
+          "name": "Hennepin family selects distinct signature methods and matching individual orders",
+          "result": "failed"
+        },
+        {
+          "name": "Spouses choose different signatures and keep the financial request private",
+          "result": "failed"
+        },
+        {
+          "name": "Long Latin names and multi-page declarations survive assembly",
+          "result": "passed"
+        },
+        {
+          "name": "CJK names survive PDF form fields and companion documents",
+          "result": "passed"
+        },
+        {
+          "name": "Five long family names paginate across Hennepin orders and releases",
+          "result": "failed"
+        },
+        {
+          "name": "Hennepin known address uses certified mail",
+          "result": "passed"
+        },
+        {
+          "name": "Robin applies alone with no criminal history",
+          "result": "passed"
+        },
+        {
+          "name": "Changing filing county recalculates district and order count",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "run": "20261201-142543",
+      "passed": 4,
+      "failed": 1,
+      "scenarios": [
+        {
+          "name": "Robin types a signature and signs again after editing the requested name",
+          "result": "failed"
+        },
+        {
+          "name": "Hennepin family selects distinct signature methods and matching individual orders",
+          "result": "passed"
+        },
+        {
+          "name": "Spouses choose different signatures and keep the financial request private",
+          "result": "passed"
+        },
+        {
+          "name": "Five long family names paginate across Hennepin orders and releases",
+          "result": "passed"
+        },
+        {
+          "name": "Changing filing county recalculates district and order count",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "run": "20261201-143530",
+      "passed": 0,
+      "failed": 1,
+      "scenarios": [
+        {
+          "name": "Robin types a signature and signs again after editing the requested name",
+          "result": "failed"
+        }
+      ]
+    },
+    {
+      "run": "20261201-144026",
+      "passed": 1,
+      "failed": 0,
+      "scenarios": [
+        {
+          "name": "Robin types a signature and signs again after editing the requested name",
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "run_notes": {
+    "20261201-140257": "Initial text-only checks passed; visual review found an image placement defect. Added explicit signature-widget page references, visible pointer strokes, image placement assertions, and removal of empty placement widgets.",
+    "20261201-141314": "One scenario overlapped web-worker restart; two image assertions used the system Python without pypdf; one stress assertion expected the superseded form-code heading. Corrected runtime selection and heading assertion, then reran.",
+    "20261201-142543": "Four cases passed. Switching a signed packet to print did not reach the expected mode question. Added explicit signature-reset/re-ask actions and improved visible-label selection in the test helper.",
+    "20261201-143530": "Updated-draft review/re-signing passed; signing-mode navigation assertion still failed. Replaced implicit variable links with explicit change actions.",
+    "20261201-144026": "Final edit/re-sign/print-switch scenario passed all 32 steps."
+  },
+  "visual_review": [
+    "Canonical render_docx.py rendering of all four changed Word templates; all rendered pages inspected.",
+    "Generated application page 6: visible drawn applicant signature and typed spouse signature, correct separate dates/places, no orange SIGN flags.",
+    "Generated releases, private fee request, and minor signature supplement inspected.",
+    "Original six application page content streams and media boxes are byte-identical to main; only signing widgets were added to the source.",
+    "Proposed-order judicial section matches court-original XML; current/requested names verified after edits and in Hennepin separate orders."
+  ],
+  "production_sha256": {
+    "document_layout.py": "dc96927e0a34ca2b8737b3a11c1173a48588fc67d7446fe5abca2a6ced0314ce",
+    "editing.py": "4938c52b3e4c7cdb089e0bc7507e000696873240cfef9cfaf092c4a40b37ea7d",
+    "family_eligibility.py": "aca3d12c7cb3f4d7d17a16006fb2757f946a90c9e1e7ba59a83813a54132aa8a",
+    "pdf_layout.py": "470774212f9a73bee8f986e5bccbc12d9346f44c041a9d25d5286a9007b29aa8",
+    "signing.py": "f55ed123df9be2b9b0993f3d3e431a90dc6ad4b69b5d86ec440f8aeb363d4249",
+    "validation.py": "9829a9dc4a2d1774111b7a2586839c8db909d38ea23f29b80466bf3f893dc4ee",
+    "__init__.py": "7170a9c838cffe937add3580607422cd40c8596d3b21f33728c0279a49fa95dc",
+    "data/questions/Application_for_name_change.yml": "3c7d626af80265ff2cb92b632bbc7b9fa26129df480ae9957cd08c839af8838f",
+    "data/questions/financial_validation.yml": "aa391f3d85be69197f1e1e6d3dd0f4bd009276058e46a0fb4b8a2285072d9a00",
+    "data/questions/lawhelpmn_theme.yml": "7f7d07195cce29db23d1b509f988e3d878c911908eb84044eb03ba0373637a96",
+    "data/questions/name_change_packet.yml": "082d824717bf0608389ed3750829dc7da875aa61dd7bbfb67216b7fcb17da3e5",
+    "data/questions/parent_child_eligibility.yml": "d62534b0f684c9d15e942e555e42f5c6ca7dd7d8ca005a78b55174447d5bbcc4",
+    "data/questions/signatures.yml": "cfc2fa6f6bac485705e64c0a4901482cb70bbc962445246c75a36901d9d7765c",
+    "data/static/FEE101.pdf": "22126ba810b2a37a4dff8bf6aba6d9715f5733ddd3e4d93a4db44fa636ea756a",
+    "data/static/FEE201.pdf": "3d783604d770a514bf18c4d72554f43f3dab9f1a82f7adb326fd1a89b4feb604",
+    "data/static/MNfavicon-96x96.png": "c2e22cf455f1968c53e6795908987403c69e5ccd629c0fc318489b291ccd3769",
+    "data/static/NAM101-supp.pdf": "abfa6e13ca8574a61a72dd1f0ce541c084647b3e1307d307156bdaaf5989f823",
+    "data/static/NAM101.pdf": "28a8df3b8543bf3e332e097b0d28de4549484513ce5bb0dbad60e83592d92097",
+    "data/static/NAM106.pdf": "e0c984ce0e4d1aa882eb434f2cf5848f0744adb030e0291fa8690d6e3349973b",
+    "data/static/NAM204.pdf": "2fdc4951d52a50375a13018085ca5bbed7dbee66f3f1501b5dbc10bc7ac720ae",
+    "data/static/NAM206.pdf": "54848c5e769853b7c527cefbbd988a58bc3adc77acf3d6ff7e5c4b0ba49571bf",
+    "data/static/name_change_accessibility.js": "3726a0695999f99e9fedb37c3582ad29df59b3a4625a4aafc09e66f203222012",
+    "data/static/name_change_mobile.css": "7e50ef79d8e9e950d3d5483e0557b9654d1f46af59347474d0dd66f7efe291a0",
+    "data/static/README.md": "ff4029e7734afbd2163f3054ecf51af90372c4f68af0d602533fc22228d926de",
+    "data/templates/Application_for_name_change.pdf": "ecbbe484a1945499b414fa6ccacf498a4425276b0dd4d493410474b266ade472",
+    "data/templates/Application_for_name_change_next_steps.docx": "e2261a8c12a626a97bd31fb041f4d85e5d1849770ec99785c9e86f680412396a",
+    "data/templates/criminal_history_releases.docx": "6504167448297a4dbd7912a9901edd3b2080259a2489b6c3079d011ac108529c",
+    "data/templates/fee_waiver_affidavit.docx": "7e48fb9910d9cf13a3d6537076358a7597ce7dc8ce3b447375fd0c66c63fb030",
+    "data/templates/felony_name_change_notices.docx": "8abbe7454799623e8cc0722743f8999a11b377b71eaa8084ab51b8a3eb9e3557",
+    "data/templates/inmate_name_change_affidavit.docx": "26e8fdfa4fa95df52b862be2c93223eb7fd8b9163268b1d1a0442f70452832e7",
+    "data/templates/parental_hearing_notice.docx": "70a3438eefaec669fbb918bfec624ed26f4fedf8e40d6634cd82a236e06429f5",
+    "data/templates/parental_personal_service.docx": "6737ce99da4e7faf5a8170e85cc536c5ebdb422457f68e4b920404cc39891c0e",
+    "data/templates/parental_publication_request.docx": "2bf4a2275a42267269d6db0422b42534532861b004800b9666d10db2c5b3081f",
+    "data/templates/proposed_name_change_order.docx": "eea7a0388c32a1029400e1c11d1b2f279abe1da09fe38547eeac8ee2263fff5d",
+    "data/templates/README.md": "ac46795db98c5aa0e138162898539caf51d43435b65c5797c038d3d2694d8cad",
+    "data/static/fonts/Apache-2.0.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "data/static/fonts/DejaVu-LICENSE.txt": "e0b064ffb25f664e43e30a2e38c1cab4e51032feee9b077b34af1c961f8005e9",
+    "data/static/fonts/DejaVuSans.ttf": "b4c632e3cdf9acc7f28758fb5a323c8524d7fc6660d46904d9b6cbe2809c419c",
+    "data/static/fonts/Droid-NOTICE.txt": "fad131170c88f9be0966339f7bb936f47763ccf080695cd535bfa71ac7661cc3",
+    "data/static/fonts/DroidSansFallbackFull.ttf": "acb6440a713d880a13a21b468ba7cd43f5a2b2934972e51be791c880730777b8"
+  },
+  "remaining": [
+    "Client-supplied mailing-affidavit template is required before automating proof of mailing.",
+    "Full GitHub workflow for this local branch has not been run."
+  ],
+  "coverage_note": "Nine distinct focused scenarios pass on their latest run across the recorded revisions; this is not a full-suite rerun on a single final revision. Final 40-file Docker parity was checked separately.",
+  "final_output_invariants": {
+    "editable_application_fields": 156,
+    "prior_typed_signatures_and_execution_dates_cleared_for_print": true,
+    "requested_name_matches_order_after_edit": true,
+    "empty_signature_placement_widgets_removed": true,
+    "docker_production_files_match": 40
+  }
+}

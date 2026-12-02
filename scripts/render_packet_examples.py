@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('packet_samples',ROOT/'tests/test_packet_templates.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 out=ROOT.parent/'template-previews/ApplicationForNameChange/packet';out.mkdir(parents=True,exist_ok=True)
 c=m.context()
-names=['criminal_history_releases','proposed_name_change_order','felony_name_change_notices','inmate_name_change_affidavit','parental_hearing_notice','parental_personal_service','parental_publication_request','fee_waiver_affidavit','Application_for_name_change_next_steps']
+names=['criminal_history_releases','proposed_name_change_order','felony_name_change_notices','inmate_name_change_affidavit','parental_hearing_notice','parental_personal_service','parental_publication_request','Application_for_name_change_next_steps']
 for name in names:
  c=m.context()
  if name.startswith('parental_'):

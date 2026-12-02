@@ -26,6 +26,43 @@ def render(name,c):
   text+='\n'+'\n'.join(c.text for t in doc.tables for row in t.rows for c in row.cells)
   return text,doc
 class PacketTemplates(unittest.TestCase):
+ def test_hennepin_guide_and_local_mail_deadline_are_county_specific(self):
+  for county in ['Hennepin','Ramsey']:
+   with self.subTest(county=county):
+    c=context();c.update(district_court_county=county,hennepin_packet=county=='Hennepin',parental_notice_needed=True,parent_address_known=True,parent_service_method_active='certified_mail',included_children=[Person('Avery Child')],parents_nonapplicant_unknown=False)
+    text,_=render('Application_for_name_change_next_steps.docx',c)
+    self.assertEqual('February 2026' in text,county=='Hennepin')
+    self.assertEqual('14 days' in text,county=='Hennepin')
+    self.assertIn('mailing affidavit',text)
+ def test_signatures_are_personal_and_previews_are_unsigned(self):
+  c=context()
+  for person in c['release_people']:
+   person.packet_signature_output='/s/ '+person.name.full()
+  c['users'][0].packet_signature_output='/s/ Robin Original'
+  c['users'][0].packet_signed_date='December 1, 2026'
+  c['users'][0].packet_signed_place='Ramsey County, Minnesota'
+  for name in ['criminal_history_releases.docx','inmate_name_change_affidavit.docx']:
+   c['i']='final'
+   text,_=render(name,c)
+   self.assertIn('/s/ Robin Original',text)
+   if name=='criminal_history_releases.docx':self.assertIn('/s/ Jamie Spouse',text)
+   else:self.assertNotIn('/s/ Jamie Spouse',text)
+   c['i']='preview'
+   text,_=render(name,c)
+   self.assertNotIn('/s/',text)
+   self.assertNotIn('December 1, 2026',text)
+  for name in ['proposed_name_change_order.docx','parental_personal_service.docx','parental_publication_request.docx','felony_name_change_notices.docx']:
+   c['i']='final'
+   text,_=render(name,c)
+   self.assertNotIn('/s/',text)
+
+ def test_printable_instructions_use_full_titles_without_form_codes(self):
+  import re
+  c=context();c.update(hennepin_packet=True,has_felony=True,parental_notice_needed=True,parent_address_known=False,parent_service_method_active='personal_service',users1_inmate_in_correctional_facility_and_submitting_inmate_aff=True)
+  text,_=render('Application_for_name_change_next_steps.docx',c)
+  self.assertFalse(re.search(r'\b(?:NAM|FEE)\d{3}\b',text))
+  for title in ['Application for Name Change','Proposed Order Granting Name Change','Criminal History Check Release','Name Change Notice for Person with a Felony Conviction','Inmate Affidavit for Name Change','Affidavit in Support of Order for Publication and Order for Publication','Notice to Persons Who Have Had Their Name Changed']:
+   self.assertIn(title,text)
  def test_certified_mail_checklist_does_not_instruct_personal_service(self):
   c=context();c.update(hennepin_packet=True,parental_notice_needed=True,parent_address_known=True,parent_service_method_active='certified_mail',included_children=[Person('Avery Child')],included_children_names='Avery Child',parents_nonapplicant_unknown=False)
   text,_=render('Application_for_name_change_next_steps.docx',c)
@@ -47,16 +84,6 @@ class PacketTemplates(unittest.TestCase):
   for name in ['felony_name_change_notices.docx','inmate_name_change_affidavit.docx','parental_hearing_notice.docx','parental_personal_service.docx','parental_publication_request.docx','Application_for_name_change_next_steps.docx']:
    with self.subTest(name=name):
     text,_=render(name,c);self.assertNotIn('{{',text)
- def test_fee_waiver_skip_routes_exclude_stale_financial_answers(self):
-  c=context()
-  text,_=render('fee_waiver_affidavit.docx',c)
-  self.assertIn('Medical emergency',text);self.assertIn('36000.00',text)
-  c.update(fee_legal_services=True,fee_financial_details=False,fee_full_details=False,fee_lawyer_name='Counsel Example',fee_lawyer_program='Legal Aid')
-  text,_=render('fee_waiver_affidavit.docx',c)
-  self.assertIn('Counsel Example',text);self.assertNotIn('Medical emergency',text);self.assertNotIn('36000.00',text)
-  c.update(fee_legal_services=False,fee_public_assistance='listed',fee_benefits=NS(true_values=lambda:['SNAP']))
-  text,_=render('fee_waiver_affidavit.docx',c)
-  self.assertIn('SNAP',text);self.assertNotIn('36000.00',text)
  def test_hennepin_separate_orders(self):
   c=context();c['order_people']=[dict(caption='Robin Original',requested_caption='Robin Newname',primary=True,spouse=False,children=''),dict(caption='Jamie Spouse',requested_caption='Jamie Newname',primary=False,spouse=True,children='')]
   text,_=render('proposed_name_change_order.docx',c)

@@ -1,0 +1,1289 @@
+{
+  "district_court_county": {
+    "page": 1,
+    "rect": [
+      129,
+      661,
+      287,
+      676
+    ],
+    "type": "text",
+    "label": "district court county"
+  },
+  "docket_number": {
+    "page": 1,
+    "rect": [
+      405,
+      661,
+      539,
+      676
+    ],
+    "type": "text",
+    "label": "docket number"
+  },
+  "judicial_district": {
+    "page": 1,
+    "rect": [
+      154,
+      637,
+      287,
+      652
+    ],
+    "type": "text",
+    "label": "judicial district"
+  },
+  "case_type": {
+    "page": 1,
+    "rect": [
+      367,
+      637,
+      539,
+      652
+    ],
+    "type": "text",
+    "label": "case type"
+  },
+  "packet_caption": {
+    "page": 1,
+    "rect": [
+      73,
+      605,
+      269,
+      620
+    ],
+    "type": "text",
+    "label": "Plaintiff/Petitioner"
+  },
+  "including_pleadings": {
+    "page": 1,
+    "rect": [
+      109,
+      350.64000000000004,
+      116,
+      357.64000000000004
+    ],
+    "type": "checkbox",
+    "label": "including pleadings"
+  },
+  "copy_fees_only": {
+    "page": 1,
+    "rect": [
+      109,
+      267.18000000000006,
+      116,
+      274.18000000000006
+    ],
+    "type": "checkbox",
+    "label": "copy fees only"
+  },
+  "legal_services": {
+    "page": 1,
+    "rect": [
+      91,
+      239.23000000000002,
+      98,
+      246.23000000000002
+    ],
+    "type": "checkbox",
+    "label": "legal services"
+  },
+  "lawyer_name": {
+    "page": 1,
+    "rect": [
+      206,
+      199,
+      530,
+      214
+    ],
+    "type": "text",
+    "label": "lawyer name"
+  },
+  "lawyer_program": {
+    "page": 1,
+    "rect": [
+      269,
+      176,
+      530,
+      191
+    ],
+    "type": "text",
+    "label": "lawyer program"
+  },
+  "no_assistance": {
+    "page": 2,
+    "rect": [
+      91,
+      708.72,
+      98,
+      715.72
+    ],
+    "type": "checkbox",
+    "label": "no assistance"
+  },
+  "receives_assistance": {
+    "page": 2,
+    "rect": [
+      91,
+      658.26,
+      98,
+      665.26
+    ],
+    "type": "checkbox",
+    "label": "receives assistance"
+  },
+  "listed_assistance": {
+    "page": 2,
+    "rect": [
+      127,
+      635.03,
+      134,
+      642.03
+    ],
+    "type": "checkbox",
+    "label": "listed assistance"
+  },
+  "benefit_0": {
+    "page": 2,
+    "rect": [
+      145,
+      618.84,
+      152,
+      625.84
+    ],
+    "type": "checkbox",
+    "label": "4a. SSI"
+  },
+  "benefit_1": {
+    "page": 2,
+    "rect": [
+      145,
+      602.87,
+      152,
+      609.87
+    ],
+    "type": "checkbox",
+    "label": "4a. MSA or Emergency MSA"
+  },
+  "benefit_2": {
+    "page": 2,
+    "rect": [
+      145,
+      586.91,
+      152,
+      593.91
+    ],
+    "type": "checkbox",
+    "label": "4a. GA or Emergency GA"
+  },
+  "benefit_3": {
+    "page": 2,
+    "rect": [
+      145,
+      570.89,
+      152,
+      577.89
+    ],
+    "type": "checkbox",
+    "label": "4a. SNAP"
+  },
+  "benefit_4": {
+    "page": 2,
+    "rect": [
+      145,
+      554.92,
+      152,
+      561.92
+    ],
+    "type": "checkbox",
+    "label": "4a. MFIP, DWP, or Work Participation Cash Benefit"
+  },
+  "benefit_5": {
+    "page": 2,
+    "rect": [
+      145,
+      524.44,
+      152,
+      531.44
+    ],
+    "type": "checkbox",
+    "label": "4a. MinnesotaCare or Medical Assistance"
+  },
+  "benefit_6": {
+    "page": 2,
+    "rect": [
+      145,
+      508.48,
+      152,
+      515.48
+    ],
+    "type": "checkbox",
+    "label": "4a. Medicare part D extra help or government payment of part B premiums"
+  },
+  "benefit_7": {
+    "page": 2,
+    "rect": [
+      145,
+      478.0,
+      152,
+      485.0
+    ],
+    "type": "checkbox",
+    "label": "4a. Emergency Assistance or county crisis funds"
+  },
+  "benefit_8": {
+    "page": 2,
+    "rect": [
+      145,
+      461.98,
+      152,
+      468.98
+    ],
+    "type": "checkbox",
+    "label": "4a. Energy or Fuel Assistance"
+  },
+  "other_assistance": {
+    "page": 2,
+    "rect": [
+      127,
+      415.56,
+      134,
+      422.56
+    ],
+    "type": "checkbox",
+    "label": "other assistance"
+  },
+  "other_program": {
+    "page": 2,
+    "rect": [
+      173,
+      398,
+      530,
+      413
+    ],
+    "type": "text",
+    "label": "other program"
+  },
+  "household_size": {
+    "page": 2,
+    "rect": [
+      186,
+      237,
+      305,
+      252
+    ],
+    "type": "text",
+    "label": "household size"
+  },
+  "household_1_name": {
+    "page": 2,
+    "rect": [
+      100,
+      110.5,
+      318,
+      125
+    ],
+    "type": "text",
+    "label": "5. Household member 1: name"
+  },
+  "household_1_age": {
+    "page": 2,
+    "rect": [
+      325,
+      110.5,
+      358,
+      125
+    ],
+    "type": "text",
+    "label": "5. Household member 1: age"
+  },
+  "household_1_relationship": {
+    "page": 2,
+    "rect": [
+      365,
+      110.5,
+      538,
+      125
+    ],
+    "type": "text",
+    "label": "5. Household member 1: relationship"
+  },
+  "household_2_name": {
+    "page": 2,
+    "rect": [
+      100,
+      95.35000000000002,
+      318,
+      109.85000000000002
+    ],
+    "type": "text",
+    "label": "5. Household member 2: name"
+  },
+  "household_2_age": {
+    "page": 2,
+    "rect": [
+      325,
+      95.35000000000002,
+      358,
+      109.85000000000002
+    ],
+    "type": "text",
+    "label": "5. Household member 2: age"
+  },
+  "household_2_relationship": {
+    "page": 2,
+    "rect": [
+      365,
+      95.35000000000002,
+      538,
+      109.85000000000002
+    ],
+    "type": "text",
+    "label": "5. Household member 2: relationship"
+  },
+  "household_3_name": {
+    "page": 2,
+    "rect": [
+      100,
+      80.20000000000005,
+      318,
+      94.70000000000005
+    ],
+    "type": "text",
+    "label": "5. Household member 3: name"
+  },
+  "household_3_age": {
+    "page": 2,
+    "rect": [
+      325,
+      80.20000000000005,
+      358,
+      94.70000000000005
+    ],
+    "type": "text",
+    "label": "5. Household member 3: age"
+  },
+  "household_3_relationship": {
+    "page": 2,
+    "rect": [
+      365,
+      80.20000000000005,
+      538,
+      94.70000000000005
+    ],
+    "type": "text",
+    "label": "5. Household member 3: relationship"
+  },
+  "household_4_name": {
+    "page": 2,
+    "rect": [
+      100,
+      65.04999999999995,
+      318,
+      79.54999999999995
+    ],
+    "type": "text",
+    "label": "5. Household member 4: name"
+  },
+  "household_4_age": {
+    "page": 2,
+    "rect": [
+      325,
+      65.04999999999995,
+      358,
+      79.54999999999995
+    ],
+    "type": "text",
+    "label": "5. Household member 4: age"
+  },
+  "household_4_relationship": {
+    "page": 2,
+    "rect": [
+      365,
+      65.04999999999995,
+      538,
+      79.54999999999995
+    ],
+    "type": "text",
+    "label": "5. Household member 4: relationship"
+  },
+  "household_5_name": {
+    "page": 3,
+    "rect": [
+      100,
+      691.0,
+      318,
+      705.5
+    ],
+    "type": "text",
+    "label": "5. Household member 5: name"
+  },
+  "household_5_age": {
+    "page": 3,
+    "rect": [
+      325,
+      691.0,
+      358,
+      705.5
+    ],
+    "type": "text",
+    "label": "5. Household member 5: age"
+  },
+  "household_5_relationship": {
+    "page": 3,
+    "rect": [
+      365,
+      691.0,
+      538,
+      705.5
+    ],
+    "type": "text",
+    "label": "5. Household member 5: relationship"
+  },
+  "household_6_name": {
+    "page": 3,
+    "rect": [
+      100,
+      675.85,
+      318,
+      690.35
+    ],
+    "type": "text",
+    "label": "5. Household member 6: name"
+  },
+  "household_6_age": {
+    "page": 3,
+    "rect": [
+      325,
+      675.85,
+      358,
+      690.35
+    ],
+    "type": "text",
+    "label": "5. Household member 6: age"
+  },
+  "household_6_relationship": {
+    "page": 3,
+    "rect": [
+      365,
+      675.85,
+      538,
+      690.35
+    ],
+    "type": "text",
+    "label": "5. Household member 6: relationship"
+  },
+  "household_7_name": {
+    "page": 3,
+    "rect": [
+      100,
+      660.7,
+      318,
+      675.2
+    ],
+    "type": "text",
+    "label": "5. Household member 7: name"
+  },
+  "household_7_age": {
+    "page": 3,
+    "rect": [
+      325,
+      660.7,
+      358,
+      675.2
+    ],
+    "type": "text",
+    "label": "5. Household member 7: age"
+  },
+  "household_7_relationship": {
+    "page": 3,
+    "rect": [
+      365,
+      660.7,
+      538,
+      675.2
+    ],
+    "type": "text",
+    "label": "5. Household member 7: relationship"
+  },
+  "income_job": {
+    "page": 3,
+    "rect": [
+      109,
+      589.38,
+      116,
+      596.38
+    ],
+    "type": "checkbox",
+    "label": "income job"
+  },
+  "income_unemployment": {
+    "page": 3,
+    "rect": [
+      217,
+      589.38,
+      224,
+      596.38
+    ],
+    "type": "checkbox",
+    "label": "income unemployment"
+  },
+  "income_social_security": {
+    "page": 3,
+    "rect": [
+      361,
+      589.38,
+      368,
+      596.38
+    ],
+    "type": "checkbox",
+    "label": "income social security"
+  },
+  "income_child_support": {
+    "page": 3,
+    "rect": [
+      109,
+      565.14,
+      116,
+      572.14
+    ],
+    "type": "checkbox",
+    "label": "income child support"
+  },
+  "income_spousal_support": {
+    "page": 3,
+    "rect": [
+      217,
+      565.14,
+      224,
+      572.14
+    ],
+    "type": "checkbox",
+    "label": "income spousal support"
+  },
+  "income_trust": {
+    "page": 3,
+    "rect": [
+      361,
+      565.14,
+      368,
+      572.14
+    ],
+    "type": "checkbox",
+    "label": "income trust"
+  },
+  "income_other": {
+    "page": 3,
+    "rect": [
+      109,
+      541.2,
+      116,
+      548.2
+    ],
+    "type": "checkbox",
+    "label": "income other"
+  },
+  "income_other_details": {
+    "page": 3,
+    "rect": [
+      122,
+      479,
+      538,
+      537
+    ],
+    "type": "multiline",
+    "label": "6. Other income details"
+  },
+  "monthly_total": {
+    "page": 3,
+    "rect": [
+      379,
+      223,
+      494,
+      238
+    ],
+    "type": "text",
+    "label": "monthly total"
+  },
+  "average_income": {
+    "page": 3,
+    "rect": [
+      109,
+      180.77999999999997,
+      116,
+      187.77999999999997
+    ],
+    "type": "checkbox",
+    "label": "average income"
+  },
+  "monthly_average": {
+    "page": 3,
+    "rect": [
+      406,
+      177,
+      503,
+      192
+    ],
+    "type": "text",
+    "label": "monthly average"
+  },
+  "not_married": {
+    "page": 3,
+    "rect": [
+      112.72,
+      156.77999999999997,
+      119.72,
+      163.77999999999997
+    ],
+    "type": "checkbox",
+    "label": "not married"
+  },
+  "married": {
+    "page": 3,
+    "rect": [
+      217,
+      110.27999999999997,
+      224,
+      117.27999999999997
+    ],
+    "type": "checkbox",
+    "label": "married"
+  },
+  "separated": {
+    "page": 3,
+    "rect": [
+      289,
+      110.27999999999997,
+      296,
+      117.27999999999997
+    ],
+    "type": "checkbox",
+    "label": "separated"
+  },
+  "getting_divorce": {
+    "page": 3,
+    "rect": [
+      361,
+      110.27999999999997,
+      368,
+      117.27999999999997
+    ],
+    "type": "checkbox",
+    "label": "getting divorce"
+  },
+  "spouse_income": {
+    "page": 4,
+    "rect": [
+      420,
+      706,
+      530,
+      721
+    ],
+    "type": "text",
+    "label": "spouse income"
+  },
+  "spouse_income_sources": {
+    "page": 4,
+    "rect": [
+      240,
+      684,
+      530,
+      699
+    ],
+    "type": "text",
+    "label": "spouse income sources"
+  },
+  "spouse_income_unknown": {
+    "page": 4,
+    "rect": [
+      109,
+      595,
+      539,
+      624
+    ],
+    "type": "multiline",
+    "label": "spouse income unknown"
+  },
+  "no_other_income": {
+    "page": 4,
+    "rect": [
+      91,
+      575.28,
+      98,
+      582.28
+    ],
+    "type": "checkbox",
+    "label": "no other income"
+  },
+  "has_other_income": {
+    "page": 4,
+    "rect": [
+      91,
+      528.85,
+      98,
+      535.85
+    ],
+    "type": "checkbox",
+    "label": "has other income"
+  },
+  "other_income_1_name": {
+    "page": 4,
+    "rect": [
+      114,
+      471.5,
+      287,
+      486
+    ],
+    "type": "text",
+    "label": "8. Household income 1: name"
+  },
+  "other_income_1_amount": {
+    "page": 4,
+    "rect": [
+      303,
+      471.5,
+      394,
+      486
+    ],
+    "type": "text",
+    "label": "8. Household income 1: amount"
+  },
+  "other_income_1_source": {
+    "page": 4,
+    "rect": [
+      402,
+      471.5,
+      538,
+      486
+    ],
+    "type": "text",
+    "label": "8. Household income 1: source"
+  },
+  "other_income_2_name": {
+    "page": 4,
+    "rect": [
+      114,
+      456.35,
+      287,
+      470.85
+    ],
+    "type": "text",
+    "label": "8. Household income 2: name"
+  },
+  "other_income_2_amount": {
+    "page": 4,
+    "rect": [
+      303,
+      456.35,
+      394,
+      470.85
+    ],
+    "type": "text",
+    "label": "8. Household income 2: amount"
+  },
+  "other_income_2_source": {
+    "page": 4,
+    "rect": [
+      402,
+      456.35,
+      538,
+      470.85
+    ],
+    "type": "text",
+    "label": "8. Household income 2: source"
+  },
+  "other_income_3_name": {
+    "page": 4,
+    "rect": [
+      114,
+      441.2,
+      287,
+      455.7
+    ],
+    "type": "text",
+    "label": "8. Household income 3: name"
+  },
+  "other_income_3_amount": {
+    "page": 4,
+    "rect": [
+      303,
+      441.2,
+      394,
+      455.7
+    ],
+    "type": "text",
+    "label": "8. Household income 3: amount"
+  },
+  "other_income_3_source": {
+    "page": 4,
+    "rect": [
+      402,
+      441.2,
+      538,
+      455.7
+    ],
+    "type": "text",
+    "label": "8. Household income 3: source"
+  },
+  "yearly_income": {
+    "page": 4,
+    "rect": [
+      407,
+      386,
+      530,
+      401
+    ],
+    "type": "text",
+    "label": "yearly income"
+  },
+  "below_poverty": {
+    "page": 4,
+    "rect": [
+      91,
+      365.76000000000005,
+      98,
+      372.76000000000005
+    ],
+    "type": "checkbox",
+    "label": "below poverty"
+  },
+  "above_poverty": {
+    "page": 4,
+    "rect": [
+      91,
+      319.32000000000005,
+      98,
+      326.32000000000005
+    ],
+    "type": "checkbox",
+    "label": "above poverty"
+  },
+  "below_household_size": {
+    "page": 4,
+    "rect": [
+      439,
+      362,
+      530,
+      377
+    ],
+    "type": "text",
+    "label": "below household size"
+  },
+  "above_household_size": {
+    "page": 4,
+    "rect": [
+      447,
+      316,
+      530,
+      331
+    ],
+    "type": "text",
+    "label": "above household size"
+  },
+  "expense_housing": {
+    "page": 5,
+    "rect": [
+      225,
+      647,
+      287,
+      662
+    ],
+    "type": "text",
+    "label": "10. Monthly housing"
+  },
+  "expense_utilities": {
+    "page": 5,
+    "rect": [
+      225,
+      624.5,
+      287,
+      639.5
+    ],
+    "type": "text",
+    "label": "10. Monthly utilities"
+  },
+  "expense_food": {
+    "page": 5,
+    "rect": [
+      225,
+      602,
+      287,
+      617
+    ],
+    "type": "text",
+    "label": "10. Monthly food"
+  },
+  "expense_car_payments": {
+    "page": 5,
+    "rect": [
+      225,
+      579.5,
+      287,
+      594.5
+    ],
+    "type": "text",
+    "label": "10. Monthly car payments"
+  },
+  "expense_car_insurance": {
+    "page": 5,
+    "rect": [
+      225,
+      557,
+      287,
+      572
+    ],
+    "type": "text",
+    "label": "10. Monthly car insurance"
+  },
+  "expense_spousal_support": {
+    "page": 5,
+    "rect": [
+      225,
+      534.5,
+      287,
+      549.5
+    ],
+    "type": "text",
+    "label": "10. Monthly spousal support"
+  },
+  "expense_child_support": {
+    "page": 5,
+    "rect": [
+      477,
+      647,
+      539,
+      662
+    ],
+    "type": "text",
+    "label": "10. Monthly child support"
+  },
+  "expense_childcare": {
+    "page": 5,
+    "rect": [
+      477,
+      624.5,
+      539,
+      639.5
+    ],
+    "type": "text",
+    "label": "10. Monthly childcare"
+  },
+  "expense_medical": {
+    "page": 5,
+    "rect": [
+      477,
+      602,
+      539,
+      617
+    ],
+    "type": "text",
+    "label": "10. Monthly medical"
+  },
+  "expense_phone": {
+    "page": 5,
+    "rect": [
+      477,
+      579.5,
+      539,
+      594.5
+    ],
+    "type": "text",
+    "label": "10. Monthly phone"
+  },
+  "expense_other": {
+    "page": 5,
+    "rect": [
+      477,
+      557,
+      539,
+      572
+    ],
+    "type": "text",
+    "label": "10. Monthly other"
+  },
+  "expense_other_description": {
+    "page": 5,
+    "rect": [
+      361,
+      535,
+      467,
+      550
+    ],
+    "type": "text",
+    "label": "10. Other expense description"
+  },
+  "debt": {
+    "page": 5,
+    "rect": [
+      120,
+      502,
+      215,
+      517
+    ],
+    "type": "text",
+    "label": "debt"
+  },
+  "cash": {
+    "page": 5,
+    "rect": [
+      148,
+      402,
+      228,
+      417
+    ],
+    "type": "text",
+    "label": "cash"
+  },
+  "accounts": {
+    "page": 5,
+    "rect": [
+      382,
+      402,
+      480,
+      417
+    ],
+    "type": "text",
+    "label": "accounts"
+  },
+  "vehicle_1_description": {
+    "page": 5,
+    "rect": [
+      183,
+      303,
+      413,
+      318
+    ],
+    "type": "text",
+    "label": "13. Vehicle 1: year and make"
+  },
+  "vehicle_1_equity": {
+    "page": 5,
+    "rect": [
+      437,
+      303,
+      530,
+      318
+    ],
+    "type": "text",
+    "label": "13. Vehicle 1: equity"
+  },
+  "vehicle_2_description": {
+    "page": 5,
+    "rect": [
+      183,
+      262,
+      413,
+      277
+    ],
+    "type": "text",
+    "label": "13. Vehicle 2: year and make"
+  },
+  "vehicle_2_equity": {
+    "page": 5,
+    "rect": [
+      437,
+      262,
+      530,
+      277
+    ],
+    "type": "text",
+    "label": "13. Vehicle 2: equity"
+  },
+  "home_1_equity": {
+    "page": 5,
+    "rect": [
+      435,
+      236,
+      530,
+      251
+    ],
+    "type": "text",
+    "label": "13. Home equity"
+  },
+  "real_estate_1_equity": {
+    "page": 5,
+    "rect": [
+      435,
+      209.5,
+      530,
+      224.5
+    ],
+    "type": "text",
+    "label": "13. Other real-estate equity"
+  },
+  "personal_1_description": {
+    "page": 5,
+    "rect": [
+      109,
+      160.5,
+      323,
+      175.5
+    ],
+    "type": "text",
+    "label": "13. Personal property 1: description"
+  },
+  "personal_1_equity": {
+    "page": 5,
+    "rect": [
+      435,
+      160.5,
+      530,
+      175.5
+    ],
+    "type": "text",
+    "label": "13. Personal property 1: equity"
+  },
+  "personal_2_description": {
+    "page": 5,
+    "rect": [
+      109,
+      138,
+      323,
+      153
+    ],
+    "type": "text",
+    "label": "13. Personal property 2: description"
+  },
+  "personal_2_equity": {
+    "page": 5,
+    "rect": [
+      435,
+      138,
+      530,
+      153
+    ],
+    "type": "text",
+    "label": "13. Personal property 2: equity"
+  },
+  "personal_3_description": {
+    "page": 5,
+    "rect": [
+      109,
+      115.5,
+      323,
+      130.5
+    ],
+    "type": "text",
+    "label": "13. Personal property 3: description"
+  },
+  "personal_3_equity": {
+    "page": 5,
+    "rect": [
+      435,
+      115.5,
+      530,
+      130.5
+    ],
+    "type": "text",
+    "label": "13. Personal property 3: equity"
+  },
+  "other_reasons": {
+    "page": 6,
+    "rect": [
+      91,
+      525,
+      539,
+      670
+    ],
+    "type": "multiline",
+    "label": "14. Other reasons for requesting a fee waiver"
+  },
+  "fee_date": {
+    "page": 6,
+    "rect": [
+      104,
+      446,
+      251,
+      461
+    ],
+    "type": "text",
+    "label": "fee date"
+  },
+  "fee_signature_text": {
+    "page": 6,
+    "rect": [
+      348,
+      446,
+      530,
+      463
+    ],
+    "type": "text",
+    "label": "fee signature text"
+  },
+  "fee_drawn_signature": {
+    "page": 6,
+    "rect": [
+      348,
+      446,
+      530,
+      470
+    ],
+    "type": "signature",
+    "label": "fee drawn signature"
+  },
+  "fee_signed_place": {
+    "page": 6,
+    "rect": [
+      232,
+      422,
+      530,
+      437
+    ],
+    "type": "text",
+    "label": "fee signed place"
+  },
+  "applicant_name": {
+    "page": 6,
+    "rect": [
+      110,
+      398,
+      431,
+      413
+    ],
+    "type": "text",
+    "label": "applicant name"
+  },
+  "address": {
+    "page": 6,
+    "rect": [
+      120,
+      382,
+      431,
+      397
+    ],
+    "type": "text",
+    "label": "address"
+  },
+  "city_state_zip": {
+    "page": 6,
+    "rect": [
+      151,
+      366,
+      431,
+      381
+    ],
+    "type": "text",
+    "label": "city state zip"
+  },
+  "phone": {
+    "page": 6,
+    "rect": [
+      112,
+      350,
+      431,
+      365
+    ],
+    "type": "text",
+    "label": "phone"
+  },
+  "email": {
+    "page": 6,
+    "rect": [
+      108,
+      334,
+      431,
+      349
+    ],
+    "type": "text",
+    "label": "email"
+  }
+}

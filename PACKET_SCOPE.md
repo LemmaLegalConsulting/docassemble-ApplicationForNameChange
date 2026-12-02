@@ -1,6 +1,6 @@
 # Name change packet scope and comparison
 
-Reviewed November 25, 2026. This is a development implementation for an adult application, including a spouse and up to five children requesting name changes. It is a packet preparation tool; court approval, filing, execution, and service still happen separately.
+Implementation updated December 1, 2026; parent/child court review was performed November 25, 2026. This is a development implementation for an adult application, including a spouse and up to five children requesting name changes. It is a packet preparation tool; court approval, filing, execution, and service still happen separately.
 
 ## What the packet generates
 
@@ -13,13 +13,13 @@ Reviewed November 25, 2026. This is a development implementation for an adult ap
 | NAM105 inmate affidavit | First request during this confinement | Review the confinement declaration and reason, then execute |
 | Hearing notice and NAM205 personal-service affidavit | Included children with one identified other parent and known address | Obtain hearing details; actual server completes delivery facts and affidavit |
 | Hearing notice and NAM207 publication request | Identified other parent with unknown address outside Hennepin | File application before signing its declaration; judge decides alternative notice; newspaper supplies publication proof |
-| FEE102 adaptation (current 07/24 content) | Non-inmate fee-waiver request | Review financial declarations, sign, attach proof, file confidentially |
+| Official FEE102 PDF, Rev 07/24 (six court pages) | Non-inmate fee-waiver request | Review financial declarations, sign, attach proof, file confidentially |
 | Official blank FEE201 | Inmate fee-waiver request | Check eligibility, fill financial affidavit, obtain correctional account records and authorization |
 | NAM101, NAM106, conditional NAM204/NAM206/FEE101, current Hennepin guide link | Applicable instructions | Follow current court and county requirements |
 | Hennepin certified-mail instructions | Known-address other parent in Hennepin | Obtain court mailing affidavit; actual mailing, delivery records, and affidavit are still required |
 | Personalized next steps | All supported routes | Review the checklist with the forms |
 
-FEE102 is a clearly labeled content adaptation, not a facsimile of the six-page court PDF. Financial details may expand. It is individually downloadable and excluded from the combined public court bundle. Other documents may also contain sensitive information; follow the court's filing classifications.
+FEE102 uses the official six-page court PDF with fillable answer fields added. Original page artwork, wording, court instructions, identifiers, and QR codes are preserved. Answers that exceed a field or row capacity appear on labeled confidential continuation pages with the applicant and court file number. It is individually downloadable and excluded from the combined public court bundle. Other documents may also contain sensitive information; follow the court's filing classifications.
 
 ## LHI comparison actually performed
 

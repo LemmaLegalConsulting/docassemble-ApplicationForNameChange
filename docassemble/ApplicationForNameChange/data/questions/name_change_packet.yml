@@ -1,21 +1,21 @@
 ---
 objects:
   - felony_notices: DAList.using(object_type=DAObject, auto_gather=False)
-  - Court_name_change_instructions: ALStaticDocument.using(title="Official court instructions (NAM101)", filename="NAM101.pdf", enabled=True)
-  - After_name_change_notice: ALStaticDocument.using(title="After your name change (NAM106)", filename="NAM106.pdf", enabled=True)
-  - Personal_service_instructions: ALStaticDocument.using(title="Personal service instructions (NAM204)", filename="NAM204.pdf", enabled=False)
-  - Publication_instructions: ALStaticDocument.using(title="Publication instructions (NAM206)", filename="NAM206.pdf", enabled=False)
-  - Fee_waiver_instructions: ALStaticDocument.using(title="Fee waiver instructions (FEE101)", filename="FEE101.pdf", enabled=False)
-  - Hennepin_name_change_instructions: ALStaticDocument.using(title="Hennepin supplemental instructions", filename="NAM101-supp.pdf", enabled=False)
-  - Inmate_fee_waiver_form: ALStaticDocument.using(title="Inmate fee waiver (FEE201, complete separately)", filename="FEE201.pdf", enabled=False)
-  - Proposed_name_change_order: ALDocument.using(title="Proposed order (NAM107)", filename="proposed_name_change_order", enabled=True, has_addendum=False)
-  - Criminal_history_releases: ALDocument.using(title="Criminal history releases (NAM103)", filename="criminal_history_releases", enabled=False, has_addendum=False)
-  - Felony_name_change_notices: ALDocument.using(title="Felony notices (NAM104)", filename="felony_name_change_notices", enabled=False, has_addendum=False)
-  - Inmate_name_change_affidavit: ALDocument.using(title="Inmate affidavit (NAM105)", filename="inmate_name_change_affidavit", enabled=False, has_addendum=False)
-  - Parental_hearing_notice: ALDocument.using(title="Notice to the other parent", filename="parental_hearing_notice", enabled=False, has_addendum=False)
-  - Parental_personal_service: ALDocument.using(title="Personal service affidavit (NAM205)", filename="parental_personal_service", enabled=False, has_addendum=False)
-  - Parental_publication_request: ALDocument.using(title="Request for publication (NAM207)", filename="parental_publication_request", enabled=False, has_addendum=False)
-  - Fee_waiver_affidavit: ALDocument.using(title="Fee waiver affidavit (FEE102)", filename="fee_waiver_affidavit", enabled=False, has_addendum=False)
+  - Court_name_change_instructions: ALStaticDocument.using(title="Instructions - Name Change Applicants", filename="NAM101.pdf", enabled=True)
+  - After_name_change_notice: ALStaticDocument.using(title="Notice to Persons Who Have Had Their Name Changed", filename="NAM106.pdf", enabled=True)
+  - Personal_service_instructions: ALStaticDocument.using(title="Instructions for Affidavit of Personal Service", filename="NAM204.pdf", enabled=False)
+  - Publication_instructions: ALStaticDocument.using(title="Instructions for Publishing Notice for Name Change of a Minor", filename="NAM206.pdf", enabled=False)
+  - Fee_waiver_instructions: ALStaticDocument.using(title="Instructions - Request to Waive Court Fees and Costs", filename="FEE101.pdf", enabled=False)
+  - Hennepin_name_change_instructions: ALStaticDocument.using(title="Fourth Judicial District Supplemental Name Change Guide", filename="NAM101-supp.pdf", enabled=False)
+  - Inmate_fee_waiver_form: ALStaticDocument.using(title="Inmate’s Affidavit to Request Fee Waiver (complete separately)", filename="FEE201.pdf", enabled=False)
+  - Proposed_name_change_order: ALDocument.using(title="Proposed Order Granting Name Change", filename="proposed_name_change_order", enabled=True, has_addendum=False)
+  - Criminal_history_releases: ALDocument.using(title="Criminal History Check Release", filename="criminal_history_releases", enabled=False, has_addendum=False)
+  - Felony_name_change_notices: ALDocument.using(title="Name Change Notice for Person with a Felony Conviction", filename="felony_name_change_notices", enabled=False, has_addendum=False)
+  - Inmate_name_change_affidavit: ALDocument.using(title="Inmate Affidavit for Name Change", filename="inmate_name_change_affidavit", enabled=False, has_addendum=False)
+  - Parental_hearing_notice: ALDocument.using(title="Notice of Hearing - Minor Name Change", filename="parental_hearing_notice", enabled=False, has_addendum=False)
+  - Parental_personal_service: ALDocument.using(title="Affidavit of Personal Service", filename="parental_personal_service", enabled=False, has_addendum=False)
+  - Parental_publication_request: ALDocument.using(title="Affidavit in Support of Order for Publication and Order for Publication", filename="parental_publication_request", enabled=False, has_addendum=False)
+  - Fee_waiver_affidavit: OfficialFeeWaiver.using(title="Affidavit to Request Fee Waiver", filename="fee_waiver_affidavit", enabled=False, has_addendum=False)
 ---
 comment: |
   Minnesota judicial district for each county, used to fill the court caption.
@@ -253,7 +253,7 @@ id: inmate repeat request help
 event: inmate_repeat_help
 question: Get help before you ask again
 subquestion: |
-  The inmate affidavit (NAM105) says you have not asked for a name change during this confinement.
+  The Inmate Affidavit for Name Change says you have not asked for a name change during this confinement.
   You told us you have. A lawyer or court administration can tell you if you can still ask.
 
   ${ action_button_html(url_action('inmate_prior_name_change_request'), label='Edit your answer') }
@@ -313,7 +313,7 @@ question: Complete a separate fee request for someone in a correctional facility
 subquestion: |
   People in a correctional facility use a different form to ask for help paying
   court fees. Your downloads will include a blank copy called the Inmate's Affidavit
-  to Request Fee Waiver (FEE201). **This app does not fill it out for you.**
+  to Request Fee Waiver. **This app does not fill it out for you.**
   Read its instructions and complete it, including the required account records
   and permission to release them, before you file. Ask court staff for help if you
   are unsure whether this is the right form.
@@ -379,8 +379,20 @@ subquestion: |
   insurance, or other payments. List where the money comes from, such as a job
   or Social Security. Enter $0 if you have no income.
 fields:
-  - Income sources: fee_income_sources
+  - Where does your income come from?: fee_income_types
+    datatype: checkboxes
+    none of the above: I do not receive income
+    choices:
+      - Job or wages: job
+      - Unemployment: unemployment
+      - Social Security: social_security
+      - Child support: child_support
+      - Spousal support: spousal_support
+      - Trust income: trust
+      - Other income: other
+  - Describe your other income: fee_income_sources
     input type: area
+    show if: fee_income_types['other']
   - Total monthly income before deductions: fee_monthly_income
     datatype: currency
     min: 0
@@ -390,8 +402,14 @@ fields:
 id: fee waiver spouse income known
 question: Do you know your spouse’s income?
 fields:
-  - no label: fee_spouse_income_known
+  - Do you know your spouse's income?: fee_spouse_income_known
     datatype: yesnoradio
+  - We are separated: fee_separated
+    datatype: yesno
+    required: false
+  - We are getting a divorce: fee_getting_divorce
+    datatype: yesno
+    required: false
 ---
 id: fee waiver spouse income
 question: What is your spouse’s income?
@@ -488,13 +506,6 @@ attachment:
   docx template file: parental_publication_request.docx
   tagged pdf: true
 ---
-attachment:
-  name: fee waiver affidavit
-  filename: fee_waiver_affidavit
-  variable name: Fee_waiver_affidavit[i]
-  docx template file: fee_waiver_affidavit.docx
-  tagged pdf: true
----
 id: review packet choices
 continue button field: review_name_change_packet
 question: Review packet information
@@ -545,7 +556,7 @@ event: minor_only_help
 question: Use the minor name change application
 subquestion: |
   Only your children are changing their names. The court has a separate packet for that.
-  Use [NAM202 and the minor packet](https://mncourts.gov/getforms/name-change).
+  Use [Application for Name Change of a Minor and the minor packet](https://mncourts.gov/getforms/name-change).
 
   If you also want to change your own name, edit your answer.
 

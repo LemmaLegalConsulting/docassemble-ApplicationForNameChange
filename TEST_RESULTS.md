@@ -1,5 +1,25 @@
 # Verified local packet tests
 
+## December 1, 2026: Official FEE102 replaces the adaptation
+
+The application now fills the official six-page FEE102 PDF (Rev 07/24). The former Word adaptation and its builder output are removed. Unit checks compare every original court page content stream and media box byte for byte. The source has 117 answer/signature-placement widgets; completed output removes only the drawn-image placement widget and retains 116 editable answer fields. Court wording, identifiers, instructions, and QR codes remain intact. Confidential, labeled continuations preserve overflowing names, narrative answers, household rows, income rows, and property entries.
+
+**50 Python/template tests pass.** Interview checks report **0 errors, 16 warnings, 50 informational findings**; source-only whole-project checks report **0 errors, 31 warnings, 61 informational findings**. The tests cover skip routes, explicit income and marital boxes, hidden-answer clearing, expenses and equity, poverty equality, Unicode appearances, and overflow.
+
+Docker run `20261201-154241` passed seven scenarios; the signature and long-answer cases timed out during startup/navigation. Both passed the focused warmed-server rerun `20261201-155723`, with unchanged application files. All **nine distinct scenarios pass on their latest run**. Actual outputs verify the six official pages, selected SNAP/legal-aid boxes, drawn signature on court page 6, financial/household/property edits, below-guideline clearing, and removal of the fee request. Canonical-field assertions replace prose assertions tied to the removed adaptation.
+
+All six filled court pages and the actual drawn-signature page were visually inspected. The long-answer output has the six original court pages plus two confidential continuation pages; both continuations were inspected without clipping or missing end markers. All 45 application/form-data files in Docker match the local checkout. Results, original-source hash, and scope are recorded in `validation/official-fee102-review.json`. These are focused local tests; the full GitHub workflow has not been run for this change.
+
+## December 1, 2026: Client signing and document feedback
+
+Implemented optional drawn, typed `/s/ Current Name`, and print-and-sign choices for the appropriate people on the application, releases, fee affidavit, and inmate affidavit. Changed reviewed content requires updated unsigned-draft review and fresh signatures. Changing to print clears prior electronic signatures. Service, post-filing, and judicial execution areas remain blank. PDFs retain editable answer and checkbox fields; the two drawn-image placement widgets are removed after their images are applied.
+
+**44 Python/template checks and 10 navigation/expiry checks pass.** The interview checker reports **0 errors, 16 warnings, 50 informational findings**; the source-only project check reports **0 errors, 31 warnings, 62 informational findings**. Warnings include inherited document structure and long official/legal wording.
+
+Nine distinct focused Docker scenarios pass on their latest runs across the recorded revisions. Coverage includes typed/drawn and separate spouse/minor signatures, corrected names in both application/order, re-signing after edits, removal of electronic signatures for print signing, Hennepin certified mail, switching out of and back into Hennepin, extended-Latin/CJK content, and five-child pagination. The final edit/signing-choice scenario passed all 32 steps on run `20261201-144026`. These focused runs are not a full-suite run on one final revision. See `validation/client-feedback-review.json` for results, corrected failures, source hashes, and scope.
+
+Visual review inspected canonical renders of all four changed Word templates and generated application/signature/fee pages. It caught the original drawn-image page association error, now fixed. A real pointer-stroke fixture replaces ALKiln's default dot; the image assertion uses Docassemble's Python runtime. Printed signing blanks and X marks remain available. Official application page content streams/media boxes and the proposed-order judicial XML are unchanged. The mailing affidavit still awaits the client's approved template.
+
 ## November 30, 2026: Manual mobile and accessibility review after PR 9
 
 PR 9 was merged and local main fast-forwarded to `9e6626d`. With the user's confirmation to accept the terms for a fictional session, a hands-on Hennepin adult/child case reached the document screen on mobile. Checks exercised required-field errors and their accessible descriptions, keyboard radios/checkboxes, labelled date inputs, conditional fields, guardian referral and keyboard recovery, parent notification, SNAP fee request, answer review, editing, and regenerated document values.

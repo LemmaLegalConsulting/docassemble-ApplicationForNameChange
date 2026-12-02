@@ -124,3 +124,7 @@ for name in ['criminal_history_releases','inmate_name_change_affidavit']:
 # Apply the same numbering and page-break repair when rebuilding from originals.
 from order_layout import repair_order_template
 repair_order_template(OUT/'proposed_name_change_order.docx')
+
+# Keep optional applicant signatures when rebuilding from court originals.
+from update_signature_templates import update_templates
+update_templates(OUT)
