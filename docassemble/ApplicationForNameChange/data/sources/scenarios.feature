@@ -8,6 +8,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -90,6 +91,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -161,6 +163,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -286,6 +289,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -366,6 +370,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -434,6 +439,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -563,6 +569,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -645,6 +652,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -718,6 +726,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -787,6 +796,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | True | |
       | users[0].release_other_names | Robin Former | |
@@ -849,7 +859,9 @@ Feature: Narrative regression scenarios
     And I download "criminal_history_releases.pdf"
     And the downloaded PDF "criminal_history_releases.pdf" should contain "Robin Former"
     And I download "fee_waiver_affidavit.pdf"
+    And the fee PDF should use the six official court pages
     And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "SNAP"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "benefit_3" should equal "/Yes"
 
   @fee_legal_aid
   Scenario: Robin has a legal aid lawyer
@@ -859,6 +871,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | True | |
       | users[0].release_other_names | Robin Former | |
@@ -921,7 +934,10 @@ Feature: Narrative regression scenarios
     And I download "criminal_history_releases.pdf"
     And the downloaded PDF "criminal_history_releases.pdf" should contain "Robin Former"
     And I download "fee_waiver_affidavit.pdf"
+    And the fee PDF should use the six official court pages
     And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "Counsel Example"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "legal_services" should equal "/Yes"
+    And the downloaded PDF "fee_waiver_affidavit.pdf" field "yearly_income" should equal ""
 
   @fee_full_financial
   Scenario: Robin explains expenses and assets for a fee waiver
@@ -931,6 +947,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | True | |
       | users[0].release_other_names | Robin Former | |
@@ -982,6 +999,7 @@ Feature: Narrative regression scenarios
       | fee_legal_services | False | |
       | fee_public_assistance | none | |
       | fee_household_people.there_are_any | False | |
+      | fee_income_types["job"] | True | |
       | fee_income_sources | Job | |
       | fee_monthly_income | 3000 | |
       | fee_income_is_average | False | |
@@ -1014,6 +1032,7 @@ Feature: Narrative regression scenarios
     And I download "criminal_history_releases.pdf"
     And the downloaded PDF "criminal_history_releases.pdf" should contain "Robin Former"
     And I download "fee_waiver_affidavit.pdf"
+    And the fee PDF should use the six official court pages
     And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "Medical emergency"
     And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "36000.00"
 
@@ -1025,6 +1044,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1096,6 +1116,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1229,6 +1250,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1362,6 +1384,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1445,6 +1468,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1513,6 +1537,7 @@ Feature: Narrative regression scenarios
     When I get to "adult applicant help" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1574,6 +1599,7 @@ Feature: Narrative regression scenarios
     When I get to "residency help" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | False | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1635,6 +1661,7 @@ Feature: Narrative regression scenarios
     When I get to "no relief selected" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1696,6 +1723,7 @@ Feature: Narrative regression scenarios
     When I get to "inmate repeat request help" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1758,6 +1786,7 @@ Feature: Narrative regression scenarios
     When I get to "minor only packet help" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1873,6 +1902,7 @@ Feature: Narrative regression scenarios
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1988,6 +2018,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -2106,6 +2137,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -2174,7 +2206,7 @@ Feature: Narrative regression scenarios
     And the downloaded PDF "proposed_name_change_order.pdf" should contain "Robin"
     And the downloaded PDF "proposed_name_change_order.pdf" should contain "Jamie"
     And the downloaded PDF "proposed_name_change_order.pdf" should contain "IT IS ORDERED that:" exactly 2 times
-    And I should see the phrase "current Hennepin supplemental guide"
+    And I should see the phrase "Fourth Judicial District Supplemental Name Change Guide (February 2026)"
 
   @fee_below_guideline
   Scenario: Robin uses the below-guideline financial route
@@ -2184,6 +2216,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | True | |
       | users[0].release_other_names | Robin Former | |
@@ -2235,6 +2268,7 @@ Feature: Narrative regression scenarios
       | fee_legal_services | False | |
       | fee_public_assistance | none | |
       | fee_household_people.there_are_any | False | |
+      | fee_income_types["job"] | True | |
       | fee_income_sources | Job | |
       | fee_monthly_income | 500 | |
       | fee_income_is_average | False | |
@@ -2260,6 +2294,7 @@ Feature: Narrative regression scenarios
       | parent_service_method | personal_service | |
       | parent_notice_exception_court_confirmed | True | |
     Then I download "fee_waiver_affidavit.pdf"
+    And the fee PDF should use the six official court pages
     And the downloaded PDF "fee_waiver_affidavit.pdf" should contain "6000.00"
     And the downloaded PDF "fee_waiver_affidavit.pdf" should not contain "Rent $2000"
 
@@ -2271,6 +2306,7 @@ Feature: Narrative regression scenarios
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | True | |
       | users[0].release_other_names | Robin Former | |
@@ -2322,6 +2358,7 @@ Feature: Narrative regression scenarios
       | fee_legal_services | False | |
       | fee_public_assistance | none | |
       | fee_household_people.there_are_any | False | |
+      | fee_income_types["job"] | True | |
       | fee_income_sources | Job | |
       | fee_monthly_income | 3000 | |
       | fee_income_is_average | False | |

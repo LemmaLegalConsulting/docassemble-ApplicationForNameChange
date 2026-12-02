@@ -6,13 +6,17 @@ modules:
 - docassemble.ApplicationForNameChange.family_eligibility
 
 - docassemble.ApplicationForNameChange.document_layout
+- docassemble.ApplicationForNameChange.signing
+- docassemble.ApplicationForNameChange.fee_waiver
 ---
 include:
 - docassemble.AssemblyLine:assembly_line.yml
 - lawhelpmn_theme.yml
 - name_change_packet.yml
+- fee_waiver_pdf.yml
 - financial_validation.yml
 - parent_child_eligibility.yml
+- signatures.yml
 ---
 metadata:
   title: Minnesota name change packet
@@ -327,10 +331,14 @@ code: |
           if not defined("fee_manual_context") or fee_manual_context != fee_current_manual_context:
             fee_manual_context = fee_current_manual_context
             undefine("fee_manual_below_guideline")
-        fee_income_sources
+        fee_income_types
+        if not fee_income_types["other"]:
+          fee_income_sources = ""
         fee_monthly_income
         if not not_married:
           fee_spouse_income_known
+          fee_separated
+          fee_getting_divorce
           if fee_spouse_income_known:
             fee_spouse_monthly_income
           else:
@@ -378,6 +386,45 @@ code: |
   Fee_waiver_affidavit.enabled = request_fee_waiver and not users1_inmate_in_correctional_facility_and_submitting_inmate_aff
   Application_for_name_change_attachment.minor_signers = [child.name.full() for child in included_children if child.age_in_years() >= 14]
   minor_fourteen_years_old_name_full = "See signature sheet" if Application_for_name_change_attachment.minor_signers else ""
+  if Fee_waiver_affidavit.enabled:
+    fee_pdf_data = {name: value(name) if defined(name) else None for name in ['fee_legal_services', 'fee_lawyer_name', 'fee_lawyer_program', 'fee_public_assistance', 'fee_benefits', 'fee_other_program', 'fee_financial_details', 'fee_full_details', 'fee_household_size', 'fee_household_people', 'fee_income_types', 'fee_income_sources', 'fee_income_is_average', 'fee_monthly_income', 'not_married', 'fee_separated', 'fee_getting_divorce', 'fee_spouse_income_known', 'fee_spouse_monthly_income', 'fee_spouse_income_sources', 'fee_spouse_income_unknown_reason', 'fee_yearly_income', 'fee_poverty_threshold', 'fee_below_poverty_guideline', 'fee_property', 'fee_other_reasons', 'fee_debt', 'fee_cash', 'fee_accounts', 'fee_expense_other_description', 'fee_expense_housing', 'fee_expense_utilities', 'fee_expense_food', 'fee_expense_car_payments', 'fee_expense_car_insurance', 'fee_expense_spousal_support', 'fee_expense_child_support', 'fee_expense_childcare', 'fee_expense_medical', 'fee_expense_phone', 'fee_expense_other']}
+    fee_pdf_data.update(district_court_county=district_court_county, judicial_district=judicial_district, docket_number=docket_number, packet_caption=packet_caption, applicant_name=users[0].name.full(), address=users[0].address.address, city_state_zip=users[0].address.line_two(), phone=users[0].phone_number, email=users[0].email)
+    fee_pdf_values = official_fee_values(fee_pdf_data)
+    Fee_waiver_affidavit.continuations = fee_pdf_values.pop('_continuations')
+    Fee_waiver_affidavit.county = district_court_county
+    Fee_waiver_affidavit.applicant_name = users[0].name.full()
+    Fee_waiver_affidavit.docket_number = docket_number
+  # Drafts suppress every signature, and include canonical checkbox values.
+  signature_people = [person for person in packet_people if person in release_people or person == users[0] or person == (spouses[0] if spouse_included else None) or person.age_in_years() >= 14]
+  for signature_person in packet_people:
+    signature_person.packet_signature_output = ""
+    signature_person.packet_signed_date = ""
+    signature_person.packet_signed_place = ""
+  signature_timing
+  if signature_timing == 'now':
+    signature_documents = [Application_for_name_change_attachment, Proposed_name_change_order, Criminal_history_releases, Inmate_name_change_affidavit, Fee_waiver_affidavit]
+    current_signature_context = packet_fingerprint([(document.filename, document.as_pdf(key='preview').path()) for document in signature_documents if document.enabled])
+    if not defined('signed_packet_context') or signed_packet_context != current_signature_context:
+      clear_packet_signatures(packet_people, undefine)
+      if defined('signed_packet_context'):
+        undefine('signature_timing')
+      signed_packet_context = current_signature_context
+      # After an edit, offer the updated unsigned drafts before signing again.
+      signature_timing
+    for signature_person in signature_people:
+      signature_person.packet_signature_method
+      if signature_person.packet_signature_method != 'print':
+        signature_person.packet_signature_consent
+        if signature_person.packet_signature_method == 'drawn':
+          signature_person.packet_signature_image
+          signature_person.packet_signature_output = signature_person.packet_signature_image
+        else:
+          signature_person.packet_signature_output = '/s/ ' + signature_person.name.full()
+        signature_person.packet_signed_date = signature_person.packet_signature_date
+        signature_person.packet_signed_place = signature_person.packet_signature_place
+  else:
+    clear_packet_signatures(packet_people, undefine)
+  Application_for_name_change_attachment.minor_signers = [dict(name=child.name.full(), signature=child.packet_signature_output, date=child.packet_signed_date, place=child.packet_signed_place) for child in included_children if child.age_in_years() >= 14]
   Application_for_name_change_download
 ---
 comment: |
@@ -747,11 +794,11 @@ fields:
   datatype: yesnoradio
 - Are you in a prison, jail, or other correctional facility now?: users1_inmate_in_correctional_facility_and_submitting_inmate_aff
   datatype: yesnoradio
-  help: If yes, we will also prepare the Inmate Affidavit for Name Change (NAM105).
+  help: If yes, we will also prepare the Inmate Affidavit for Name Change.
 - Are you divorced and only changing back to the name on your birth certificate?: users1_divorced_seeking_change_to_legal_name_on_birth_certificate
   datatype: yesnoradio
   help: This is called the divorce exception. You must file certified copies of your divorce
-    decree and your birth certificate. Read NAM101 to learn more.
+    decree and your birth certificate. Read Instructions - Name Change Applicants to learn more.
 ---
 id: other statements
 question: Is there anything else you want the court to know?
@@ -762,7 +809,7 @@ fields:
 ---
 id: Signatures
 question: Where will you sign the application?
-subquestion: You can leave these blank and fill them in by hand when you sign.
+subquestion: You can leave this blank and fill it in by hand when you sign. At the end, you can choose to sign electronically or after printing.
 fields:
 - County and state where you will sign (optional): county_and_state_where_signed
   required: false
@@ -999,11 +1046,12 @@ subquestion: |
 
   ${ action_button_html(url_action('review_Application_for_name_change'), label='Edit answers', color='info') }
   ${ action_button_html(url_action('review_name_change_packet'), label='Edit packet information', color='info') }
+  ${ action_button_html(url_action('review_packet_signatures'), label='Change signing choices', color='info') }
   ${ al_user_bundle.download_list_html() }
 
   Before you file:
 
-  * Sign the application and each criminal history release.
+  * Check each signature. Sign any blank signature lines on the Application for Name Change and Criminal History Check Release before filing.
   * Leave the parts of the order for the judge blank.
   * The court will give you the hearing date, time, and place. Write them on any hearing notice.
   % if parent_service_method_active == 'personal_service':
@@ -1019,7 +1067,7 @@ subquestion: |
   % endif
   % endif
   % if hennepin_packet:
-  * Read the [current Hennepin supplemental guide (February 2026)](https://mncourts.gov/getforms/name-change/form-nam101-supp-dist-4-fourth-judicial-district-supplemental-name-change-guide).
+  * Read the [Fourth Judicial District Supplemental Name Change Guide (February 2026)](https://mncourts.gov/getforms/name-change/form-nam101-supp-dist-4-fourth-judicial-district-supplemental-name-change-guide).
   % endif
   % if request_fee_waiver:
   * Keep the request for help paying court fees separate from your public court forms.
@@ -1033,7 +1081,7 @@ progress: 100
 objects:
 - Application_for_name_change_Post_interview_instructions: ALDocument.using(title="Instructions", filename="Application_for_name_change_next_steps.docx",
     enabled=True, has_addendum=False)
-- Application_for_name_change_attachment: NameChangeApplication.using(title="Application for name change", filename="Application_for_name_change",
+- Application_for_name_change_attachment: NameChangeApplication.using(title="Application for Name Change", filename="Application_for_name_change",
     enabled=True, has_addendum=False)
 ---
 objects:
@@ -1315,8 +1363,8 @@ attachment:
       }
   - users1_name_full: ${ users[0] }
   - users1_address_line_one: ${ users[0].address.line_one() }
-  - county_and_state_where_signed: ${ county_and_state_where_signed }
-  - county_and_state_where_signed__1: ${ county_and_state_where_signed }
+  - county_and_state_where_signed: ${ users[0].packet_signed_place if i == 'final' and users[0].packet_signed_place else county_and_state_where_signed }
+  - county_and_state_where_signed__1: ${ spouses[0].packet_signed_place if i == 'final' and spouse_included and spouses[0].packet_signed_place else '' }
   - users1_address_line_two: ${ users[0].address.line_two() }
   - users1_phone_number: ${ users[0].phone_number }
   - users1_email: ${ users[0].email }
@@ -1331,6 +1379,12 @@ attachment:
   - spouses_email: ${ (spouses[0].email) if not not_married and application_includes_spouse == "yes_includes_spouse"
       else "" }
   - minor_fourteen_years_old_name_full: ${ minor_fourteen_years_old_name_full }
+  - applicant_typed_signature: ${ users[0].packet_signature_output if i == 'final' and isinstance(users[0].packet_signature_output, str) else '' }
+  - applicant_drawn_signature: ${ users[0].packet_signature_output if i == 'final' and not isinstance(users[0].packet_signature_output, str) else '' }
+  - applicant_signature_date: ${ users[0].packet_signed_date if i == 'final' else '' }
+  - spouse_typed_signature: ${ spouses[0].packet_signature_output if i == 'final' and spouse_included and isinstance(spouses[0].packet_signature_output, str) else '' }
+  - spouse_drawn_signature: ${ spouses[0].packet_signature_output if i == 'final' and spouse_included and not isinstance(spouses[0].packet_signature_output, str) else '' }
+  - spouse_signature_date: ${ spouses[0].packet_signed_date if i == 'final' and spouse_included else '' }
 ---
 id: applicant county
 question: |

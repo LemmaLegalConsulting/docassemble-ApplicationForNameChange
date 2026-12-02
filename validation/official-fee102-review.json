@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-01",
+  "source_url": "https://mncourts.gov/getforms/fee-waiver/form-fee102-affidavit-to-request-fee-waiver",
+  "source_pdf_url": "https://mncourts.gov/_media/migration/courtforms/fee-waiver/fee102_current.pdf",
+  "revision": "07/24",
+  "official_pages": 6,
+  "source_archive_sha256": "b8415cddaa06a9c76cf2c4949aee36efe22e3b0ba98783a74063094150c72da8",
+  "current_revision_and_content_checked_against_court_page": true,
+  "live_binary_hash_identity_claimed": false,
+  "template_preserves_original_page_content_streams_and_media_boxes": true,
+  "word_adaptation_removed": true,
+  "answer_widgets": 117,
+  "drawn_signature_placement_widgets_removed_after_application": true,
+  "editable_answer_fields_in_example": 116,
+  "python_template_checks_passed": 50,
+  "interview_checker": {
+    "errors": 0,
+    "warnings": 16,
+    "infos": 50
+  },
+  "project_source_checker": {
+    "errors": 0,
+    "warnings": 31,
+    "infos": 61
+  },
+  "latest_cases": {
+    "Spouses choose different signatures and keep the financial request private": {
+      "run": "20261201-155723",
+      "result": "passed"
+    },
+    "Long Latin names and multi-page declarations survive assembly": {
+      "run": "20261201-155723",
+      "result": "passed"
+    },
+    "Robin receives SNAP and requests a fee waiver": {
+      "run": "20261201-154241",
+      "result": "passed"
+    },
+    "Robin has a legal aid lawyer": {
+      "run": "20261201-154241",
+      "result": "passed"
+    },
+    "Robin explains expenses and assets for a fee waiver": {
+      "run": "20261201-154241",
+      "result": "passed"
+    },
+    "Robin uses the below-guideline financial route": {
+      "run": "20261201-154241",
+      "result": "passed"
+    },
+    "Robin removes the fee waiver after entering financial details": {
+      "run": "20261201-154241",
+      "result": "passed"
+    },
+    "Structured finances calculate totals and recalculate after income edits": {
+      "run": "20261201-154241",
+      "result": "passed"
+    },
+    "An older dependent keeps their actual relationship in the affidavit": {
+      "run": "20261201-154241",
+      "result": "passed"
+    }
+  },
+  "runs": [
+    {
+      "run": "20261201-154241",
+      "cases": [
+        {
+          "name": "Spouses choose different signatures and keep the financial request private",
+          "result": "failed"
+        },
+        {
+          "name": "Long Latin names and multi-page declarations survive assembly",
+          "result": "failed"
+        },
+        {
+          "name": "Robin receives SNAP and requests a fee waiver",
+          "result": "passed"
+        },
+        {
+          "name": "Robin has a legal aid lawyer",
+          "result": "passed"
+        },
+        {
+          "name": "Robin explains expenses and assets for a fee waiver",
+          "result": "passed"
+        },
+        {
+          "name": "Robin uses the below-guideline financial route",
+          "result": "passed"
+        },
+        {
+          "name": "Robin removes the fee waiver after entering financial details",
+          "result": "passed"
+        },
+        {
+          "name": "Structured finances calculate totals and recalculate after income edits",
+          "result": "passed"
+        },
+        {
+          "name": "An older dependent keeps their actual relationship in the affidavit",
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "run": "20261201-155723",
+      "cases": [
+        {
+          "name": "Spouses choose different signatures and keep the financial request private",
+          "result": "passed"
+        },
+        {
+          "name": "Long Latin names and multi-page declarations survive assembly",
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "initial_run_failures": "Two cases timed out during startup/navigation; a navigation-context hook also failed. Their raw artifacts were retained. Both passed the focused warmed-server rerun. The application files were unchanged; the signature assertion was corrected to resolve the reference PDF from the test directory.",
+  "visual_review": [
+    "All six filled official pages inspected for ordinary financial layout.",
+    "Digital-signature and long-continuation pages inspected separately."
+  ],
+  "production_sha256": {
+    "document_layout.py": "26255eee2ee70c71256908c40e20b70e0d2a3a7cf9c42d1e307e2430df5580bf",
+    "editing.py": "4938c52b3e4c7cdb089e0bc7507e000696873240cfef9cfaf092c4a40b37ea7d",
+    "family_eligibility.py": "aca3d12c7cb3f4d7d17a16006fb2757f946a90c9e1e7ba59a83813a54132aa8a",
+    "fee_waiver.py": "0e6f684919ecef1b8d2a1ab7474db65dc766668e851b852b4cc2c4f6cd728c97",
+    "pdf_layout.py": "e2c592cd639e5e18f9a2f7ae70475618966ef581934c3a15bb87cc6f5a723f54",
+    "signing.py": "f55ed123df9be2b9b0993f3d3e431a90dc6ad4b69b5d86ec440f8aeb363d4249",
+    "validation.py": "9829a9dc4a2d1774111b7a2586839c8db909d38ea23f29b80466bf3f893dc4ee",
+    "__init__.py": "7170a9c838cffe937add3580607422cd40c8596d3b21f33728c0279a49fa95dc",
+    "data/questions/Application_for_name_change.yml": "61b177f105507257e9a131cbd616165c569442a1c3600d147c47e0bcf82c4294",
+    "data/questions/fee_waiver_pdf.yml": "75ec861121849be286522b25f32f36791364df9b64bd91deecb4c47bd5fb3fac",
+    "data/questions/financial_validation.yml": "aa391f3d85be69197f1e1e6d3dd0f4bd009276058e46a0fb4b8a2285072d9a00",
+    "data/questions/lawhelpmn_theme.yml": "7f7d07195cce29db23d1b509f988e3d878c911908eb84044eb03ba0373637a96",
+    "data/questions/name_change_packet.yml": "f1984bfdd47f8638ed9b1739b31abcd9abb418eb5c1e143486a510e6a5484be4",
+    "data/questions/parent_child_eligibility.yml": "d62534b0f684c9d15e942e555e42f5c6ca7dd7d8ca005a78b55174447d5bbcc4",
+    "data/questions/signatures.yml": "cfc2fa6f6bac485705e64c0a4901482cb70bbc962445246c75a36901d9d7765c",
+    "data/sources/poverty_guidelines.json": "3fa1237facc5721bbc8e78fa668cd13a7be13482b8362edae4b07f16b97663f0",
+    "data/sources/README.md": "caa1534f695c9928fbcc168a0fa9bcdf4f60069f71614e89a3a37b7334b47492",
+    "data/static/FEE101.pdf": "22126ba810b2a37a4dff8bf6aba6d9715f5733ddd3e4d93a4db44fa636ea756a",
+    "data/static/FEE201.pdf": "3d783604d770a514bf18c4d72554f43f3dab9f1a82f7adb326fd1a89b4feb604",
+    "data/static/MNfavicon-96x96.png": "c2e22cf455f1968c53e6795908987403c69e5ccd629c0fc318489b291ccd3769",
+    "data/static/NAM101-supp.pdf": "abfa6e13ca8574a61a72dd1f0ce541c084647b3e1307d307156bdaaf5989f823",
+    "data/static/NAM101.pdf": "28a8df3b8543bf3e332e097b0d28de4549484513ce5bb0dbad60e83592d92097",
+    "data/static/NAM106.pdf": "e0c984ce0e4d1aa882eb434f2cf5848f0744adb030e0291fa8690d6e3349973b",
+    "data/static/NAM204.pdf": "2fdc4951d52a50375a13018085ca5bbed7dbee66f3f1501b5dbc10bc7ac720ae",
+    "data/static/NAM206.pdf": "54848c5e769853b7c527cefbbd988a58bc3adc77acf3d6ff7e5c4b0ba49571bf",
+    "data/static/name_change_accessibility.js": "3726a0695999f99e9fedb37c3582ad29df59b3a4625a4aafc09e66f203222012",
+    "data/static/name_change_mobile.css": "7e50ef79d8e9e950d3d5483e0557b9654d1f46af59347474d0dd66f7efe291a0",
+    "data/static/README.md": "ff4029e7734afbd2163f3054ecf51af90372c4f68af0d602533fc22228d926de",
+    "data/templates/Application_for_name_change.pdf": "ecbbe484a1945499b414fa6ccacf498a4425276b0dd4d493410474b266ade472",
+    "data/templates/Application_for_name_change_next_steps.docx": "e2261a8c12a626a97bd31fb041f4d85e5d1849770ec99785c9e86f680412396a",
+    "data/templates/criminal_history_releases.docx": "6504167448297a4dbd7912a9901edd3b2080259a2489b6c3079d011ac108529c",
+    "data/templates/FEE102-fields.json": "b9cde73e6cb3c1ddf817a7124db7c16830f8a309a29b099dd089f5ad25e62da9",
+    "data/templates/FEE102.pdf": "0582623060106ebc4185f91106f367c09508807c7532ccf7e8eba422a4e81b12",
+    "data/templates/felony_name_change_notices.docx": "8abbe7454799623e8cc0722743f8999a11b377b71eaa8084ab51b8a3eb9e3557",
+    "data/templates/inmate_name_change_affidavit.docx": "26e8fdfa4fa95df52b862be2c93223eb7fd8b9163268b1d1a0442f70452832e7",
+    "data/templates/parental_hearing_notice.docx": "70a3438eefaec669fbb918bfec624ed26f4fedf8e40d6634cd82a236e06429f5",
+    "data/templates/parental_personal_service.docx": "6737ce99da4e7faf5a8170e85cc536c5ebdb422457f68e4b920404cc39891c0e",
+    "data/templates/parental_publication_request.docx": "2bf4a2275a42267269d6db0422b42534532861b004800b9666d10db2c5b3081f",
+    "data/templates/proposed_name_change_order.docx": "eea7a0388c32a1029400e1c11d1b2f279abe1da09fe38547eeac8ee2263fff5d",
+    "data/templates/README.md": "ac46795db98c5aa0e138162898539caf51d43435b65c5797c038d3d2694d8cad",
+    "data/static/fonts/Apache-2.0.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "data/static/fonts/DejaVu-LICENSE.txt": "e0b064ffb25f664e43e30a2e38c1cab4e51032feee9b077b34af1c961f8005e9",
+    "data/static/fonts/DejaVuSans.ttf": "b4c632e3cdf9acc7f28758fb5a323c8524d7fc6660d46904d9b6cbe2809c419c",
+    "data/static/fonts/Droid-NOTICE.txt": "fad131170c88f9be0966339f7bb936f47763ccf080695cd535bfa71ac7661cc3",
+    "data/static/fonts/DroidSansFallbackFull.ttf": "acb6440a713d880a13a21b468ba7cd43f5a2b2934972e51be791c880730777b8"
+  },
+  "github_status": "Local changes; no GitHub push or full remote workflow run in this task.",
+  "docker_source_parity_files": 45,
+  "long_answer_output": {
+    "official_pages": 6,
+    "confidential_continuations": 2,
+    "all_pages_visually_inspected": true
+  }
+}

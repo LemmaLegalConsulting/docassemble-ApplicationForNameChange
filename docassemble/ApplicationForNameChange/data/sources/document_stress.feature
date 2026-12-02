@@ -8,6 +8,7 @@ Feature: Synthetic document stress and layout review
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | True | |
       | users[0].release_other_names | Robin Former | |
@@ -59,6 +60,7 @@ Feature: Synthetic document stress and layout review
       | fee_legal_services | False | |
       | fee_public_assistance | none | |
       | fee_household_people.there_are_any | False | |
+      | fee_income_types["job"] | True | |
       | fee_income_sources | Job | |
       | fee_monthly_income | 3000 | |
       | fee_income_is_average | False | |
@@ -86,6 +88,7 @@ Feature: Synthetic document stress and layout review
     And I download "proposed_name_change_order.pdf"
     And I download "criminal_history_releases.pdf"
     And I download "fee_waiver_affidavit.pdf"
+    And the fee PDF should use the six official court pages
     And I download "Application_for_name_change_next_steps.pdf"
     And the downloaded PDF "Application_for_name_change.pdf" should contain "START-STATEMENT."
     And the downloaded PDF "Application_for_name_change.pdf" should contain "END-STATEMENT."
@@ -107,6 +110,7 @@ Feature: Synthetic document stress and layout review
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -173,6 +177,7 @@ Feature: Synthetic document stress and layout review
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -319,7 +324,7 @@ Feature: Synthetic document stress and layout review
     And the downloaded PDF "criminal_history_releases.pdf" should contain "Anaïs-Valentina"
 
     And the downloaded PDF "proposed_name_change_order.pdf" should contain "1. The application is made in good faith" exactly 6 times
-    And the downloaded PDF "Application_for_name_change.pdf" should contain "Additional minor signatures for NAM102"
+    And the downloaded PDF "Application_for_name_change.pdf" should contain "Additional minor signatures for Application for Name Change"
     And the downloaded PDF "Application_for_name_change.pdf" should contain "Minor: Élodie-Alexandria García-Montgomery-Washington-Świątek"
     And the downloaded PDF "Application_for_name_change.pdf" should contain "Minor: Søren-Maximiliano García-Montgomery-Washington-Świątek"
     And the downloaded PDF "Application_for_name_change.pdf" should contain "Minor: Zoë-Cassandra García-Montgomery-Washington-Świątek"

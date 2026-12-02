@@ -8,6 +8,7 @@ Feature: Supported parent and child packet routes
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -86,6 +87,7 @@ Feature: Supported parent and child packet routes
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -164,6 +166,7 @@ Feature: Supported parent and child packet routes
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -242,6 +245,7 @@ Feature: Supported parent and child packet routes
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -321,6 +325,7 @@ Feature: Supported parent and child packet routes
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -399,6 +404,7 @@ Feature: Supported parent and child packet routes
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -477,6 +483,7 @@ Feature: Supported parent and child packet routes
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -555,6 +562,7 @@ Feature: Supported parent and child packet routes
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -632,6 +640,7 @@ Feature: Supported parent and child packet routes
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -711,6 +720,7 @@ Feature: Supported parent and child packet routes
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -798,6 +808,7 @@ Feature: Supported parent and child packet routes
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -872,6 +883,7 @@ Feature: Supported parent and child packet routes
     When I follow the review link containing "Continue with adults only"
     And I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
+      | signature_timing | print | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
       | users[0].release_sex | Female | |
@@ -896,6 +908,7 @@ Feature: Supported parent and child packet routes
       | users1_name_first_change_birth_record | Robin | |
       | users1_name_last_change_birth_record | Original | |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -977,6 +990,7 @@ Feature: Supported parent and child packet routes
     When I get to "spouse additional relief referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1051,6 +1065,7 @@ Feature: Supported parent and child packet routes
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1125,6 +1140,7 @@ Feature: Supported parent and child packet routes
     When I follow the review link containing "Edit the other-parent situation"
     And I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
+      | signature_timing | print | |
       | children[0].name_change_other_parent_status | one_known | |
       | parents_nonapplicant_name_first | Other | |
       | parents_nonapplicant_name_last | Parent | |
@@ -1153,6 +1169,7 @@ Feature: Supported parent and child packet routes
     When I get to "parent child referral" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
@@ -1239,6 +1256,7 @@ Feature: Supported parent and child packet routes
     When I follow the review link containing "Leave this child listed"
     And I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
+      | signature_timing | print | |
       | request_fee_waiver | False | |
       | parents_nonapplicant_name_first | Other | |
       | parents_nonapplicant_name_last | Parent | |

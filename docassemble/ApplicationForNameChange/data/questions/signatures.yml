@@ -1,0 +1,114 @@
+---
+id: signature timing
+question: How would you like to sign?
+subquestion: |
+  You can sign here or leave the signature lines blank and sign after printing.
+  Each person must sign for themselves, using their current name.
+
+  Before signing, review your answers and the documents below. Correct any mistakes.
+  If you change the forms afterward, we will ask you to sign again.
+
+  ${ action_button_html(url_action('review_Application_for_name_change'), label='Review your answers') }
+  ${ al_user_bundle.download_list_html(key='preview', include_zip=False) }
+fields:
+  - Choose how to sign: signature_timing
+    input type: radio
+    choices:
+      - Leave signatures blank and sign after printing: print
+      - Choose electronic signatures for the people who are here: now
+---
+generic object: ALIndividual
+id: person signature method
+question: How will ${ x.name.full() } sign?
+subquestion: |
+  Only ${ x.name.full() } should complete an electronic signature.
+  If this person is not here, leave their signature blank for signing later.
+
+  This choice applies to this person's Criminal History Check Release, when included.
+  Adults and children age 14 or older also sign the Application for Name Change.
+  For the applicant, it also applies to the
+  Affidavit to Request Fee Waiver and Inmate Affidavit for Name Change, when included.
+  Other people's signatures and the judge's signature stay blank.
+fields:
+  - Choose how to sign: x.packet_signature_method
+    input type: radio
+    choices:
+      - Sign after printing: print
+      - Type /s/ followed by my current name: typed
+      - Draw my signature on the screen: drawn
+validation code: |
+  for signature_attribute in ['packet_signature_image', 'packet_signature_consent', 'packet_signature_place', 'packet_signature_date']:
+    undefine(x.instanceName + '.' + signature_attribute)
+---
+generic object: ALIndividual
+id: signature consent
+question: Review and sign as ${ x.name.full() }
+subquestion: |
+  % if x.packet_signature_method == 'typed':
+  Your signature will appear as **/s/ ${ x.name.full() }**.
+  % else:
+  You will draw your signature on the next screen.
+  % endif
+
+  By signing the Application for Name Change, I declare under penalty of perjury
+  that everything I have stated in it is true and correct. The same declaration
+  applies to any Affidavit to Request Fee Waiver or Inmate Affidavit for Name Change
+  I sign. I have read and agree to the authorization in my Criminal History Check
+  Release, if included.
+
+  The date of an electronic signature will be today's date. Leave a signature blank
+  if you need to complete it later. Signing does not file these forms with the court.
+fields:
+  - County and state where you are signing: x.packet_signature_place
+    hint: For example, Ramsey County, Minnesota
+  - I am ${ x.name.full() }. I reviewed these documents and choose to sign electronically (required).: x.packet_signature_consent
+    datatype: yesno
+    required: true
+validation code: |
+  if not x.packet_signature_consent:
+    validation_error('Confirm that these are your signatures, or go back and choose to sign after printing.', field='x.packet_signature_consent')
+  x.packet_signature_date = today().format()
+---
+generic object: ALIndividual
+id: draw packet signature
+question: Sign your name
+subquestion: |
+  Sign as ${ x.name.full() }, your current name.
+signature: x.packet_signature_image
+under: |
+  ${ x.name.full() }
+---
+id: review packet signatures
+event: review_packet_signatures
+question: Review signing choices
+subquestion: |
+  ${ action_button_html(url_action('change_packet_signature_timing'), label='Choose signing here or after printing') }
+
+  % if signature_timing == 'now':
+  % for signing_person in signature_people:
+  **${ signing_person.name.full() }:** ${ {'typed': 'Type /s/ and current name', 'drawn': 'Draw a signature', 'print': 'Sign after printing'}[signing_person.packet_signature_method] }
+
+  ${ action_button_html(url_action('change_packet_person_signature', person=signing_person.instanceName), label='Change how ' + signing_person.name.full() + ' signs') }
+
+  % endfor
+  % else:
+  All signature lines will be blank so each person can sign after printing.
+  % endif
+buttons:
+  - Continue: continue
+---
+event: change_packet_signature_timing
+code: |
+  clear_packet_signatures(packet_people, undefine)
+  undefine('signature_timing')
+  force_ask('signature_timing')
+---
+event: change_packet_person_signature
+code: |
+  signature_change_name = action_argument('person')
+  signature_change_person = next((person for person in signature_people if person.instanceName == signature_change_name), None)
+  if signature_change_person is not None and signature_timing == 'now':
+    clear_packet_signatures([signature_change_person], undefine)
+    force_ask(signature_change_name + '.packet_signature_method')
+  else:
+    force_ask('review_packet_signatures')

@@ -9,6 +9,7 @@ Feature: Complete a representative interview
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
+      | signature_timing | print | |
       | all_applicants_resident_six_months | True | |
       | request_fee_waiver | False | |
       | users[0].release_other_names | Robin Former | |
