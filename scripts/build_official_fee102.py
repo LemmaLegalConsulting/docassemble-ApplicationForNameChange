@@ -4,8 +4,8 @@ import json
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import (ArrayObject, BooleanObject, DictionaryObject, FloatObject,
                            NameObject, NumberObject, TextStringObject)
-from docassemble.ApplicationForNameChange.pdf_layout import checkbox_appearance
-from docassemble.ApplicationForNameChange.fee_waiver import BENEFITS
+from scripts.configure_native_pdf_templates import checkbox_appearance, build as configure_native
+BENEFITS = ['SSI', 'MSA or Emergency MSA', 'GA or Emergency GA', 'SNAP', 'MFIP, DWP, or Work Participation Cash Benefit', 'MinnesotaCare or Medical Assistance', 'Medicare part D extra help or government payment of part B premiums', 'Emergency Assistance or county crisis funds', 'Energy or Fuel Assistance']
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / 'docassemble/ApplicationForNameChange/data/templates'
@@ -104,8 +104,6 @@ def build():
             widget[NameObject('/V')] = TextStringObject('')
             widget[NameObject('/DA')] = TextStringObject('/Helv 10 Tf 0 g')
             widget[NameObject('/Ff')] = NumberObject(4096 if spec['type']=='multiline' else 0)
-            if spec['type'] == 'multiline':
-                widget[NameObject('/NameChangeLineHeight')] = FloatObject(14.5)
         elif kind == '/Btn':
             widget[NameObject('/V')] = widget[NameObject('/AS')] = NameObject('/Off')
             widget[NameObject('/AP')] = DictionaryObject({NameObject('/N'):DictionaryObject({NameObject('/Off'):checkbox_appearance(writer,spec['rect'],False),NameObject('/Yes'):checkbox_appearance(writer,spec['rect'],True)})})
@@ -115,18 +113,11 @@ def build():
         page['/Annots'].append(ref)
         form['/Fields'].append(ref)
     writer.write(TEMPLATES/'FEE102.pdf')
-    (TEMPLATES/'FEE102-fields.json').write_text(json.dumps(specs,indent=2)+'\n',encoding='utf-8')
-    lines = ['---','attachment:','  name: Affidavit to Request Fee Waiver','  filename: fee_waiver_affidavit','  variable name: Fee_waiver_affidavit[i]','  pdf template file: FEE102.pdf','  editable: true','  fields:']
-    special = {
-        'fee_date':"users[0].packet_signed_date if i == 'final' else ''",
-        'fee_signature_text':"users[0].packet_signature_output if i == 'final' and isinstance(users[0].packet_signature_output, str) else ''",
-        'fee_drawn_signature':"users[0].packet_signature_output if i == 'final' and not isinstance(users[0].packet_signature_output, str) else ''",
-        'fee_signed_place':"users[0].packet_signed_place if i == 'final' else ''",
-    }
-    for name in specs:
-        lines.append('  - '+name+': ${ '+special.get(name,"fee_pdf_values['"+name+"']")+' }')
-    (ROOT/'docassemble/ApplicationForNameChange/data/questions/fee_waiver_pdf.yml').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    (ROOT/'tests/fixtures/FEE102-fields.json').write_text(json.dumps(specs,indent=2)+'\n',encoding='utf-8')
+    # Interview bindings are maintained directly in fee_waiver_pdf.yml.
+
 
 
 if __name__ == '__main__':
     build()
+    configure_native()

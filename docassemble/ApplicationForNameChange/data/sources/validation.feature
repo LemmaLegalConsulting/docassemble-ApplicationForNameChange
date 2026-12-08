@@ -171,7 +171,7 @@ Feature: Financial and family validation
   Scenario: A partial requested child name must be completed
     Given I start the interview at "Application_for_name_change.yml"
     And the maximum seconds for each step is 90
-    When I get to "child 1 requested name" with this data:
+    When I get to "child requested name" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
       | signature_timing | print | |
@@ -195,7 +195,7 @@ Feature: Financial and family validation
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -235,12 +235,12 @@ Feature: Financial and family validation
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | children[0].name_change_parent_role | legal_parent | |
       | children[0].name_change_parent_basis | birth_certificate | |
       | children[0].name_change_authority_uncertain | False | |
@@ -280,12 +280,13 @@ Feature: Financial and family validation
       | spouse_other_relief | False | |
       | parent_service_method | personal_service | |
       | parent_notice_exception_court_confirmed | True | |
-    When I set the variable "children1_name_first_change" to "Avery"
+    When I set the variable "children[0].requested_first" to "Avery"
     Then I cannot continue
     And I should see the phrase "Enter both a first and last name"
-    When I set the variable "children1_name_last_change" to "Newname"
+    When I set the variable "children[0].requested_last" to "Newname"
     And I tap to continue
-    Then the question id should be "child 2 requested name"
+    Then the question id should be "child requested name"
+    And I should see the phrase "Second"
 
   @adult_child_guard
   Scenario: An adult in the minor-child list gets an editable referral
@@ -315,7 +316,7 @@ Feature: Financial and family validation
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -355,12 +356,12 @@ Feature: Financial and family validation
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | children[0].name_change_parent_role | legal_parent | |
       | children[0].name_change_parent_basis | birth_certificate | |
       | children[0].name_change_authority_uncertain | False | |
@@ -427,7 +428,7 @@ Feature: Financial and family validation
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -467,12 +468,12 @@ Feature: Financial and family validation
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | children[0].name_change_parent_role | legal_parent | |
       | children[0].name_change_parent_basis | birth_certificate | |
       | children[0].name_change_authority_uncertain | False | |
@@ -538,7 +539,7 @@ Feature: Financial and family validation
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |

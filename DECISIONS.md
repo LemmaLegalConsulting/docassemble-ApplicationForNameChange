@@ -1,4 +1,42 @@
+## Lean package and retained development tools — December 7, 2026
+
+Ship only interview resources and the two namespace files. Keep test stories and build metadata in the repository for Docker/CI, outside both installed and source distributions. Use pyproject.toml as the sole package configuration and preserve the existing 1.0 version. Remove the obsolete runner; the Docker wrapper and GitHub share the maintained runner. Summaries must expose incomplete coverage rather than treating focused runs as full-suite evidence.
+
+Retain active fonts, current Hennepin county rules, archived court originals, template-building tools with current callers, client-review materials and the latest passing raw reports. Prune older generated tests/debug artifacts while keeping sanitized historical results. This cleanup does not change the tested PDF templates or authorize any push/publication.
+
+## Native ALPeopleList and currency replace the final helpers — December 4, 2026
+
+The user clarified that native people objects and the native money datatype should replace the remaining helper modules. Children now own their requested-name attributes. Native object selections hold felony-notice recipients. Do not recreate numbered-answer caches, stable UUID row maps or a Python editing helper. Ask again when a previously selected notice recipient stops applying; do not infer another person from a row position.
+
+Use datatype: currency and its native input constraints for money. Keep exact-cent calculations, normal currency() display and current-year guideline comparison directly in YAML. Move reviewed-document checking into YAML while keeping all temporary PDF reader objects out of saved state. Remove editing.py, signing.py and validation.py; retain only namespace/packaging Python and development tools outside the installed interview package. Preserve the tested document fixes and keep this work local.
+
+## Native YAML replaces suitable remaining helper behavior — December 4, 2026
+
+Move the reviewed Minnesota parent/county route rules into YAML without changing their outcomes. Use native validation code for complete requested names, Mako/currency() for financial review, direct object attributes for saved requested-name parts, and native undefine() for signature resets. Load dated guideline data and compute the current year's threshold in the interview, retaining unknown-year manual confirmation and invalidation after household/year changes.
+
+Keep only custom behavior without a safe built-in replacement in the existing interview: stable matching behind legacy numbered name/notice answers, exact-cent monetary validation and totals, and visible-draft fingerprinting independent of PDF metadata. Preserve the existing form/signature fixes and no-overflow rule. Keep useful development tools out of the installed app and do not push yet.
+
+## Direct fee-waiver bindings and development-only scripts — December 4, 2026
+
+Following the user's request to simplify the Python files and avoid fee_pdf_values, FEE102 fields bind directly to the interview's answers. Remove fee_pdf_data, fee_pdf_values and fee_waiver.py. Keep the fee PDF's native rendering/flattening and existing row-capacity checks. Group household income and property by references to the actual objects; do not create another dictionary of form answers. Maintain the YAML bindings directly rather than regenerating them from a Python mapper.
+
+Keep useful template-building and regression tools in the repository, but exclude them from the installed application. DEVELOPMENT.md records the purpose and replacement considerations for all remaining runtime and development Python files. This cleanup does not change the reviewed parent/child rules or signature safeguards.
+
+## Native documents without overflow — December 4, 2026
+
+The user requested replacement of both custom document classes with native Docassemble behavior, retaining font, final flattening and child DOB corrections. This supersedes earlier custom appearance, continuation-page, and minor-signature-sheet decisions. Both attachments are standard ALDocument PDFs: editable internal drafts, flattened final downloads, fixed 10-point Helvetica-compatible text and X checkbox appearances in the source templates. No application or FEE102 pages are appended. Child DOBs remain MM/DD/YYYY in the five original table cells.
+
+Keep full answers. If names, declarations, financial rows or required signatures exceed the official form's capacity, offer answer correction and court self-help guidance before a final packet. Do not silently truncate facts, omit people/property, shrink to unreadable text, or append pages. One minor age 14 or older signs the existing application line; multiple minor signers require guidance. Unsupported font combinations also stop rather than losing characters. Native rendering uses Liberation Sans for Helvetica-compatible text, and Noto Sans SC when every entered character is covered by that face.
+
+Changes and test artifacts remain local; no GitHub push or published review-site change is authorized in this task.
+
 # Implementation decisions
+
+## Final flattened downloads and consistent answer text - 2026-12-03
+
+The user restored the requirement to flatten completed forms. This supersedes the December 1 instruction to keep completed PDFs editable. Application and official FEE102 final downloads paint the prepared answer and X-mark appearances into page content, then remove all widget annotations and the AcroForm tree. Unsigned review previews remain editable internally; users correct answers in the interview and regenerate/re-sign the final documents. Original court page content, judicial areas, confidentiality handling, and signature-image placement are preserved.
+
+Use embedded Liberation Sans, a Helvetica-compatible font, for added answers, with the existing Unicode fonts as fallback. Cap filled-field text at 10 points, using 9 points only when needed; field height must never enlarge the text. Keep official printed artwork and wording intact. Child birth dates in the application's five narrow table cells use MM/DD/YYYY rather than a continuation reference; longer dates elsewhere may remain written out when they fit.
 
 ## Official FEE102 required - 2026-12-01
 

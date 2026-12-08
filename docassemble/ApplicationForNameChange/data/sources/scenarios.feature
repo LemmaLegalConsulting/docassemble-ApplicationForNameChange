@@ -29,7 +29,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -112,7 +112,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -184,7 +184,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -224,12 +224,12 @@ Feature: Narrative regression scenarios
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | children[0].name_change_parent_role | legal_parent | |
       | children[0].name_change_parent_basis | birth_certificate | |
       | children[0].name_change_authority_uncertain | False | |
@@ -310,7 +310,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -391,7 +391,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -460,7 +460,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -500,12 +500,12 @@ Feature: Narrative regression scenarios
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | children[0].name_change_parent_role | legal_parent | |
       | children[0].name_change_parent_basis | birth_certificate | |
       | children[0].name_change_authority_uncertain | False | |
@@ -590,7 +590,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -673,7 +673,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -747,7 +747,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -817,7 +817,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -892,7 +892,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -968,7 +968,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -1065,7 +1065,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -1137,7 +1137,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -1177,12 +1177,12 @@ Feature: Narrative regression scenarios
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | parents_nonapplicant_name_first | Other | |
       | parents_nonapplicant_name_last | Parent | |
       | parents_nonapplicant_address_address | 456 Sample Avenue | |
@@ -1271,7 +1271,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | False | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -1311,12 +1311,12 @@ Feature: Narrative regression scenarios
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | parents_nonapplicant_name_first | Other | |
       | parents_nonapplicant_name_last | Parent | |
       | parent_last_location | St. Paul | |
@@ -1405,7 +1405,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | federal | |
       | felony_notices[0].authority | District of Minnesota | |
       | users[0].name.first | Robin | |
@@ -1489,7 +1489,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -1558,7 +1558,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -1620,7 +1620,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -1682,7 +1682,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -1744,7 +1744,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -1807,7 +1807,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -1847,12 +1847,12 @@ Feature: Narrative regression scenarios
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | children[0].name_change_parent_role | legal_parent | |
       | children[0].name_change_parent_basis | birth_certificate | |
       | children[0].name_change_authority_uncertain | False | |
@@ -1923,7 +1923,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -1963,12 +1963,12 @@ Feature: Narrative regression scenarios
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | children[0].name_change_parent_role | legal_parent | |
       | children[0].name_change_parent_basis | birth_certificate | |
       | children[0].name_change_authority_uncertain | False | |
@@ -2039,7 +2039,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -2079,12 +2079,12 @@ Feature: Narrative regression scenarios
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | children[0].name_change_parent_role | legal_parent | |
       | children[0].name_change_parent_basis | birth_certificate | |
       | children[0].name_change_authority_uncertain | False | |
@@ -2158,7 +2158,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -2237,7 +2237,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -2327,7 +2327,7 @@ Feature: Narrative regression scenarios
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |

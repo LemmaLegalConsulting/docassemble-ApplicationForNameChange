@@ -48,7 +48,7 @@ for t in [
 'Minnesota name change — your next steps',
 'For {{ users[0].name.full() }}',
 'These forms ask the court to approve your request. The app has not filed them, sent them to anyone, or changed your name. Read every page and correct any mistakes before you sign.',
-'1. Review the Application for Name Change. Check any electronic signatures and sign any blank signature lines before filing. Any included spouse must sign. Each included child age 14 or older must sign their block on the included minor signature sheet.',
+'1. Review the Application for Name Change. Check any electronic signatures and sign any blank signature lines before filing. Any included spouse must sign. An included child age 14 or older must sign the minor signature line on page 6 of the application.',
 '2. Check or sign one Criminal History Check Release for each covered person age 10 or older. The packet includes {{ release_people | length }} release(s). If the binary sex choices do not fit, ask court administration how to complete that field before filing.',
 '3. Review each Proposed Order Granting Name Change. Check that the current names, requested names, and requested changes match the Application for Name Change. The portions below IT IS ORDERED and the judge’s signature are for the court. The hearing date and service/no-objection findings are left blank.',
 '{%p if hennepin_packet %}',

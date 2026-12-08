@@ -4,122 +4,124 @@ attachment:
   filename: fee_waiver_affidavit
   variable name: Fee_waiver_affidavit[i]
   pdf template file: FEE102.pdf
-  editable: true
+  editable: i != 'final'
+  pdftk: true
+  rendering font: ${ path_and_mimetype('docassemble.ApplicationForNameChange:data/static/fonts/' + native_pdf_font)[0] }
   fields:
-  - district_court_county: ${ fee_pdf_values['district_court_county'] }
-  - docket_number: ${ fee_pdf_values['docket_number'] }
-  - judicial_district: ${ fee_pdf_values['judicial_district'] }
-  - case_type: ${ fee_pdf_values['case_type'] }
-  - packet_caption: ${ fee_pdf_values['packet_caption'] }
-  - including_pleadings: ${ fee_pdf_values['including_pleadings'] }
-  - copy_fees_only: ${ fee_pdf_values['copy_fees_only'] }
-  - legal_services: ${ fee_pdf_values['legal_services'] }
-  - lawyer_name: ${ fee_pdf_values['lawyer_name'] }
-  - lawyer_program: ${ fee_pdf_values['lawyer_program'] }
-  - no_assistance: ${ fee_pdf_values['no_assistance'] }
-  - receives_assistance: ${ fee_pdf_values['receives_assistance'] }
-  - listed_assistance: ${ fee_pdf_values['listed_assistance'] }
-  - benefit_0: ${ fee_pdf_values['benefit_0'] }
-  - benefit_1: ${ fee_pdf_values['benefit_1'] }
-  - benefit_2: ${ fee_pdf_values['benefit_2'] }
-  - benefit_3: ${ fee_pdf_values['benefit_3'] }
-  - benefit_4: ${ fee_pdf_values['benefit_4'] }
-  - benefit_5: ${ fee_pdf_values['benefit_5'] }
-  - benefit_6: ${ fee_pdf_values['benefit_6'] }
-  - benefit_7: ${ fee_pdf_values['benefit_7'] }
-  - benefit_8: ${ fee_pdf_values['benefit_8'] }
-  - other_assistance: ${ fee_pdf_values['other_assistance'] }
-  - other_program: ${ fee_pdf_values['other_program'] }
-  - household_size: ${ fee_pdf_values['household_size'] }
-  - household_1_name: ${ fee_pdf_values['household_1_name'] }
-  - household_1_age: ${ fee_pdf_values['household_1_age'] }
-  - household_1_relationship: ${ fee_pdf_values['household_1_relationship'] }
-  - household_2_name: ${ fee_pdf_values['household_2_name'] }
-  - household_2_age: ${ fee_pdf_values['household_2_age'] }
-  - household_2_relationship: ${ fee_pdf_values['household_2_relationship'] }
-  - household_3_name: ${ fee_pdf_values['household_3_name'] }
-  - household_3_age: ${ fee_pdf_values['household_3_age'] }
-  - household_3_relationship: ${ fee_pdf_values['household_3_relationship'] }
-  - household_4_name: ${ fee_pdf_values['household_4_name'] }
-  - household_4_age: ${ fee_pdf_values['household_4_age'] }
-  - household_4_relationship: ${ fee_pdf_values['household_4_relationship'] }
-  - household_5_name: ${ fee_pdf_values['household_5_name'] }
-  - household_5_age: ${ fee_pdf_values['household_5_age'] }
-  - household_5_relationship: ${ fee_pdf_values['household_5_relationship'] }
-  - household_6_name: ${ fee_pdf_values['household_6_name'] }
-  - household_6_age: ${ fee_pdf_values['household_6_age'] }
-  - household_6_relationship: ${ fee_pdf_values['household_6_relationship'] }
-  - household_7_name: ${ fee_pdf_values['household_7_name'] }
-  - household_7_age: ${ fee_pdf_values['household_7_age'] }
-  - household_7_relationship: ${ fee_pdf_values['household_7_relationship'] }
-  - income_job: ${ fee_pdf_values['income_job'] }
-  - income_unemployment: ${ fee_pdf_values['income_unemployment'] }
-  - income_social_security: ${ fee_pdf_values['income_social_security'] }
-  - income_child_support: ${ fee_pdf_values['income_child_support'] }
-  - income_spousal_support: ${ fee_pdf_values['income_spousal_support'] }
-  - income_trust: ${ fee_pdf_values['income_trust'] }
-  - income_other: ${ fee_pdf_values['income_other'] }
-  - income_other_details: ${ fee_pdf_values['income_other_details'] }
-  - monthly_total: ${ fee_pdf_values['monthly_total'] }
-  - average_income: ${ fee_pdf_values['average_income'] }
-  - monthly_average: ${ fee_pdf_values['monthly_average'] }
-  - not_married: ${ fee_pdf_values['not_married'] }
-  - married: ${ fee_pdf_values['married'] }
-  - separated: ${ fee_pdf_values['separated'] }
-  - getting_divorce: ${ fee_pdf_values['getting_divorce'] }
-  - spouse_income: ${ fee_pdf_values['spouse_income'] }
-  - spouse_income_sources: ${ fee_pdf_values['spouse_income_sources'] }
-  - spouse_income_unknown: ${ fee_pdf_values['spouse_income_unknown'] }
-  - no_other_income: ${ fee_pdf_values['no_other_income'] }
-  - has_other_income: ${ fee_pdf_values['has_other_income'] }
-  - other_income_1_name: ${ fee_pdf_values['other_income_1_name'] }
-  - other_income_1_amount: ${ fee_pdf_values['other_income_1_amount'] }
-  - other_income_1_source: ${ fee_pdf_values['other_income_1_source'] }
-  - other_income_2_name: ${ fee_pdf_values['other_income_2_name'] }
-  - other_income_2_amount: ${ fee_pdf_values['other_income_2_amount'] }
-  - other_income_2_source: ${ fee_pdf_values['other_income_2_source'] }
-  - other_income_3_name: ${ fee_pdf_values['other_income_3_name'] }
-  - other_income_3_amount: ${ fee_pdf_values['other_income_3_amount'] }
-  - other_income_3_source: ${ fee_pdf_values['other_income_3_source'] }
-  - yearly_income: ${ fee_pdf_values['yearly_income'] }
-  - below_poverty: ${ fee_pdf_values['below_poverty'] }
-  - above_poverty: ${ fee_pdf_values['above_poverty'] }
-  - below_household_size: ${ fee_pdf_values['below_household_size'] }
-  - above_household_size: ${ fee_pdf_values['above_household_size'] }
-  - expense_housing: ${ fee_pdf_values['expense_housing'] }
-  - expense_utilities: ${ fee_pdf_values['expense_utilities'] }
-  - expense_food: ${ fee_pdf_values['expense_food'] }
-  - expense_car_payments: ${ fee_pdf_values['expense_car_payments'] }
-  - expense_car_insurance: ${ fee_pdf_values['expense_car_insurance'] }
-  - expense_spousal_support: ${ fee_pdf_values['expense_spousal_support'] }
-  - expense_child_support: ${ fee_pdf_values['expense_child_support'] }
-  - expense_childcare: ${ fee_pdf_values['expense_childcare'] }
-  - expense_medical: ${ fee_pdf_values['expense_medical'] }
-  - expense_phone: ${ fee_pdf_values['expense_phone'] }
-  - expense_other: ${ fee_pdf_values['expense_other'] }
-  - expense_other_description: ${ fee_pdf_values['expense_other_description'] }
-  - debt: ${ fee_pdf_values['debt'] }
-  - cash: ${ fee_pdf_values['cash'] }
-  - accounts: ${ fee_pdf_values['accounts'] }
-  - vehicle_1_description: ${ fee_pdf_values['vehicle_1_description'] }
-  - vehicle_1_equity: ${ fee_pdf_values['vehicle_1_equity'] }
-  - vehicle_2_description: ${ fee_pdf_values['vehicle_2_description'] }
-  - vehicle_2_equity: ${ fee_pdf_values['vehicle_2_equity'] }
-  - home_1_equity: ${ fee_pdf_values['home_1_equity'] }
-  - real_estate_1_equity: ${ fee_pdf_values['real_estate_1_equity'] }
-  - personal_1_description: ${ fee_pdf_values['personal_1_description'] }
-  - personal_1_equity: ${ fee_pdf_values['personal_1_equity'] }
-  - personal_2_description: ${ fee_pdf_values['personal_2_description'] }
-  - personal_2_equity: ${ fee_pdf_values['personal_2_equity'] }
-  - personal_3_description: ${ fee_pdf_values['personal_3_description'] }
-  - personal_3_equity: ${ fee_pdf_values['personal_3_equity'] }
-  - other_reasons: ${ fee_pdf_values['other_reasons'] }
+  - district_court_county: ${ district_court_county }
+  - docket_number: ${ docket_number }
+  - judicial_district: ${ judicial_district }
+  - case_type: ${ 'Name Change' }
+  - packet_caption: ${ packet_caption }
+  - including_pleadings: ${ True }
+  - copy_fees_only: ${ False }
+  - legal_services: ${ fee_legal_services }
+  - lawyer_name: ${ fee_lawyer_name if fee_legal_services else '' }
+  - lawyer_program: ${ fee_lawyer_program if fee_legal_services else '' }
+  - no_assistance: ${ not fee_legal_services and fee_public_assistance == 'none' }
+  - receives_assistance: ${ not fee_legal_services and fee_public_assistance in ('listed', 'other') }
+  - listed_assistance: ${ not fee_legal_services and fee_public_assistance == 'listed' }
+  - benefit_0: ${ not fee_legal_services and fee_public_assistance == 'listed' and fee_benefits.get('SSI', False) }
+  - benefit_1: ${ not fee_legal_services and fee_public_assistance == 'listed' and fee_benefits.get('MSA or Emergency MSA', False) }
+  - benefit_2: ${ not fee_legal_services and fee_public_assistance == 'listed' and fee_benefits.get('GA or Emergency GA', False) }
+  - benefit_3: ${ not fee_legal_services and fee_public_assistance == 'listed' and fee_benefits.get('SNAP', False) }
+  - benefit_4: ${ not fee_legal_services and fee_public_assistance == 'listed' and fee_benefits.get('MFIP, DWP, or Work Participation Cash Benefit', False) }
+  - benefit_5: ${ not fee_legal_services and fee_public_assistance == 'listed' and fee_benefits.get('MinnesotaCare or Medical Assistance', False) }
+  - benefit_6: ${ not fee_legal_services and fee_public_assistance == 'listed' and fee_benefits.get('Medicare part D extra help or government payment of part B premiums', False) }
+  - benefit_7: ${ not fee_legal_services and fee_public_assistance == 'listed' and fee_benefits.get('Emergency Assistance or county crisis funds', False) }
+  - benefit_8: ${ not fee_legal_services and fee_public_assistance == 'listed' and fee_benefits.get('Energy or Fuel Assistance', False) }
+  - other_assistance: ${ not fee_legal_services and fee_public_assistance == 'other' }
+  - other_program: ${ fee_other_program if not fee_legal_services and fee_public_assistance == 'other' else '' }
+  - household_size: ${ str(fee_household_size) if fee_financial_details else '' }
+  - household_1_name: ${ fee_household_people[0].full_name if fee_financial_details and fee_household_people else ('None' if fee_financial_details else '') }
+  - household_1_age: ${ str(fee_household_people[0].age) if fee_financial_details and len(fee_household_people) > 0 else '' }
+  - household_1_relationship: ${ (fee_household_people[0].relationship_detail if fee_household_people[0].relationship == 'dependent' else fee_household_people[0].relationship) if fee_financial_details and len(fee_household_people) > 0 else '' }
+  - household_2_name: ${ fee_household_people[1].full_name if fee_financial_details and len(fee_household_people) > 1 else '' }
+  - household_2_age: ${ str(fee_household_people[1].age) if fee_financial_details and len(fee_household_people) > 1 else '' }
+  - household_2_relationship: ${ (fee_household_people[1].relationship_detail if fee_household_people[1].relationship == 'dependent' else fee_household_people[1].relationship) if fee_financial_details and len(fee_household_people) > 1 else '' }
+  - household_3_name: ${ fee_household_people[2].full_name if fee_financial_details and len(fee_household_people) > 2 else '' }
+  - household_3_age: ${ str(fee_household_people[2].age) if fee_financial_details and len(fee_household_people) > 2 else '' }
+  - household_3_relationship: ${ (fee_household_people[2].relationship_detail if fee_household_people[2].relationship == 'dependent' else fee_household_people[2].relationship) if fee_financial_details and len(fee_household_people) > 2 else '' }
+  - household_4_name: ${ fee_household_people[3].full_name if fee_financial_details and len(fee_household_people) > 3 else '' }
+  - household_4_age: ${ str(fee_household_people[3].age) if fee_financial_details and len(fee_household_people) > 3 else '' }
+  - household_4_relationship: ${ (fee_household_people[3].relationship_detail if fee_household_people[3].relationship == 'dependent' else fee_household_people[3].relationship) if fee_financial_details and len(fee_household_people) > 3 else '' }
+  - household_5_name: ${ fee_household_people[4].full_name if fee_financial_details and len(fee_household_people) > 4 else '' }
+  - household_5_age: ${ str(fee_household_people[4].age) if fee_financial_details and len(fee_household_people) > 4 else '' }
+  - household_5_relationship: ${ (fee_household_people[4].relationship_detail if fee_household_people[4].relationship == 'dependent' else fee_household_people[4].relationship) if fee_financial_details and len(fee_household_people) > 4 else '' }
+  - household_6_name: ${ fee_household_people[5].full_name if fee_financial_details and len(fee_household_people) > 5 else '' }
+  - household_6_age: ${ str(fee_household_people[5].age) if fee_financial_details and len(fee_household_people) > 5 else '' }
+  - household_6_relationship: ${ (fee_household_people[5].relationship_detail if fee_household_people[5].relationship == 'dependent' else fee_household_people[5].relationship) if fee_financial_details and len(fee_household_people) > 5 else '' }
+  - household_7_name: ${ fee_household_people[6].full_name if fee_financial_details and len(fee_household_people) > 6 else '' }
+  - household_7_age: ${ str(fee_household_people[6].age) if fee_financial_details and len(fee_household_people) > 6 else '' }
+  - household_7_relationship: ${ (fee_household_people[6].relationship_detail if fee_household_people[6].relationship == 'dependent' else fee_household_people[6].relationship) if fee_financial_details and len(fee_household_people) > 6 else '' }
+  - income_job: ${ fee_financial_details and fee_income_types.get('job', False) }
+  - income_unemployment: ${ fee_financial_details and fee_income_types.get('unemployment', False) }
+  - income_social_security: ${ fee_financial_details and fee_income_types.get('social_security', False) }
+  - income_child_support: ${ fee_financial_details and fee_income_types.get('child_support', False) }
+  - income_spousal_support: ${ fee_financial_details and fee_income_types.get('spousal_support', False) }
+  - income_trust: ${ fee_financial_details and fee_income_types.get('trust', False) }
+  - income_other: ${ fee_financial_details and fee_income_types.get('other', False) }
+  - income_other_details: ${ fee_income_sources if fee_financial_details and fee_income_types.get('other', False) else '' }
+  - monthly_total: ${ '{:.2f}'.format(fee_monthly_income) if fee_financial_details and not fee_income_is_average else '' }
+  - average_income: ${ fee_financial_details and fee_income_is_average }
+  - monthly_average: ${ '{:.2f}'.format(fee_monthly_income) if fee_financial_details and fee_income_is_average else '' }
+  - not_married: ${ fee_financial_details and not_married }
+  - married: ${ fee_financial_details and not not_married }
+  - separated: ${ fee_financial_details and not not_married and fee_separated }
+  - getting_divorce: ${ fee_financial_details and not not_married and fee_getting_divorce }
+  - spouse_income: ${ '{:.2f}'.format(fee_spouse_monthly_income) if fee_financial_details and not not_married and fee_spouse_income_known else '' }
+  - spouse_income_sources: ${ fee_spouse_income_sources if fee_financial_details and not not_married and fee_spouse_income_known else '' }
+  - spouse_income_unknown: ${ fee_spouse_income_unknown_reason if fee_financial_details and not not_married and not fee_spouse_income_known else '' }
+  - no_other_income: ${ fee_financial_details and not fee_other_income_people }
+  - has_other_income: ${ fee_financial_details and bool(fee_other_income_people) }
+  - other_income_1_name: ${ fee_other_income_people[0].full_name if fee_financial_details and len(fee_other_income_people) > 0 else '' }
+  - other_income_1_amount: ${ '{:.2f}'.format(fee_other_income_people[0].monthly_take_home) if fee_financial_details and len(fee_other_income_people) > 0 else '' }
+  - other_income_1_source: ${ fee_other_income_people[0].income_source if fee_financial_details and len(fee_other_income_people) > 0 else '' }
+  - other_income_2_name: ${ fee_other_income_people[1].full_name if fee_financial_details and len(fee_other_income_people) > 1 else '' }
+  - other_income_2_amount: ${ '{:.2f}'.format(fee_other_income_people[1].monthly_take_home) if fee_financial_details and len(fee_other_income_people) > 1 else '' }
+  - other_income_2_source: ${ fee_other_income_people[1].income_source if fee_financial_details and len(fee_other_income_people) > 1 else '' }
+  - other_income_3_name: ${ fee_other_income_people[2].full_name if fee_financial_details and len(fee_other_income_people) > 2 else '' }
+  - other_income_3_amount: ${ '{:.2f}'.format(fee_other_income_people[2].monthly_take_home) if fee_financial_details and len(fee_other_income_people) > 2 else '' }
+  - other_income_3_source: ${ fee_other_income_people[2].income_source if fee_financial_details and len(fee_other_income_people) > 2 else '' }
+  - yearly_income: ${ '{:.2f}'.format(fee_yearly_income) if fee_financial_details else '' }
+  - below_poverty: ${ fee_financial_details and fee_below_poverty_guideline }
+  - above_poverty: ${ fee_financial_details and fee_poverty_threshold is not None and fee_yearly_income > fee_poverty_threshold }
+  - below_household_size: ${ str(fee_household_size) if fee_financial_details and fee_below_poverty_guideline else '' }
+  - above_household_size: ${ str(fee_household_size) if fee_financial_details and fee_poverty_threshold is not None and fee_yearly_income > fee_poverty_threshold else '' }
+  - expense_housing: ${ '{:.2f}'.format(fee_expense_housing) if fee_full_details else '' }
+  - expense_utilities: ${ '{:.2f}'.format(fee_expense_utilities) if fee_full_details else '' }
+  - expense_food: ${ '{:.2f}'.format(fee_expense_food) if fee_full_details else '' }
+  - expense_car_payments: ${ '{:.2f}'.format(fee_expense_car_payments) if fee_full_details else '' }
+  - expense_car_insurance: ${ '{:.2f}'.format(fee_expense_car_insurance) if fee_full_details else '' }
+  - expense_spousal_support: ${ '{:.2f}'.format(fee_expense_spousal_support) if fee_full_details else '' }
+  - expense_child_support: ${ '{:.2f}'.format(fee_expense_child_support) if fee_full_details else '' }
+  - expense_childcare: ${ '{:.2f}'.format(fee_expense_childcare) if fee_full_details else '' }
+  - expense_medical: ${ '{:.2f}'.format(fee_expense_medical) if fee_full_details else '' }
+  - expense_phone: ${ '{:.2f}'.format(fee_expense_phone) if fee_full_details else '' }
+  - expense_other: ${ '{:.2f}'.format(fee_expense_other) if fee_full_details else '' }
+  - expense_other_description: ${ fee_expense_other_description if fee_full_details and fee_expense_other > 0 else '' }
+  - debt: ${ '{:.2f}'.format(fee_debt) if fee_full_details else '' }
+  - cash: ${ '{:.2f}'.format(fee_cash) if fee_full_details else '' }
+  - accounts: ${ '{:.2f}'.format(fee_accounts) if fee_full_details else '' }
+  - vehicle_1_description: ${ fee_vehicles[0].description if fee_full_details and fee_vehicles else ('None' if fee_full_details and not fee_property else '') }
+  - vehicle_1_equity: ${ '{:.2f}'.format(fee_vehicles[0].estimated_value - fee_vehicles[0].amount_owed) if fee_full_details and len(fee_vehicles) > 0 else '' }
+  - vehicle_2_description: ${ fee_vehicles[1].description if fee_full_details and len(fee_vehicles) > 1 else '' }
+  - vehicle_2_equity: ${ '{:.2f}'.format(fee_vehicles[1].estimated_value - fee_vehicles[1].amount_owed) if fee_full_details and len(fee_vehicles) > 1 else '' }
+  - home_1_equity: ${ '{:.2f}'.format(fee_homes[0].estimated_value - fee_homes[0].amount_owed) if fee_full_details and len(fee_homes) > 0 else '' }
+  - real_estate_1_equity: ${ '{:.2f}'.format(fee_other_real_estate[0].estimated_value - fee_other_real_estate[0].amount_owed) if fee_full_details and len(fee_other_real_estate) > 0 else '' }
+  - personal_1_description: ${ fee_personal_property[0].description if fee_full_details and len(fee_personal_property) > 0 else '' }
+  - personal_1_equity: ${ '{:.2f}'.format(fee_personal_property[0].estimated_value - fee_personal_property[0].amount_owed) if fee_full_details and len(fee_personal_property) > 0 else '' }
+  - personal_2_description: ${ fee_personal_property[1].description if fee_full_details and len(fee_personal_property) > 1 else '' }
+  - personal_2_equity: ${ '{:.2f}'.format(fee_personal_property[1].estimated_value - fee_personal_property[1].amount_owed) if fee_full_details and len(fee_personal_property) > 1 else '' }
+  - personal_3_description: ${ fee_personal_property[2].description if fee_full_details and len(fee_personal_property) > 2 else '' }
+  - personal_3_equity: ${ '{:.2f}'.format(fee_personal_property[2].estimated_value - fee_personal_property[2].amount_owed) if fee_full_details and len(fee_personal_property) > 2 else '' }
+  - other_reasons: ${ fee_other_reasons if fee_full_details else '' }
   - fee_date: ${ users[0].packet_signed_date if i == 'final' else '' }
   - fee_signature_text: ${ users[0].packet_signature_output if i == 'final' and isinstance(users[0].packet_signature_output, str) else '' }
   - fee_drawn_signature: ${ users[0].packet_signature_output if i == 'final' and not isinstance(users[0].packet_signature_output, str) else '' }
   - fee_signed_place: ${ users[0].packet_signed_place if i == 'final' else '' }
-  - applicant_name: ${ fee_pdf_values['applicant_name'] }
-  - address: ${ fee_pdf_values['address'] }
-  - city_state_zip: ${ fee_pdf_values['city_state_zip'] }
-  - phone: ${ fee_pdf_values['phone'] }
-  - email: ${ fee_pdf_values['email'] }
+  - applicant_name: ${ users[0].name.full() }
+  - address: ${ users[0].address.address }
+  - city_state_zip: ${ users[0].address.line_two() }
+  - phone: ${ users[0].phone_number }
+  - email: ${ users[0].email }

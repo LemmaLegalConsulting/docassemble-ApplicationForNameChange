@@ -1,4 +1,17 @@
 ---
+code: |
+  import hashlib
+  import json
+  from pypdf import PdfReader
+  # Comprehension-local PDF readers never enter saved interview state.
+  # Hash visible content and actual field values, ignoring PDF metadata.
+  current_signature_context = hashlib.sha256(json.dumps([
+    {'name': document.filename,
+     'pages': [page.extract_text() for page in PdfReader(document.as_pdf(key='preview').path()).pages],
+     'fields': {name: str(field.get('/V', '')) for name, field in (PdfReader(document.as_pdf(key='preview').path()).get_fields() or {}).items()}}
+    for document in signature_documents if document.enabled
+  ], sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
+---
 id: signature timing
 question: How would you like to sign?
 subquestion: |
@@ -99,7 +112,7 @@ buttons:
 ---
 event: change_packet_signature_timing
 code: |
-  clear_packet_signatures(packet_people, undefine)
+  undefine(*[person.instanceName + '.' + attribute for person in packet_people for attribute in ('packet_signature_method', 'packet_signature_image', 'packet_signature_consent', 'packet_signature_place', 'packet_signature_date')])
   undefine('signature_timing')
   force_ask('signature_timing')
 ---
@@ -108,7 +121,7 @@ code: |
   signature_change_name = action_argument('person')
   signature_change_person = next((person for person in signature_people if person.instanceName == signature_change_name), None)
   if signature_change_person is not None and signature_timing == 'now':
-    clear_packet_signatures([signature_change_person], undefine)
+    undefine(*[person.instanceName + '.' + attribute for person in [signature_change_person] for attribute in ('packet_signature_method', 'packet_signature_image', 'packet_signature_consent', 'packet_signature_place', 'packet_signature_date')])
     force_ask(signature_change_name + '.packet_signature_method')
   else:
     force_ask('review_packet_signatures')

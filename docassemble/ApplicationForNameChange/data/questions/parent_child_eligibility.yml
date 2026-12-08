@@ -1,4 +1,10 @@
 ---
+comment: |
+  Supported packet routes, not determinations of legal eligibility.
+  Source rules retained unchanged from NAM101/NAM201 Rev 2/25, NAM102 Rev 7/23,
+  NAM202 Rev 1/20, Hennepin supplement 2/26, and Third District supplement July 2025.
+  Route conditions are in the mandatory interview flow, not a Python module.
+---
 generic object: ALIndividual
 id: child applicant authority
 question: What is your legal relationship to ${ x.name.full() }?
@@ -226,16 +232,14 @@ code: |
   for child_request_index, child_request_person in enumerate(children):
     if child_request_person is parent_child_referral_child:
       for child_request_part in ['first', 'middle', 'last']:
-        define('children' + str(child_request_index + 1) + '_name_' + child_request_part + '_change', '')
-      remember_child_name_answers(child_request_person, ['', '', ''])
+        setattr(child_request_person, 'requested_' + child_request_part, '')
 ---
 event: exclude_all_child_requests
 code: |
   for child_request_index, child_request_person in enumerate(children):
     if child_request_index < 5:
       for child_request_part in ['first', 'middle', 'last']:
-        define('children' + str(child_request_index + 1) + '_name_' + child_request_part + '_change', '')
-      remember_child_name_answers(child_request_person, ['', '', ''])
+        setattr(child_request_person, 'requested_' + child_request_part, '')
   minor_children_listed_not_included_in_application = 'minor_children_included_no'
 ---
 id: child eligibility review

@@ -1,17 +1,17 @@
-include README.md
-graft docassemble/ApplicationForNameChange/data
-recursive-exclude * *.egg-info
-recursive-exclude .git *
-recursive-exclude venv *
-recursive-exclude .github *
-recursive-exclude .pytest_cache *
-recursive-exclude .vscode *
-recursive-exclude build *
-recursive-exclude dist *
-recursive-exclude * __pycache__
-recursive-exclude * *.pyc
-recursive-exclude * *.pyo
-recursive-exclude * *.orig
-recursive-exclude * *~
-recursive-exclude * *.bak
-recursive-exclude * *.swp
+include README.md LICENSE
+recursive-include docassemble/ApplicationForNameChange/data/questions *.yml
+recursive-include docassemble/ApplicationForNameChange/data/templates *.pdf *.docx
+recursive-include docassemble/ApplicationForNameChange/data/static *.pdf *.css *.js *.ttf *LICENSE.txt
+include docassemble/ApplicationForNameChange/data/sources/poverty_guidelines.json
+include docassemble/ApplicationForNameChange/data/sources/native_pdf_fields.json
+include docassemble/ApplicationForNameChange/data/sources/native_font_coverage.json
+prune tests
+prune scripts
+prune reference
+prune validation
+prune output
+prune .alkiln-artifacts
+prune .github
+prune .venv
+recursive-exclude docassemble/ApplicationForNameChange/data *.feature README.md
+global-exclude __pycache__ *.py[cod] *.orig *~ *.bak *.swp

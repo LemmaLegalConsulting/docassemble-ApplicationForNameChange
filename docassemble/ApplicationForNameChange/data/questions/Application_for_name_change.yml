@@ -1,13 +1,7 @@
 ---
 modules:
 - docassemble.ALToolbox.ThreePartsDate
-- docassemble.ApplicationForNameChange.editing
-- docassemble.ApplicationForNameChange.validation
-- docassemble.ApplicationForNameChange.family_eligibility
 
-- docassemble.ApplicationForNameChange.document_layout
-- docassemble.ApplicationForNameChange.signing
-- docassemble.ApplicationForNameChange.fee_waiver
 ---
 include:
 - docassemble.AssemblyLine:assembly_line.yml
@@ -17,6 +11,7 @@ include:
 - financial_validation.yml
 - parent_child_eligibility.yml
 - signatures.yml
+- native_documents.yml
 ---
 metadata:
   title: Minnesota name change packet
@@ -124,8 +119,6 @@ code: |
   no_minor_children
   if not no_minor_children:
     children.gather()
-    # List edits can renumber children. Restore each person's own requested name.
-    child_name_row_ids = synchronize_child_name_rows(children, child_name_row_ids if defined("child_name_row_ids") else None, define, undefine)
     for child_age_index, child in enumerate(children):
       if child.age_in_years() >= 18:
         child_age_help
@@ -135,9 +128,15 @@ code: |
     if minor_children_listed_not_included_in_application == "minor_children_included_yes":
       request_childrens_name_change
       if request_childrens_name_change:
-        for index in range(min(children.number_gathered(), 5)):
-          value("children" + str(index + 1) + "_name_first_change")
-          remember_child_name_answers(children[index], [value("children" + str(index + 1) + "_name_" + part + "_change") for part in ["first", "middle", "last"]])
+        for child in children:
+          # Preserve a prior session's per-person answers once. New interviews
+          # store answers directly on the ALPeopleList member from the start.
+          if 'name_change_requested_parts' in vars(child):
+            for requested_part, saved_answer in zip(['first', 'middle', 'last'], child.name_change_requested_parts):
+              if not defined(child.instanceName + '.requested_' + requested_part):
+                setattr(child, 'requested_' + requested_part, saved_answer)
+            del child.name_change_requested_parts
+          child.requested_first
   parties_have_criminal_history
   no_parties_have_criminal_history = not parties_have_criminal_history
   if parties_have_criminal_history:
@@ -160,7 +159,7 @@ code: |
   if not no_minor_children and minor_children_listed_not_included_in_application == "minor_children_included_yes" and request_childrens_name_change:
     for index, child in enumerate(children):
       if index < 5:
-        requested = " ".join(value("children" + str(index + 1) + "_name_" + part + "_change") for part in ["first", "middle", "last"]).strip()
+        requested = " ".join([child.requested_first, child.requested_middle, child.requested_last]).strip()
         if requested:
           included_children.append(child)
           child_requested_pairs.append((child.name.full(), requested))
@@ -180,7 +179,14 @@ code: |
     if eligibility_child.name_change_parent_role == 'legal_parent':
       eligibility_child.name_change_parent_basis
       eligibility_child.name_change_authority_uncertain
-    parent_child_referral_kind = parent_authority_route(eligibility_child.name_change_parent_role, eligibility_child.name_change_parent_basis if eligibility_child.name_change_parent_role == 'legal_parent' else None, eligibility_child.name_change_authority_uncertain if eligibility_child.name_change_parent_role == 'legal_parent' else False)
+    # Parent authority rule.
+    if eligibility_child.name_change_parent_role != 'legal_parent':
+      parent_child_referral_kind = 'authority'
+    elif eligibility_child.name_change_parent_basis not in ('birth_certificate', 'court_order') or eligibility_child.name_change_authority_uncertain:
+      parent_child_referral_kind = 'parentage_review'
+    else:
+      parent_child_referral_kind = 'supported'
+    # End parent authority rule.
     if parent_child_referral_kind != 'supported':
       parent_child_help
     eligibility_child.name_change_resident_six_months
@@ -193,7 +199,17 @@ code: |
       parent_child_referral_kind = 'relief'
       parent_child_help
     eligibility_child.name_change_other_parent_status
-  parent_notice_group_active = parent_notice_group([child.name_change_other_parent_status for child in included_children])
+  # Parent notice group rule.
+  parent_notice_statuses = [child.name_change_other_parent_status for child in included_children]
+  if not parent_notice_statuses:
+    parent_notice_group_active = 'none'
+  elif all(status == 'one_known' for status in parent_notice_statuses):
+    parent_notice_group_active = 'one_known'
+  elif all(status == 'none_unknown' for status in parent_notice_statuses):
+    parent_notice_group_active = 'none_unknown'
+  else:
+    parent_notice_group_active = 'notice_review'
+  # End parent notice group rule.
   if parent_notice_group_active == 'notice_review':
     parent_child_referral_child = next((child for child in included_children if child.name_change_other_parent_status != 'one_known'), included_children[0])
     parent_child_referral_kind = 'notice_review'
@@ -220,7 +236,17 @@ code: |
       parent_service_method
     elif parent_address_known:
       parent_service_confirmed_county = parent_service_county_context
-    parent_service_method_active = parent_notice_method(district_court_county, parent_address_known, parent_service_method if parent_address_known and parent_service_county_context != 'hennepin' else None)
+    # County notice method rule.
+    parent_notice_is_hennepin = district_court_county.strip().casefold().removesuffix(' county') == 'hennepin'
+    if not parent_address_known:
+      parent_service_method_active = 'notice_review' if parent_notice_is_hennepin else 'publication_request'
+    elif parent_notice_is_hennepin:
+      parent_service_method_active = 'certified_mail'
+    elif parent_service_method in ('personal_service', 'certified_mail'):
+      parent_service_method_active = parent_service_method
+    else:
+      parent_service_method_active = 'notice_review'
+    # End county notice method rule.
     if parent_service_method_active == 'notice_review':
       parent_child_referral_kind = 'notice_method' if parent_address_known else 'notice_review'
       parent_child_help
@@ -235,7 +261,7 @@ code: |
         parent_child_referral_kind = 'notice_exception'
         parent_child_help
     if district_court_county != 'Hennepin' and minnesota_judicial_districts.get(district_court_county, '') != 'Third':
-      parent_notice_exception_context = district_court_county + ':' + ':'.join(child.name_change_row_id for child in included_children)
+      parent_notice_exception_context = (district_court_county, tuple(included_children))
       if not defined('parent_notice_exception_confirmed_context') or parent_notice_exception_confirmed_context != parent_notice_exception_context:
         parent_notice_exception_confirmed_context = parent_notice_exception_context
         undefine('parent_notice_exception_court_confirmed')
@@ -284,19 +310,16 @@ code: |
   felony_notice_data = []
   if has_felony:
     court_administrator_address
-    felony_notice_current_rows, felony_recipient_changes = felony_recipient_row_changes(packet_people, [felony_notices[index] for index in range(felony_count)], felony_notice_person_rows if defined("felony_notice_person_rows") else None)
-    for felony_notice_index, felony_person_index in felony_recipient_changes.items():
-      if felony_person_index is None:
-        felony_notices[felony_notice_index].recipient_removed = True
-        undefine("felony_notices[" + str(felony_notice_index) + "].person_index")
-      else:
-        felony_notices[felony_notice_index].person_index = felony_person_index
-    felony_notice_person_rows = felony_notice_current_rows
     for index in range(felony_count):
-      felony_notices[index].person_index
+      # Native object choices keep the selected person when the list moves.
+      # A person who stops applying must be reviewed, never silently replaced.
+      if defined('felony_notices[' + str(index) + '].person') and not any(felony_notices[index].person is person for person in packet_people):
+        felony_notices[index].recipient_removed = True
+        undefine('felony_notices[' + str(index) + '].person')
+      felony_notices[index].person
       felony_notices[index].kind
       felony_notices[index].authority
-      felony_notice_data.append({"current_name": packet_people[felony_notices[index].person_index].name.full(), "requested_name": packet_new_names[felony_notices[index].person_index], "kind": felony_notices[index].kind, "authority": felony_notices[index].authority})
+      felony_notice_data.append({"current_name": felony_notices[index].person.name.full(), "requested_name": packet_new_names[next(person_index for person_index, person in enumerate(packet_people) if person is felony_notices[index].person)], "kind": felony_notices[index].kind, "authority": felony_notices[index].authority})
   if users1_inmate_in_correctional_facility_and_submitting_inmate_aff:
     inmate_prior_name_change_request
     if inmate_prior_name_change_request:
@@ -323,9 +346,11 @@ code: |
       if fee_public_assistance != "listed":
         fee_household_people.gather()
         fee_household_size = len(fee_household_people) + 1
-        fee_household_members = household_summary(fee_household_people)
-        fee_other_household_income = household_income_summary(fee_household_people)
-        fee_poverty_threshold = fee_threshold(fee_household_size, today().year)
+        # Current-year guideline calculation; never reuse a prior year's table.
+        from decimal import Decimal
+        fee_guideline = fee_guideline_table['years'].get(str(today().year))
+        fee_poverty_threshold = ((Decimal(str(fee_guideline['one_person'])) + Decimal(str(fee_guideline['additional_person'])) * (fee_household_size - 1)) * Decimal('1.25')).quantize(Decimal('0.01')) if fee_guideline is not None else None
+        # End guideline calculation.
         if fee_poverty_threshold is None:
           fee_current_manual_context = str(today().year) + ":" + str(fee_household_size)
           if not defined("fee_manual_context") or fee_manual_context != fee_current_manual_context:
@@ -344,30 +369,22 @@ code: |
           else:
             fee_spouse_income_unknown_reason
         fee_yearly_income
-        fee_known_monthly_income = money_total([fee_monthly_income] + ([fee_spouse_monthly_income] if not not_married and fee_spouse_income_known else []))
+        fee_known_monthly_income = sum((Decimal(str(amount)).quantize(Decimal('0.01'), rounding='ROUND_HALF_UP') for amount in [fee_monthly_income] + ([fee_spouse_monthly_income] if not not_married and fee_spouse_income_known else [])), Decimal('0.00'))
         fee_monthly_income_estimate = fee_known_monthly_income * 12
-        if money_total([fee_yearly_income]) < fee_monthly_income_estimate:
+        if sum((Decimal(str(amount)).quantize(Decimal('0.01'), rounding='ROUND_HALF_UP') for amount in [fee_yearly_income]), Decimal('0.00')) < fee_monthly_income_estimate:
           fee_current_income_key = str(fee_known_monthly_income) + ":" + str(fee_yearly_income)
           if not defined("fee_income_review_key") or fee_income_review_key != fee_current_income_key:
             fee_income_review_key = fee_current_income_key
             undefine("fee_income_difference_review")
           fee_income_difference_review
-        fee_below_poverty_guideline = money_total([fee_yearly_income]) < fee_poverty_threshold if fee_poverty_threshold is not None else fee_manual_below_guideline
+        fee_below_poverty_guideline = sum((Decimal(str(amount)).quantize(Decimal('0.01'), rounding='ROUND_HALF_UP') for amount in [fee_yearly_income]), Decimal('0.00')) < fee_poverty_threshold if fee_poverty_threshold is not None else fee_manual_below_guideline
         if not fee_below_poverty_guideline:
           fee_expense_housing
           fee_expense_child_support
-          fee_expense_data = {
-            "Rent or mortgage": fee_expense_housing, "Utilities": fee_expense_utilities,
-            "Food": fee_expense_food, "Car payments": fee_expense_car_payments,
-            "Car insurance": fee_expense_car_insurance, "Child support": fee_expense_child_support,
-            "Spousal support": fee_expense_spousal_support, "Childcare": fee_expense_childcare,
-            "Medical insurance": fee_expense_medical, "Cell phone": fee_expense_phone,
-            "Other expenses" + (" (" + fee_expense_other_description.strip() + ")" if fee_expense_other > 0 else ""): fee_expense_other}
-          fee_expenses = expense_summary(fee_expense_data)
-          fee_expense_total = money_total(fee_expense_data.values())
+          fee_expense_total = sum((Decimal(str(amount)).quantize(Decimal('0.01'), rounding='ROUND_HALF_UP') for amount in [fee_expense_housing, fee_expense_utilities, fee_expense_food, fee_expense_car_payments, fee_expense_car_insurance, fee_expense_spousal_support, fee_expense_child_support, fee_expense_childcare, fee_expense_medical, fee_expense_phone, fee_expense_other]), Decimal('0.00'))
           fee_debt
           fee_property.gather()
-          fee_assets = property_summary(fee_property)
+          fee_property_total_equity = sum((Decimal(str(amount)).quantize(Decimal('0.01'), rounding='ROUND_HALF_UP') for amount in [item.estimated_value for item in fee_property]), Decimal('0.00')) - sum((Decimal(str(amount)).quantize(Decimal('0.01'), rounding='ROUND_HALF_UP') for amount in [item.amount_owed for item in fee_property]), Decimal('0.00'))
           fee_other_reasons
         review_fee_finances
   fee_financial_details = request_fee_waiver and not users1_inmate_in_correctional_facility_and_submitting_inmate_aff and not fee_legal_services and fee_public_assistance != "listed"
@@ -375,7 +392,6 @@ code: |
   Personal_service_instructions.enabled = parent_service_method_active == "personal_service"
   Publication_instructions.enabled = parental_notice_needed and not parent_address_known
   Fee_waiver_instructions.enabled = request_fee_waiver
-  Hennepin_name_change_instructions.enabled = False  # Archived 12/24 guide; checklist links the current court guide.
   Inmate_fee_waiver_form.enabled = request_fee_waiver and users1_inmate_in_correctional_facility_and_submitting_inmate_aff
   Criminal_history_releases.enabled = bool(release_people)
   Felony_name_change_notices.enabled = has_felony
@@ -384,28 +400,34 @@ code: |
   Parental_personal_service.enabled = parent_service_method_active == "personal_service"
   Parental_publication_request.enabled = parental_notice_needed and not parent_address_known
   Fee_waiver_affidavit.enabled = request_fee_waiver and not users1_inmate_in_correctional_facility_and_submitting_inmate_aff
-  Application_for_name_change_attachment.minor_signers = [child.name.full() for child in included_children if child.age_in_years() >= 14]
-  minor_fourteen_years_old_name_full = "See signature sheet" if Application_for_name_change_attachment.minor_signers else ""
+  native_minor_signers = [child for child in included_children if child.age_in_years() >= 14]
+  native_form_capacity_issues = []
+  if len(native_minor_signers) > 1:
+    native_form_capacity_issues = ['The application has one minor signature area. This request needs more than one.']
+    force_ask('native_form_capacity_help')
+  minor_fourteen_years_old_name_full = native_minor_signers[0].name.full() if native_minor_signers else ""
   if Fee_waiver_affidavit.enabled:
-    fee_pdf_data = {name: value(name) if defined(name) else None for name in ['fee_legal_services', 'fee_lawyer_name', 'fee_lawyer_program', 'fee_public_assistance', 'fee_benefits', 'fee_other_program', 'fee_financial_details', 'fee_full_details', 'fee_household_size', 'fee_household_people', 'fee_income_types', 'fee_income_sources', 'fee_income_is_average', 'fee_monthly_income', 'not_married', 'fee_separated', 'fee_getting_divorce', 'fee_spouse_income_known', 'fee_spouse_monthly_income', 'fee_spouse_income_sources', 'fee_spouse_income_unknown_reason', 'fee_yearly_income', 'fee_poverty_threshold', 'fee_below_poverty_guideline', 'fee_property', 'fee_other_reasons', 'fee_debt', 'fee_cash', 'fee_accounts', 'fee_expense_other_description', 'fee_expense_housing', 'fee_expense_utilities', 'fee_expense_food', 'fee_expense_car_payments', 'fee_expense_car_insurance', 'fee_expense_spousal_support', 'fee_expense_child_support', 'fee_expense_childcare', 'fee_expense_medical', 'fee_expense_phone', 'fee_expense_other']}
-    fee_pdf_data.update(district_court_county=district_court_county, judicial_district=judicial_district, docket_number=docket_number, packet_caption=packet_caption, applicant_name=users[0].name.full(), address=users[0].address.address, city_state_zip=users[0].address.line_two(), phone=users[0].phone_number, email=users[0].email)
-    fee_pdf_values = official_fee_values(fee_pdf_data)
-    Fee_waiver_affidavit.continuations = fee_pdf_values.pop('_continuations')
-    Fee_waiver_affidavit.county = district_court_county
-    Fee_waiver_affidavit.applicant_name = users[0].name.full()
-    Fee_waiver_affidavit.docket_number = docket_number
+    reconsider('native_fee_capacity_checked')
+    fee_other_income_people = [person for person in fee_household_people if person.relationship != 'spouse' and person.monthly_take_home > 0] if fee_financial_details else []
+    fee_vehicles = [item for item in fee_property if item.kind == 'vehicle'] if fee_full_details else []
+    fee_homes = [item for item in fee_property if item.kind == 'home'] if fee_full_details else []
+    fee_other_real_estate = [item for item in fee_property if item.kind == 'real_estate'] if fee_full_details else []
+    fee_personal_property = [item for item in fee_property if item.kind == 'personal'] if fee_full_details else []
   # Drafts suppress every signature, and include canonical checkbox values.
   signature_people = [person for person in packet_people if person in release_people or person == users[0] or person == (spouses[0] if spouse_included else None) or person.age_in_years() >= 14]
   for signature_person in packet_people:
     signature_person.packet_signature_output = ""
     signature_person.packet_signed_date = ""
     signature_person.packet_signed_place = ""
+  reconsider('native_pdf_font')
+  native_capacity_documents = [Application_for_name_change_attachment] + ([Fee_waiver_affidavit] if Fee_waiver_affidavit.enabled else [])
+  reconsider('native_pdf_fit_checked')
   signature_timing
   if signature_timing == 'now':
     signature_documents = [Application_for_name_change_attachment, Proposed_name_change_order, Criminal_history_releases, Inmate_name_change_affidavit, Fee_waiver_affidavit]
-    current_signature_context = packet_fingerprint([(document.filename, document.as_pdf(key='preview').path()) for document in signature_documents if document.enabled])
+    reconsider('current_signature_context')
     if not defined('signed_packet_context') or signed_packet_context != current_signature_context:
-      clear_packet_signatures(packet_people, undefine)
+      undefine(*[person.instanceName + '.' + attribute for person in packet_people for attribute in ('packet_signature_method', 'packet_signature_image', 'packet_signature_consent', 'packet_signature_place', 'packet_signature_date')])
       if defined('signed_packet_context'):
         undefine('signature_timing')
       signed_packet_context = current_signature_context
@@ -423,8 +445,9 @@ code: |
         signature_person.packet_signed_date = signature_person.packet_signature_date
         signature_person.packet_signed_place = signature_person.packet_signature_place
   else:
-    clear_packet_signatures(packet_people, undefine)
-  Application_for_name_change_attachment.minor_signers = [dict(name=child.name.full(), signature=child.packet_signature_output, date=child.packet_signed_date, place=child.packet_signed_place) for child in included_children if child.age_in_years() >= 14]
+    undefine(*[person.instanceName + '.' + attribute for person in packet_people for attribute in ('packet_signature_method', 'packet_signature_image', 'packet_signature_consent', 'packet_signature_place', 'packet_signature_date')])
+  reconsider('native_pdf_font')
+  reconsider('native_pdf_fit_checked')
   Application_for_name_change_download
 ---
 comment: |
@@ -604,85 +627,21 @@ fields:
     variable: minor_children_listed_not_included_in_application
     is: minor_children_included_yes
 ---
-id: child 1 requested name
-question: What name are you requesting for ${ children[0] }?
+generic object: ALIndividual
+id: child requested name
+question: What name are you requesting for ${ x }?
 subquestion: |
-  Type ${ children[0].name.first }'s full new name. If this child is not changing their name, leave all 3 boxes blank.
+  Type ${ x.name.first }'s full new name. If this child is not changing their name, leave all 3 boxes blank.
 fields:
-- New first name: children1_name_first_change
+- New first name: x.requested_first
   required: false
-- New middle name: children1_name_middle_change
+- New middle name: x.requested_middle
   required: false
-- New last name: children1_name_last_change
+- New last name: x.requested_last
   required: false
 validation code: |
-  if not requested_name_complete(children1_name_first_change, children1_name_middle_change, children1_name_last_change):
-    validation_error("Enter both a first and last name, or leave all three boxes blank if this child is not applying.", field="children1_name_first_change")
-  remember_child_name_answers(children[0], [children1_name_first_change, children1_name_middle_change, children1_name_last_change])
----
-id: child 2 requested name
-question: What name are you requesting for ${ children[1] }?
-subquestion: |
-  Type ${ children[1].name.first }'s full new name. If this child is not changing their name, leave all 3 boxes blank.
-fields:
-- New first name: children2_name_first_change
-  required: false
-- New middle name: children2_name_middle_change
-  required: false
-- New last name: children2_name_last_change
-  required: false
-validation code: |
-  if not requested_name_complete(children2_name_first_change, children2_name_middle_change, children2_name_last_change):
-    validation_error("Enter both a first and last name, or leave all three boxes blank if this child is not applying.", field="children2_name_first_change")
-  remember_child_name_answers(children[1], [children2_name_first_change, children2_name_middle_change, children2_name_last_change])
----
-id: child 3 requested name
-question: What name are you requesting for ${ children[2] }?
-subquestion: |
-  Type ${ children[2].name.first }'s full new name. If this child is not changing their name, leave all 3 boxes blank.
-fields:
-- New first name: children3_name_first_change
-  required: false
-- New middle name: children3_name_middle_change
-  required: false
-- New last name: children3_name_last_change
-  required: false
-validation code: |
-  if not requested_name_complete(children3_name_first_change, children3_name_middle_change, children3_name_last_change):
-    validation_error("Enter both a first and last name, or leave all three boxes blank if this child is not applying.", field="children3_name_first_change")
-  remember_child_name_answers(children[2], [children3_name_first_change, children3_name_middle_change, children3_name_last_change])
----
-id: child 4 requested name
-question: What name are you requesting for ${ children[3] }?
-subquestion: |
-  Type ${ children[3].name.first }'s full new name. If this child is not changing their name, leave all 3 boxes blank.
-fields:
-- New first name: children4_name_first_change
-  required: false
-- New middle name: children4_name_middle_change
-  required: false
-- New last name: children4_name_last_change
-  required: false
-validation code: |
-  if not requested_name_complete(children4_name_first_change, children4_name_middle_change, children4_name_last_change):
-    validation_error("Enter both a first and last name, or leave all three boxes blank if this child is not applying.", field="children4_name_first_change")
-  remember_child_name_answers(children[3], [children4_name_first_change, children4_name_middle_change, children4_name_last_change])
----
-id: child 5 requested name
-question: What name are you requesting for ${ children[4] }?
-subquestion: |
-  Type ${ children[4].name.first }'s full new name. If this child is not changing their name, leave all 3 boxes blank.
-fields:
-- New first name: children5_name_first_change
-  required: false
-- New middle name: children5_name_middle_change
-  required: false
-- New last name: children5_name_last_change
-  required: false
-validation code: |
-  if not requested_name_complete(children5_name_first_change, children5_name_middle_change, children5_name_last_change):
-    validation_error("Enter both a first and last name, or leave all three boxes blank if this child is not applying.", field="children5_name_first_change")
-  remember_child_name_answers(children[4], [children5_name_first_change, children5_name_middle_change, children5_name_last_change])
+  if any(part.strip() for part in [x.requested_first, x.requested_middle, x.requested_last]) and not (x.requested_first.strip() and x.requested_last.strip()):
+    validation_error("Enter both a first and last name, or leave all three boxes blank if this child is not applying.", field="x.requested_first")
 ---
 id: Non Applicant Parent Information
 question: Tell us about your children’s other parent
@@ -878,26 +837,26 @@ review:
   button: |
     **Children applying with you:** ${ "Yes" if minor_children_listed_not_included_in_application == "minor_children_included_yes" else "No" }
   show if: not no_minor_children
-- Edit: children1_name_first_change
+- Edit: children[0].requested_first
   show if: not no_minor_children and children.number_gathered() > 0 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and request_childrens_name_change
   button: |
-    **New name for child 1:** ${ " ".join(value("children1_name_" + part + "_change") for part in ["first", "middle", "last"]).strip() or "No change" }
-- Edit: children2_name_first_change
+    **New name for child 1:** ${ " ".join([children[0].requested_first, children[0].requested_middle, children[0].requested_last]).strip() or "No change" }
+- Edit: children[1].requested_first
   show if: not no_minor_children and children.number_gathered() > 1 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and request_childrens_name_change
   button: |
-    **New name for child 2:** ${ " ".join(value("children2_name_" + part + "_change") for part in ["first", "middle", "last"]).strip() or "No change" }
-- Edit: children3_name_first_change
+    **New name for child 2:** ${ " ".join([children[1].requested_first, children[1].requested_middle, children[1].requested_last]).strip() or "No change" }
+- Edit: children[2].requested_first
   show if: not no_minor_children and children.number_gathered() > 2 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and request_childrens_name_change
   button: |
-    **New name for child 3:** ${ " ".join(value("children3_name_" + part + "_change") for part in ["first", "middle", "last"]).strip() or "No change" }
-- Edit: children4_name_first_change
+    **New name for child 3:** ${ " ".join([children[2].requested_first, children[2].requested_middle, children[2].requested_last]).strip() or "No change" }
+- Edit: children[3].requested_first
   show if: not no_minor_children and children.number_gathered() > 3 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and request_childrens_name_change
   button: |
-    **New name for child 4:** ${ " ".join(value("children4_name_" + part + "_change") for part in ["first", "middle", "last"]).strip() or "No change" }
-- Edit: children5_name_first_change
+    **New name for child 4:** ${ " ".join([children[3].requested_first, children[3].requested_middle, children[3].requested_last]).strip() or "No change" }
+- Edit: children[4].requested_first
   show if: not no_minor_children and children.number_gathered() > 4 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and request_childrens_name_change
   button: |
-    **New name for child 5:** ${ " ".join(value("children5_name_" + part + "_change") for part in ["first", "middle", "last"]).strip() or "No change" }
+    **New name for child 5:** ${ " ".join([children[4].requested_first, children[4].requested_middle, children[4].requested_last]).strip() or "No change" }
 - note: |
     ${ action_button_html(url_action('parent_child_eligibility_review'), label='Children’s eligibility and notice') }
   show if: bool(included_children)
@@ -1023,8 +982,6 @@ subquestion: |
   ${ children.table }
 
   ${ children.add_action() }
-validation code: |
-  child_name_row_ids = synchronize_child_name_rows(children, child_name_row_ids if defined("child_name_row_ids") else None, define, undefine)
 ---
 table: children.table
 rows: children
@@ -1081,12 +1038,12 @@ progress: 100
 objects:
 - Application_for_name_change_Post_interview_instructions: ALDocument.using(title="Instructions", filename="Application_for_name_change_next_steps.docx",
     enabled=True, has_addendum=False)
-- Application_for_name_change_attachment: NameChangeApplication.using(title="Application for Name Change", filename="Application_for_name_change",
+- Application_for_name_change_attachment: ALDocument.using(title="Application for Name Change", filename="Application_for_name_change",
     enabled=True, has_addendum=False)
 ---
 objects:
 - al_user_bundle: ALDocumentBundle.using(elements=[Application_for_name_change_Post_interview_instructions,
-    Court_name_change_instructions, Hennepin_name_change_instructions, After_name_change_notice, Personal_service_instructions, Publication_instructions, Fee_waiver_instructions, Inmate_fee_waiver_form, Application_for_name_change_attachment, Proposed_name_change_order, Criminal_history_releases, Felony_name_change_notices, Inmate_name_change_affidavit, Parental_hearing_notice, Parental_personal_service, Parental_publication_request, Fee_waiver_affidavit], filename="Application_for_name_change", title="All forms
+    Court_name_change_instructions, After_name_change_notice, Personal_service_instructions, Publication_instructions, Fee_waiver_instructions, Inmate_fee_waiver_form, Application_for_name_change_attachment, Proposed_name_change_order, Criminal_history_releases, Felony_name_change_notices, Inmate_name_change_affidavit, Parental_hearing_notice, Parental_personal_service, Parental_publication_request, Fee_waiver_affidavit], filename="Application_for_name_change", title="All forms
     to download for your records", enabled=True)
 - al_court_bundle: ALDocumentBundle.using(elements=[Application_for_name_change_attachment, Proposed_name_change_order, Criminal_history_releases, Inmate_name_change_affidavit, Parental_publication_request],  filename="Application_for_name_change",
     title="All forms to deliver to court", enabled=True)
@@ -1104,6 +1061,9 @@ attachment:
   variable name: Application_for_name_change_attachment[i]
   skip undefined: true
   pdf template file: Application_for_name_change.pdf
+  editable: i != 'final'
+  pdftk: true
+  rendering font: ${ path_and_mimetype('docassemble.ApplicationForNameChange:data/static/fonts/' + native_pdf_font)[0] }
   fields:
   - district_court_county: ${ district_court_county }
   - docket_number: ${ docket_number }
@@ -1154,7 +1114,7 @@ attachment:
       >= 1 else "" }
   - children1_name_last__1: ${ (children[0].name.last) if not no_minor_children and children.number_gathered()
       >= 1 else "" }
-  - children1_birthdate: ${ (children[0].birthdate.format()) if not no_minor_children and children.number_gathered()
+  - children1_birthdate: ${ (children[0].birthdate.format('MM/dd/yyyy')) if not no_minor_children and children.number_gathered()
       >= 1 else "" }
   - children2_name_first: ${ (children[1].name.first) if not no_minor_children and children.number_gathered()
       >= 2 else "" }
@@ -1170,7 +1130,7 @@ attachment:
       >= 3 else "" }
   - children3_name_last__1: ${ (children[2].name.last) if not no_minor_children and children.number_gathered()
       >= 3 else "" }
-  - children2_birthdate: ${ (children[1].birthdate.format()) if not no_minor_children and children.number_gathered()
+  - children2_birthdate: ${ (children[1].birthdate.format('MM/dd/yyyy')) if not no_minor_children and children.number_gathered()
       >= 2 else "" }
   - children3_name_first: ${ (children[2].name.first) if not no_minor_children and children.number_gathered()
       >= 3 else "" }
@@ -1180,7 +1140,7 @@ attachment:
       >= 3 else "" }
   - children3_name_middle__1: ${ (children[2].name.middle) if not no_minor_children and children.number_gathered()
       >= 3 else "" }
-  - children3_birthdate: ${ (children[2].birthdate.format()) if not no_minor_children and children.number_gathered()
+  - children3_birthdate: ${ (children[2].birthdate.format('MM/dd/yyyy')) if not no_minor_children and children.number_gathered()
       >= 3 else "" }
   - children4_name_last: ${ (children[3].name.last) if not no_minor_children and children.number_gathered()
       >= 4 else "" }
@@ -1194,7 +1154,7 @@ attachment:
       >= 4 else "" }
   - children4_name_middle__1: ${ (children[3].name.middle) if not no_minor_children and children.number_gathered()
       >= 4 else "" }
-  - children4_birthdate: ${ (children[3].birthdate.format()) if not no_minor_children and children.number_gathered()
+  - children4_birthdate: ${ (children[3].birthdate.format('MM/dd/yyyy')) if not no_minor_children and children.number_gathered()
       >= 4 else "" }
   - children5_name_first: ${ (children[4].name.first) if not no_minor_children and children.number_gathered()
       >= 5 else "" }
@@ -1208,7 +1168,7 @@ attachment:
       >= 5 else "" }
   - children5_name_last__1: ${ (children[4].name.last) if not no_minor_children and children.number_gathered()
       >= 5 else "" }
-  - children5_birthdate: ${ (children[4].birthdate.format()) if not no_minor_children and children.number_gathered()
+  - children5_birthdate: ${ (children[4].birthdate.format('MM/dd/yyyy')) if not no_minor_children and children.number_gathered()
       >= 5 else "" }
   - minor_children_listed_not_included_in_application: ${ (minor_children_listed_not_included_in_application)
       if not no_minor_children else "" }
@@ -1255,51 +1215,51 @@ attachment:
       == "yes_includes_spouse" and request_applicant_spouse_name_change else "" }
   - request_childrens_name_change: ${ (request_childrens_name_change) if not no_minor_children and minor_children_listed_not_included_in_application
       == "minor_children_included_yes" else "" }
-  - children1_name_first_change: ${ (children1_name_first_change) if not no_minor_children and children.number_gathered()
+  - children1_name_first_change: ${ (children[0].requested_first) if not no_minor_children and children.number_gathered()
       >= 1 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children1_name_middle_change: ${ (children1_name_middle_change) if not no_minor_children and children.number_gathered()
+  - children1_name_middle_change: ${ (children[0].requested_middle) if not no_minor_children and children.number_gathered()
       >= 1 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children1_name_last_change: ${ (children1_name_last_change) if not no_minor_children and children.number_gathered()
+  - children1_name_last_change: ${ (children[0].requested_last) if not no_minor_children and children.number_gathered()
       >= 1 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
   - children2_name_last__1: ${ (children[1].name.last) if not no_minor_children and children.number_gathered()
       >= 2 else "" }
-  - children2_name_first_change: ${ (children2_name_first_change) if not no_minor_children and children.number_gathered()
+  - children2_name_first_change: ${ (children[1].requested_first) if not no_minor_children and children.number_gathered()
       >= 2 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children2_name_middle_change: ${ (children2_name_middle_change) if not no_minor_children and children.number_gathered()
+  - children2_name_middle_change: ${ (children[1].requested_middle) if not no_minor_children and children.number_gathered()
       >= 2 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children2_name_last_change: ${ (children2_name_last_change) if not no_minor_children and children.number_gathered()
+  - children2_name_last_change: ${ (children[1].requested_last) if not no_minor_children and children.number_gathered()
       >= 2 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children3_name_first_change: ${ (children3_name_first_change) if not no_minor_children and children.number_gathered()
+  - children3_name_first_change: ${ (children[2].requested_first) if not no_minor_children and children.number_gathered()
       >= 3 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children3_name_middle_change: ${ (children3_name_middle_change) if not no_minor_children and children.number_gathered()
+  - children3_name_middle_change: ${ (children[2].requested_middle) if not no_minor_children and children.number_gathered()
       >= 3 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children3_name_last_change: ${ (children3_name_last_change) if not no_minor_children and children.number_gathered()
+  - children3_name_last_change: ${ (children[2].requested_last) if not no_minor_children and children.number_gathered()
       >= 3 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children4_name_first_change: ${ (children4_name_first_change) if not no_minor_children and children.number_gathered()
+  - children4_name_first_change: ${ (children[3].requested_first) if not no_minor_children and children.number_gathered()
       >= 4 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children4_name_middle_change: ${ (children4_name_middle_change) if not no_minor_children and children.number_gathered()
+  - children4_name_middle_change: ${ (children[3].requested_middle) if not no_minor_children and children.number_gathered()
       >= 4 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children4_name_last_change: ${ (children4_name_last_change) if not no_minor_children and children.number_gathered()
+  - children4_name_last_change: ${ (children[3].requested_last) if not no_minor_children and children.number_gathered()
       >= 4 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children5_name_first_change: ${ (children5_name_first_change) if not no_minor_children and children.number_gathered()
+  - children5_name_first_change: ${ (children[4].requested_first) if not no_minor_children and children.number_gathered()
       >= 5 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children5_name_middle_change: ${ (children5_name_middle_change) if not no_minor_children and children.number_gathered()
+  - children5_name_middle_change: ${ (children[4].requested_middle) if not no_minor_children and children.number_gathered()
       >= 5 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
-  - children5_name_last_change: ${ (children5_name_last_change) if not no_minor_children and children.number_gathered()
+  - children5_name_last_change: ${ (children[4].requested_last) if not no_minor_children and children.number_gathered()
       >= 5 and minor_children_listed_not_included_in_application == "minor_children_included_yes" and
       request_childrens_name_change else "" }
   - no_parties_have_criminal_history: ${ no_parties_have_criminal_history }
@@ -1379,6 +1339,9 @@ attachment:
   - spouses_email: ${ (spouses[0].email) if not not_married and application_includes_spouse == "yes_includes_spouse"
       else "" }
   - minor_fourteen_years_old_name_full: ${ minor_fourteen_years_old_name_full }
+  - minor_typed_signature: ${ native_minor_signers[0].packet_signature_output if i == 'final' and native_minor_signers and isinstance(native_minor_signers[0].packet_signature_output, str) else '' }
+  - minor_drawn_signature: ${ native_minor_signers[0].packet_signature_output if i == 'final' and native_minor_signers and not isinstance(native_minor_signers[0].packet_signature_output, str) else '' }
+  - minor_signature_date: ${ native_minor_signers[0].packet_signed_date if i == 'final' and native_minor_signers else '' }
   - applicant_typed_signature: ${ users[0].packet_signature_output if i == 'final' and isinstance(users[0].packet_signature_output, str) else '' }
   - applicant_drawn_signature: ${ users[0].packet_signature_output if i == 'final' and not isinstance(users[0].packet_signature_output, str) else '' }
   - applicant_signature_date: ${ users[0].packet_signed_date if i == 'final' else '' }

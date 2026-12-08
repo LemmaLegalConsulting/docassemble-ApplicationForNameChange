@@ -1,2 +1,1 @@
 pypdf==6.21.1
-reportlab>=4.4,<6

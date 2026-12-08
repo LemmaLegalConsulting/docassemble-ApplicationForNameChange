@@ -65,17 +65,15 @@ The pinned docassemble image provides Chrome and `pdftotext`; the runner uses th
 
 ## ALKiln story tables
 
-Fixtures: `docassemble/ApplicationForNameChange/data/sources/scenarios.feature`.
+Fixtures: all `docassemble/ApplicationForNameChange/data/sources/*.feature` files. They remain in Git for development and are excluded from both installation archives.
 Narratives and expected behavior: [TEST_SCENARIOS.md](TEST_SCENARIOS.md).
 
 ```sh
-# Requires a checkout of ALKiln with its npm dependencies and Chromium installed.
-# Defaults to ~/ALKiln; override ALKILN_PATH if needed.
-.venv/bin/python tests/run_alkiln.py .
-# Optional second argument is a Cucumber tag expression.
+python tests/run_local_docker.py
+python tests/run_local_docker.py --tags '@editing_reliability'
 ```
 
-The runner uses the `localhost` entry in `~/.docassemblecli`, without printing or storing its key in tracked files. Install the package first. It tests the installed package rather than uploading a Playground. Reports, screenshots, and synthetic downloads go to ignored `.alkiln-artifacts/`. It requires Node, Chromium/Puppeteer, PyYAML, and `pdftotext` (Poppler).
+The local Docker wrapper and GitHub workflow both use `tests/run_alkiln_ci.py` as the shared Cucumber runner. The wrapper supplies the current branch and Docker environment; CI supplies its own environment. Set `DOCASSEMBLE_DEVELOPER_API_KEY` as described above. Install the package first. Reports, screenshots and synthetic downloads remain under ignored `.alkiln-artifacts/`. The legacy runner with fixed branch/server settings is removed.
 
 Tested ALKiln checkout: `d7e4f42aa8a828013a8a229067697decf1322e5f`. `tests/steps.cjs` contains PDF assertions and narrow compatibility fixes for current Docassemble: button containers are divs, checkbox state is read from the native input, and Resume may change the question without changing the URL. Read-only error queries retry briefly if navigation replaces the DOM; input actions and assertion failures are never ignored. It also stops promptly on AssemblyLine's custom error screen. These are test-harness changes, not suppressed application failures. Reassess them when upgrading ALKiln.
 
@@ -83,22 +81,22 @@ Tested ALKiln checkout: `d7e4f42aa8a828013a8a229067697decf1322e5f`. `tests/steps
 
 `validation/template-labels.json` records the current labels and control tags. `validation/template-verification.json` records strict synthetic rendering and PDF checks. The workspace `scripts/audit_current_templates.py` refreshes the label inventory. The package `scripts/render_packet_examples.py` renders all current companion DOCX templates with strict synthetic data and checks LibreOffice PDF conversion. Unit tests check the NAM102 PDF mappings. The workspace `scripts/verify_templates.py ApplicationForNameChange` also checks the original PDF appearance and all DOCX templates using the expanded packet context. Early one-time migration scripts are historical and should not be rerun against the edited templates.
 
-Offer print-and-sign, typed `/s/` signatures, and drawn electronic signatures on the application, criminal-history releases, fee affidavit, and inmate affidavit. Each person signs for themselves after reviewing the drafts. Re-signing is required after changes to reviewed document content. Keep post-filing attestations, service proofs, initials, and witness/notarial/judicial signatures manual. PDFs remain editable; signature appearance fields belong to the original signature page. Record substantive choices and sources in [DECISIONS.md](DECISIONS.md); keep the remaining release decisions in [IMPROVEMENTS.md](IMPROVEMENTS.md).
+Offer print-and-sign, typed `/s/` signatures, and drawn electronic signatures on the application, criminal-history releases, fee affidavit, and inmate affidavit. Each person signs for themselves after reviewing the drafts. Re-signing is required after changes to reviewed document content. Keep post-filing attestations, service proofs, initials, and witness/notarial/judicial signatures manual. Final application and FEE102 downloads are flattened; editable previews remain internal. Added answers use Helvetica-compatible Liberation Sans at a fixed 10 points, with Noto Sans SC for supported CJK names. A font-coverage check stops unsupported combinations. Child DOB table cells use MM/DD/YYYY. Signature appearance fields belong to the original signature page. Record substantive choices and sources in [DECISIONS.md](DECISIONS.md); keep the remaining release decisions in [IMPROVEMENTS.md](IMPROVEMENTS.md).
 
-Build the labeled court templates with `scripts/build_packet_templates.py` (LibreOffice required for archived legacy Word sources) and the app-authored checklist with `scripts/build_fee_templates.py`. Build the official FEE102 answer fields and attachment mappings with `python -m scripts.build_official_fee102`. Originals and retrieval hashes are archived under `reference/court-originals/`. Run template regressions after rebuilding.
+Build the labeled court templates with `scripts/build_packet_templates.py` (LibreOffice required for archived legacy Word sources) and the app-authored checklist with `scripts/build_fee_templates.py`. Build the official FEE102 answer fields with `python -m scripts.build_official_fee102`. Its interview bindings are maintained directly in `fee_waiver_pdf.yml`; the builder does not overwrite them. Originals and retrieval hashes are archived under `reference/court-originals/`. Run template regressions after rebuilding.
 
-Use `scripts/summarize_alkiln.py ARTIFACT_DIR APPLICATION_COMMIT [ARTIFACT_DIR APPLICATION_COMMIT ...]` to save a sanitized report across a full run and later focused verification. It requires coverage of the current scenario set, uses the newest result for each scenario, preserves each run's totals, and omits session URLs and step arguments.
+Use `python scripts/summarize_alkiln.py ARTIFACT_DIR APPLICATION_COMMIT [ARTIFACT_DIR APPLICATION_COMMIT ...] --output REPORT.json` to summarize ordered runs. It discovers scenarios across all feature files, reports missing coverage for focused runs, uses each scenario's newest result, and omits session URLs and step arguments. Add `--require-full-suite` when full coverage is required. No branch, result, date or retained failure is hard-coded.
 
 ## Editing reliability and expiry investigation
 
 Run the targeted story tables against an installed copy of this checkout:
 
 ```sh
-.venv/bin/python tests/run_alkiln.py . '@editing_reliability'
+python tests/run_local_docker.py --tags '@editing_reliability'
 node --test tests/navigation.test.cjs tests/page_expiry.test.cjs
 ```
 
-Project hooks must load after ALKiln's hooks, as both local runners now arrange. Each scenario has an isolated browser context. The preceding context closes only after ALKiln has saved artifacts and completed its cleanup. Repeated downloads are archived before downloading the regenerated file; assertions inspect the fresh PDF.
+Project hooks must load after ALKiln's hooks, as the shared runner arranges. Each scenario has an isolated browser context. The preceding context closes only after ALKiln has saved artifacts and completed its cleanup. Repeated downloads are archived before downloading the regenerated file; assertions inspect the fresh PDF.
 
 The project treats Docassemble's success-styled “Input not processed because the page expired” alert as a failure. Do not dismiss it, resubmit automatically, or weaken the security-token checks. Preserve failed artifacts and rerun the affected scenario independently. `submission-trace.json` records step-time request paths and timing plus token/cookie fingerprints; query strings, cookies, and raw tokens are omitted. The trace ends before ALKiln's sign-out cleanup; examine server logs separately for teardown errors.
 
@@ -113,14 +111,65 @@ The official FEE102 distinguishes income **less than** 125% from income **more t
 
 ## Document stress and layout checks
 
-Run `tests/run_local_docker.py --tags '@document_stress'` after installing the checkout. The cases cover extended Latin names, CJK names, long statements/property/financial explanations, six Hennepin orders, three signing-age minors, and removal of one signing minor. The assertions check fresh documents after edits, full names, declaration ends, signature-sheet names, independent findings numbering, and the absence of footer-only order pages.
+Run `tests/run_local_docker.py --tags '@document_stress'` after installing the checkout. The cases check CJK names through native filling and space guidance for long statements, financial explanations, and requests needing multiple minor signatures. No overflow or additional signature pages are generated.
 
-`requirements-runtime.txt` lists the PDF renderer dependencies also declared by setup.py. The local installer installs them in the Docassemble virtual environment because zip updates may retain older dependency metadata. It then restarts web workers. `--sync-only` copies test sources; it does not update the installed interview or its dependencies.
+`requirements-runtime.txt` lists pypdf, used for signing fingerprints and reading draft answers during capacity checks. ReportLab is a development dependency for template and test utilities. The local installer installs runtime requirements in the Docassemble virtual environment and restarts workers. `--sync-only` copies test sources; it does not update the installed interview.
 
-For visual QA, install optional local PyMuPDF and Pillow, then run `python scripts/review_stress_pdfs.py ARTIFACT_DIR .alkiln-artifacts/document-stress-fixed/rendered`. Inspect the PNGs as well as PDF text: fixed field appearances can lose characters even when stored field values are correct. Cross-render the application with Docker's `pdftoppm`; verify canonical field values and embedded appearance streams. Checkboxes use vector marks, so small glyphs are not needed. Rebuild the order from originals with `scripts/build_packet_templates.py`, which applies `scripts/order_layout.py` after labeling.
+For visual QA, use `scripts/review_stress_pdfs.py` and inspect the PNGs as well as PDF text: stored field values alone do not prove that text prints correctly. Cross-render final applications with Docker's `pdftoppm`; verify text and X marks in the flattened page content. Rebuild the order from originals with `scripts/build_packet_templates.py`, which applies `scripts/order_layout.py` after labeling.
 
 ## Client signature and county regression checks
 
-After installing the local checkout, run `tests/run_local_docker.py --tags '@client_signatures or @county_edit or @document_stress'`. The signing tests use fictional pointer strokes and check placement on application page 6, independent spouse/minor signatures, fresh unsigned-draft review after edits, and clearing signatures when switching to print. Signature-changing links use explicit reset/re-ask actions. Keep the source PDF's drawn-image widgets associated with page 6; final application repair removes only those empty image-placement widgets and preserves editable answers.
+After installing the local checkout, run `tests/run_local_docker.py --tags '@client_signatures or @county_edit or @document_stress'`. The signing tests use fictional pointer strokes and check placement on application page 6, independent spouse/minor signatures, fresh unsigned-draft review after edits, and clearing signatures when switching to print. Signature-changing links use explicit reset/re-ask actions. Keep the source PDF's drawn-image widgets associated with page 6; Docassemble's native final attachment rendering flattens completed answers and signatures.
 
-The former `fee_waiver_affidavit.docx` adaptation is removed. `OfficialFeeWaiver` fills `data/templates/FEE102.pdf`, preserves its six court pages, and appends confidential overflow using measured embedded-font appearances. Do not rebuild it as a Word adaptation. When the court changes the revision, review the field geometry before rebuilding.
+The former `fee_waiver_affidavit.docx` adaptation is removed. `ALDocument` fills `data/templates/FEE102.pdf` using native YAML attachments and preserves exactly six court pages. No overflow or supplemental signature pages are generated. YAML checks capacity before final downloads; answers that cannot fit receive correction/self-help guidance instead of being shortened. Do not rebuild it as a Word adaptation. When the court changes the revision, review the field geometry before rebuilding.
+
+
+## Native PDF attachments — December 4, 2026
+
+`NameChangeApplication`, `OfficialFeeWaiver`, `document_layout.py`, and `pdf_layout.py` have been removed. The two documents use ordinary `ALDocument` objects, `pdftk: true`, `rendering font`, and `editable: i != 'final'` in YAML. `native_documents.yml` performs input-capacity checks; it never writes or alters a PDF. The direct-binding cleanup removes `fee_waiver.py`, `fee_pdf_data`, and `fee_pdf_values`: official fee fields refer directly to interview answers. The subsequent native-people migration also removes `editing.py`, `signing.py`, `validation.py`, and `family_eligibility.py`.
+
+Run `python -m scripts.configure_native_pdf_templates` after changing template fields to refresh fixed 10-point Helvetica styles, 14-point single-line heights, X checkbox artwork, and the field geometry/font-coverage JSON. This is a build-time utility, not an installed interview renderer. Keep the editable PDF sources. Native Docassemble handles final flattening and drawn signature placement. The original application has one minor signature area; requests needing more receive self-help guidance. The original court text and judicial areas remain unchanged.
+
+`tests/test_native_documents.py` exercises the actual Docassemble engine inside Docker, including flat six-page outputs, all five DOB cells, Unicode, X marks, native drawn signatures, and editable internal previews. `tests/pdf_assertions.py` reads visible text and checkbox pixels, independent of custom metadata. Run it with the container's application Python as part of unittest discovery. The ordinary host suite skips the five native-only engine tests.
+
+## Interview logic and remaining development scripts — December 4, 2026
+
+All application-specific interview logic is now maintained in YAML. There are no runtime helper modules under the application package. The two `__init__.py` files provide the Docassemble namespace; `setup.py` is a compatibility entry point. Package settings in `pyproject.toml` exclude development and test scripts from the installed wheel.
+
+Children remain an `ALPeopleList`. Each member owns `requested_first`, `requested_middle`, and `requested_last`, gathered with one generic `ALIndividual` question. Review links and the existing PDF fields reference those attributes directly. The court PDF's original numbered field identifiers remain unchanged. No UUIDs, numbered interview-answer fields, or row-remapping helper are required.
+
+Felony notices use native `object_radio` choices storing the selected person. Reordering people preserves the reference. If that person is no longer applying, the YAML undefines that notice's person and requires review instead of selecting another row. County-confirmation context also uses the actual included people.
+
+Money inputs use native `datatype: currency` with native nonnegative input constraints; `currency()` formats displays. Totals and comparisons use `Decimal` expressions directly in the flow to retain the tested cent rounding. There is no custom money datatype or validation module. Guideline lookup, name validation, and signature resets are also in YAML.
+
+The reviewed-document signature check is a YAML code block. It hashes visible draft text and actual field values, ignoring metadata. PDF readers, pages and fields exist only inside comprehension scopes; only the string digest is retained. This preserves saved interview state and the requirement to sign again after substantive document changes.
+
+Existing per-child requested-name tuples are copied once to the child's new attributes, then removed. Previous integer notice selections are asked again through the object selector; their former row numbers are not used to guess a person.
+
+| Development script | Used for |
+| --- | --- |
+| `scripts/build_packet_templates.py` | Rebuilding companion Word templates from archived court originals. |
+| `scripts/order_layout.py` | Called by the packet builder to preserve numbering and page breaks in repeated orders. |
+| `scripts/update_signature_templates.py` | Called by the packet builder to preserve optional signatures and unsigned previews on rebuilt forms. It is not an unused migration. |
+| `scripts/build_fee_templates.py` | Rebuilding the app-authored printable next-steps guide. |
+| `scripts/build_official_fee102.py` | Adding static fillable fields to the official fee PDF. Interview bindings remain in YAML. |
+| `scripts/configure_native_pdf_templates.py` | Setting source-template fonts, field heights and X artwork, and refreshing geometry/font-coverage resources. Never runs during an interview. |
+| `scripts/render_packet_examples.py` | Rendering fictional companion-form examples for visual review. |
+| `scripts/review_stress_pdfs.py` | Rendering downloaded PDFs and flagging layout issues for visual review. |
+| `scripts/summarize_alkiln.py` | Producing sanitized test summaries with explicit full or focused coverage. |
+
+The Python files under `tests/` are regression checks and local/CI test runners. They are development tools, not interview dependencies. All remaining build helpers have a caller or a documented maintenance command; no file was removed merely because it is written in Python.
+
+
+## Local regression checks
+
+Tests execute the actual YAML rules, validation code, currency calculations and signature-check expression. Docker integration also exercises the real ALPeopleList through deletion, readdition and saved-state restoration. Browser stories use native child attributes and object-valued notice selections. Keep family-edit, recipient-removal, signature-edit, currency and referral-recovery stories passing when changing this flow.
+
+
+## Lean distribution and retained local artifacts — December 7, 2026
+
+`pyproject.toml` owns package settings. Version comes from the existing package `__version__` (1.0); `setup.py` is only a compatibility entry point, and the duplicate setup.cfg is removed. Explicit asset rules exclude feature stories, test fixtures, maintenance tools and QA reports from the wheel and source distribution. `tests/fixtures/FEE102-fields.json` is build/test metadata, not an interview resource. The fee builder writes it there.
+
+Only the active Liberation Sans and Noto Sans SC font files and their licenses remain. The unused DejaVu and Droid files/licenses are removed. The obsolete December 2024 Hennepin guide remains in reference/court-originals for provenance; its disabled object, bundle wiring and installed duplicate are removed. Current February 2026 instructions and county rules are unchanged.
+
+The legacy test runner is removed; the Docker wrapper and CI share one runner. The summary tool handles current full or focused runs and exposes incomplete coverage. Older timestamped test runs and generated debugging folders were pruned after checking their resolved paths. The latest two December 4 passing runs, client-review deliverables, output files and the current cleanup/test reports are retained. Sanitized historical records in validation remain, although older raw artifact paths may no longer exist.
