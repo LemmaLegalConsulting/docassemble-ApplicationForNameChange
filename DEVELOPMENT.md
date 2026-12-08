@@ -134,7 +134,7 @@ Run `python -m scripts.configure_native_pdf_templates` after changing template f
 
 ## Interview logic and remaining development scripts — December 4, 2026
 
-All application-specific interview logic is now maintained in YAML. There are no runtime helper modules under the application package. The two `__init__.py` files provide the Docassemble namespace; `setup.py` is a compatibility entry point. Package settings in `pyproject.toml` exclude development and test scripts from the installed wheel.
+All application-specific interview logic is now maintained in YAML. There are no runtime helper modules under the application package. The two `__init__.py` files provide the Docassemble namespace. Package settings in `pyproject.toml` exclude development and test scripts from the installed wheel.
 
 Children remain an `ALPeopleList`. Each member owns `requested_first`, `requested_middle`, and `requested_last`, gathered with one generic `ALIndividual` question. Review links and the existing PDF fields reference those attributes directly. The court PDF's original numbered field identifiers remain unchanged. No UUIDs, numbered interview-answer fields, or row-remapping helper are required.
 
@@ -168,8 +168,10 @@ Tests execute the actual YAML rules, validation code, currency calculations and 
 
 ## Lean distribution and retained local artifacts — December 7, 2026
 
-`pyproject.toml` owns package settings. Version comes from the existing package `__version__` (1.0); `setup.py` is only a compatibility entry point, and the duplicate setup.cfg is removed. Explicit asset rules exclude feature stories, test fixtures, maintenance tools and QA reports from the wheel and source distribution. `tests/fixtures/FEE102-fields.json` is build/test metadata, not an interview resource. The fee builder writes it there.
+`pyproject.toml` owns package settings. Version comes from the existing package `__version__` (1.0). Both legacy setup files are removed: Docassemble 1.10.7 reads pyproject.toml directly when setup.py is absent; a settings-free setup.py takes precedence and prevents package-name detection during API uploads. Explicit asset rules exclude feature stories, test fixtures, maintenance tools and QA reports from the wheel and source distribution. `tests/fixtures/FEE102-fields.json` is build/test metadata, not an interview resource. The fee builder writes it there.
 
 Only the active Liberation Sans and Noto Sans SC font files and their licenses remain. The unused DejaVu and Droid files/licenses are removed. The obsolete December 2024 Hennepin guide remains in reference/court-originals for provenance; its disabled object, bundle wiring and installed duplicate are removed. Current February 2026 instructions and county rules are unchanged.
 
 The legacy test runner is removed; the Docker wrapper and CI share one runner. The summary tool handles current full or focused runs and exposes incomplete coverage. Older timestamped test runs and generated debugging folders were pruned after checking their resolved paths. The latest two December 4 passing runs, client-review deliverables, output files and the current cleanup/test reports are retained. Sanitized historical records in validation remain, although older raw artifact paths may no longer exist.
+
+The isolated GitHub server action installs docassemblecli 0.0.25. Its temporary-file uploads require Requests 2.32.5; `.github/alkiln-installer-constraints.txt` is applied only to that action's installer environment. Requests 2.34.2 fails before sending the package. Keep this tooling constraint separate from interview dependencies. Both workflows run on PR updates and main pushes; working-branch pushes do not create duplicate runs.

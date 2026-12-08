@@ -1,3 +1,11 @@
+## December 8, 2026: PR #12 package-installer compatibility
+
+The GitHub server action reached a healthy Docassemble server but failed in its hidden `dainstall` step before running any interviews. Reproduced with docassemblecli 0.0.25: Requests 2.34.2 rejects its NamedTemporaryFile multipart upload with `TypeError: a bytes-like object is required, not '_TemporaryFileWrapper'`. Constrain Requests to 2.32.5 only for the isolated-server action's installer environment. Application runtime dependencies are unchanged.
+
+The working upload then exposed Docassemble 1.10.7's package-name detection: a settings-free setup.py takes priority over pyproject.toml and causes HTTP 400, "Could not find name of Python package". Remove the unnecessary stub so Docassemble reads the existing pyproject.toml directly; keep all package settings consolidated there.
+
+The exact docassemblecli installer, using the constrained Requests version, successfully uploaded and installed the corrected checkout through the local Docker API, restarted the server, and returned 0. All **59 Docker regression tests passed**. Both distribution builds passed resource/exclusion checks without setup.py; version remains 1.0. Workflow parsing and single-run triggers passed checks. These are local results; a fresh GitHub PR run is needed to confirm the hosted environment.
+
 ## December 7, 2026: Lean package and development cleanup
 
 Removed unused DejaVu/Droid fonts and licenses, the disabled installed December 2024 Hennepin guide, and its packet wiring. The archived guide remains under reference/court-originals; February 2026 guidance and county rules remain active. Feature stories, test fixtures, development tools and QA reports are excluded from both distribution formats. FEE102 field-build metadata moved to tests/fixtures. Package settings now live in pyproject.toml, with version 1.0 read from the existing namespace; setup.py is a compatibility entry point and setup.cfg is removed. The legacy runner is removed, while Docker and GitHub use the shared runner. The summary tool explicitly distinguishes focused coverage from a full suite.
