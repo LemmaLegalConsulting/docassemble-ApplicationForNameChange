@@ -3,8 +3,8 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
   push:
-    # Also run on working-branch pushes if a PR synchronize event is not delivered.
-    branches: [main, 'codex/**']
+    # PR updates run through pull_request; only test merged code on push.
+    branches: [main]
   workflow_dispatch:
     inputs:
       tags:
