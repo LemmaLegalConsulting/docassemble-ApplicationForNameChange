@@ -362,12 +362,18 @@ Feature: Narrative regression scenarios
     And I download "criminal_history_releases.pdf"
     And the downloaded PDF "criminal_history_releases.pdf" should contain "Robin Former"
 
+    And I download "SOP105.pdf"
+    And the downloaded PDF "SOP105.pdf" should contain "Affidavit of Service"
+    And I download "Application_for_name_change_next_steps.pdf"
+    And the downloaded PDF "Application_for_name_change_next_steps.pdf" should contain "Affidavit of Service - Combined"
+    And the downloaded PDF "Application_for_name_change_next_steps.pdf" should contain "which delivery method is allowed"
+
   @land_and_long_names
-  Scenario: Alexandria has long names and a lengthy property description
-    # Only applicable people and requests should be gathered; entered data and overflow must survive document assembly.
+  Scenario: Alexandria receives guidance when the full property description does not fit
+    # Preserve the full synthetic property answer; no extra pages or shortened facts are allowed.
     Given I start the interview at "Application_for_name_change.yml"
     And the maximum seconds for each step is 90
-    When I get to "download Application_for_name_change" with this data:
+    When I get to "native form capacity" with this data:
       | var | value | trigger |
       | acknowledged_information_use | True | |
       | signature_timing | print | |
@@ -423,13 +429,13 @@ Feature: Narrative regression scenarios
       | spouse_other_relief | False | |
       | parent_service_method | personal_service | |
       | parent_notice_exception_court_confirmed | True | |
-    Then I should see the link to "https://www.lawhelpmn.org/self-help-library/legal-resource/name-change-minnesota-court-forms-and-information"
-    And I download "Application_for_name_change.pdf"
-    And the downloaded PDF "Application_for_name_change.pdf" should contain "Robin"
-    And I download "proposed_name_change_order.pdf"
-    And the downloaded PDF "proposed_name_change_order.pdf" should contain "Robin"
-    And I download "criminal_history_releases.pdf"
-    And the downloaded PDF "criminal_history_releases.pdf" should contain "Robin Former"
+    Then the question id should be "native form capacity"
+    And I should see the phrase "This app does not add extra pages or shorten your information to make it fit."
+    And I should see the phrase "Keep your full legal names and all required facts."
+    And I should see the link to "https://mncourts.gov/help-topics/self-help-centers"
+    And the packet does not offer "Application_for_name_change.pdf"
+    And the packet does not offer "proposed_name_change_order.pdf"
+    And the packet does not offer "criminal_history_releases.pdf"
 
   @remove_children
   Scenario: Robin removes children after completing the application

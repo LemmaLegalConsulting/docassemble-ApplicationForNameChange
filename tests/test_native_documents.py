@@ -125,6 +125,8 @@ class NativePDF(unittest.TestCase):
             raise Help()
         for template, field, answer, fits in [('Application_for_name_change.pdf', 'users1_name_first', 'Robin', True),
                                             ('Application_for_name_change.pdf', 'users1_name_first', 'START ' + 'Lengthy declaration. '*300 + ' END', False),
+                                            ('Application_for_name_change.pdf', 'name_of_person_and_description_of_person_with_claim_interest_or_lien', 'Robin Original. Lot 1, Block 2, Example Addition, Ramsey County.', True),
+                                            ('Application_for_name_change.pdf', 'name_of_person_and_description_of_person_with_claim_interest_or_lien', 'Robin Original. ' + 'Lot 1, Block 2, Example Addition, Ramsey County. '*30, False),
                                             ('FEE102.pdf', 'applicant_name', 'Robin', True)]:
             preview = self.render(template, {field: answer}, 'preview.pdf', editable=True)
             document = SimpleNamespace(title='Application for Name Change', as_pdf=lambda key: SimpleNamespace(path=lambda: str(preview)))

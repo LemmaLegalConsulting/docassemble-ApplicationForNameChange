@@ -799,6 +799,9 @@ Feature: Supported parent and child packet routes
     And the packet does not offer "parental_personal_service.pdf"
     And the packet does not offer "NAM204.pdf"
     And the packet does not offer "NAM101-supp.pdf"
+    And the packet does not offer "SOP105.pdf"
+    And the downloaded PDF "Application_for_name_change_next_steps.pdf" should contain "return receipt card"
+    And the downloaded PDF "Application_for_name_change_next_steps.pdf" should contain "file it with the court"
 
 
   @guardian_recovery

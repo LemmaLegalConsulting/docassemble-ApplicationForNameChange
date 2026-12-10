@@ -7,6 +7,7 @@ objects:
   - Publication_instructions: ALStaticDocument.using(title="Instructions for Publishing Notice for Name Change of a Minor", filename="NAM206.pdf", enabled=False)
   - Fee_waiver_instructions: ALStaticDocument.using(title="Instructions - Request to Waive Court Fees and Costs", filename="FEE101.pdf", enabled=False)
   - Inmate_fee_waiver_form: ALStaticDocument.using(title="Inmate’s Affidavit to Request Fee Waiver (complete separately)", filename="FEE201.pdf", enabled=False)
+  - Felony_service_affidavit: ALStaticDocument.using(title="Affidavit of Service - Combined (complete after service)", filename="SOP105.pdf", enabled=False)
   - Proposed_name_change_order: ALDocument.using(title="Proposed Order Granting Name Change", filename="proposed_name_change_order", enabled=True, has_addendum=False)
   - Criminal_history_releases: ALDocument.using(title="Criminal History Check Release", filename="criminal_history_releases", enabled=False, has_addendum=False)
   - Felony_name_change_notices: ALDocument.using(title="Name Change Notice for Person with a Felony Conviction", filename="felony_name_change_notices", enabled=False, has_addendum=False)
@@ -197,6 +198,14 @@ subquestion: |
 
   The prosecutor who got this conviction must get a notice. For a federal or out-of-state
   conviction, the Minnesota Attorney General must also get a notice.
+
+  Your packet will include a blank **Affidavit of Service - Combined**.
+  Ask court staff which delivery method is allowed.
+  Also ask how to label the parties on that form for a name-change case.
+  The form's mail choice does not mean mailing is allowed in every case.
+  The person who actually delivers or mails the papers completes and signs it afterward.
+  File proof for each required recipient. The app does not serve anyone or fill in
+  delivery facts that have not happened.
 fields:
   - Person convicted: felony_notices[i].person
     datatype: object_radio

@@ -129,8 +129,10 @@ subquestion: |
   a return receipt is a record of delivery.
 
   **The app does not send or deliver the papers.** You must arrange delivery and
-  give the court proof. If the court requires certified mail, ask staff for the
-  correct proof-of-mailing form. This app does not prepare that form.
+  give the court proof. For certified mail, bring the return receipt card and a
+  copy of the hearing letter to the hearing.
+  Ask court staff whether you also need to file an affidavit or other proof.
+  This app does not prepare a mailing affidavit.
 fields:
   - Method confirmed by court administration: parent_service_method
     input type: radio
@@ -168,8 +170,9 @@ subquestion: |
   % elif parent_child_referral_kind == 'notice_method':
   Ask court staff how to tell the other parent about the case and hearing.
   You need their instructions before continuing. This app supports delivery by hand
-  or certified mail when the court says to use that method. For mailing, ask staff
-  for the form used to prove that you mailed the papers. This app does not prepare it.
+  or certified mail when the court says to use that method. For certified mail,
+  bring the return receipt card and a copy of the hearing letter to the hearing.
+  Ask staff whether an affidavit or other proof must also be filed.
   % elif parent_child_referral_kind == 'notice_exception':
   Your answers do not show that you can skip telling the other parent about the case.
   Ask court staff or a Self-Help Center who needs to be told. If you know who the

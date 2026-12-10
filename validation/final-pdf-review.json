@@ -278,5 +278,31 @@
     "pdf_template_hashes_unchanged": true,
     "github_pushed": false,
     "review_site_updated": false
+  },
+  "client_service_and_capacity_followup": {
+    "date": "2026-12-10",
+    "browser_run": "20261210-142303",
+    "docker_unit_tests_passed": 62,
+    "browser_scenarios_passed": 4,
+    "browser_steps_passed": 52,
+    "full_browser_suite_run": false,
+    "scenarios": {
+      "Alexandria receives guidance when the full property description does not fit": "passed",
+      "CJK names survive PDF form fields and companion documents": "passed",
+      "Hennepin known address uses certified mail": "passed",
+      "Robin requests birth-record relief and discloses a felony": "passed"
+    },
+    "full_long_property_fixture_unchanged": true,
+    "property_field_fit_and_full_value_preservation_checked": true,
+    "official_blank_service_form": "SOP105.pdf",
+    "official_service_pdf_unmodified": true,
+    "interview_checker": {
+      "errors": 0,
+      "warnings": 17,
+      "infos": 52,
+      "automatic_url_checks": false
+    },
+    "printed_instruction_routes_visually_reviewed": 4,
+    "github_results": "Pending on the next PR update"
   }
 }

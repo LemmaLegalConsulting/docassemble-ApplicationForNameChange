@@ -23,6 +23,7 @@ The confirmed changes are implemented locally; verification is recorded in TEST_
 - Use full official form titles in app-authored instructions; retain identifiers on official documents.
 - Preserve and regression-test Hennepin's February 2026 rules, including county changes.
 - Add the mailing affidavit once the client provides the approved template. Keep current guidance in place meanwhile; do not substitute personal-service proof.
+- December 10 client feedback: felony packets now include the official blank Affidavit of Service - Combined for the actual server to complete after service. Court confirmation of permitted felony service methods/party labels remains pending. This form does not replace certified-mail parental proof or the Hennepin mailing affidavit.
 
 ## Remaining priorities
 
