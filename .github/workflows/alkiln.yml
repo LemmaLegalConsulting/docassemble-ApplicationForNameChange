@@ -3,8 +3,8 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
   push:
-    # Also run on working-branch pushes if a PR synchronize event is not delivered.
-    branches: [main, 'codex/**']
+    # PR updates run through pull_request; only test merged code on push.
+    branches: [main]
   workflow_dispatch:
     inputs:
       tags:
@@ -26,6 +26,10 @@ jobs:
       - name: Start an isolated temporary docassemble server
         id: server
         uses: SuffolkLITLab/ALKiln/action_for_github_server@7b399f7138a06cb411cb93bda4d2015cea9216c5 # v5
+        env:
+          # docassemblecli 0.0.25 uploads NamedTemporaryFile wrappers. Newer
+          # Requests rejects them before sending the package to the server.
+          PIP_CONSTRAINT: ${{ github.workspace }}/.github/alkiln-installer-constraints.txt
         with:
           CONFIG_CONTENTS: |
             debug: true
@@ -43,7 +47,7 @@ jobs:
           assert len(candidates) == 1, f'Expected one Docassemble virtual environment: {candidates}'
           python = str(candidates[0])
           subprocess.run([python, '-m', 'pip', 'install', '-r', '/tmp/namechange-runtime-requirements.txt'], check=True)
-          subprocess.run([python, '-c', 'from pypdf import PdfReader, PdfWriter; import reportlab; print("Docassemble PDF dependencies ready")'], check=True)
+          subprocess.run([python, '-c', 'from pypdf import PdfReader, PdfWriter; print("Docassemble PDF dependencies ready")'], check=True)
           PY
       - name: Restart web workers after installing application dependencies
         env:
@@ -71,7 +75,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y poppler-utils
-          python3 -m pip install -r requirements-runtime.txt
+          python3 -m pip install -r requirements-runtime.txt Pillow
           npm install --install-strategy=nested --prefix "$RUNNER_TEMP/alkiln" @suffolklitlab/alkiln@5.17.1
           echo "ALKILN_PATH=$RUNNER_TEMP/alkiln/node_modules/@suffolklitlab/alkiln" >> "$GITHUB_ENV"
       - name: Run all interview features with repository custom steps
@@ -84,7 +88,7 @@ jobs:
           TZ: America/New_York
           _ORIGIN: github
         run: python3 tests/run_alkiln_ci.py
-      - name: Verify downloaded application fields and embedded appearances
+      - name: Verify flattened application downloads
         run: |
           python3 - <<'PY'
           import importlib.util

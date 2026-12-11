@@ -1,8 +1,3 @@
-license = "MIT"
-license-files = [
-    "LICENSE",
-]
-
 [build-system]
 requires = [
     "setuptools==80.9.0",
@@ -11,13 +6,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docassemble.ApplicationForNameChange"
-version = "1.0"
+dynamic = ["version"]
 description = "Application for name change"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Coleman Silver", email = "csilver2@su.suffolk.edu" },
 ]
 dependencies = [
+    "pypdf==6.21.1",
     "docassemble.LawHelpMNBranding @ git+https://github.com/AmandaSauber/docassemble-LawHelpMNBranding.git@4f8cfa486cc3cea67ad14c671f2936e34c75c6e9",
     "docassemble.AssemblyLine @ git+https://github.com/SuffolkLITLab/docassemble-AssemblyLine.git@main",
 ]
@@ -26,6 +24,29 @@ dependencies = [
 Homepage = "https://courtformsonline.org"
 
 [tool.setuptools.packages.find]
+include = ["docassemble", "docassemble.ApplicationForNameChange"]
 where = [
     ".",
+]
+
+[tool.setuptools]
+include-package-data = false
+zip-safe = false
+
+[tool.setuptools.dynamic]
+version = {attr = "docassemble.ApplicationForNameChange.__version__"}
+
+[tool.setuptools.package-data]
+"docassemble.ApplicationForNameChange" = [
+    "data/questions/*.yml",
+    "data/templates/*.pdf",
+    "data/templates/*.docx",
+    "data/static/*.pdf",
+    "data/static/*.css",
+    "data/static/*.js",
+    "data/static/fonts/*.ttf",
+    "data/static/fonts/*LICENSE.txt",
+    "data/sources/poverty_guidelines.json",
+    "data/sources/native_pdf_fields.json",
+    "data/sources/native_font_coverage.json",
 ]

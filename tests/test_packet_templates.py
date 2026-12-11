@@ -60,16 +60,62 @@ class PacketTemplates(unittest.TestCase):
   import re
   c=context();c.update(hennepin_packet=True,has_felony=True,parental_notice_needed=True,parent_address_known=False,parent_service_method_active='personal_service',users1_inmate_in_correctional_facility_and_submitting_inmate_aff=True)
   text,_=render('Application_for_name_change_next_steps.docx',c)
-  self.assertFalse(re.search(r'\b(?:NAM|FEE)\d{3}\b',text))
+  self.assertFalse(re.search(r'\b(?:NAM|FEE|SOP)\d{3}\b',text))
   for title in ['Application for Name Change','Proposed Order Granting Name Change','Criminal History Check Release','Name Change Notice for Person with a Felony Conviction','Inmate Affidavit for Name Change','Affidavit in Support of Order for Publication and Order for Publication','Notice to Persons Who Have Had Their Name Changed']:
    self.assertIn(title,text)
  def test_certified_mail_checklist_does_not_instruct_personal_service(self):
   c=context();c.update(hennepin_packet=True,parental_notice_needed=True,parent_address_known=True,parent_service_method_active='certified_mail',included_children=[Person('Avery Child')],included_children_names='Avery Child',parents_nonapplicant_unknown=False)
   text,_=render('Application_for_name_change_next_steps.docx',c)
   self.assertIn('14 days',text);self.assertIn('February 2026',text)
-  self.assertIn('included minor signature sheet',text)
+  self.assertIn('minor signature line on page 6 of the application',text)
+  self.assertNotIn('included minor signature sheet',text)
   self.assertIn('mailing affidavit',text);self.assertNotIn('Personal service means delivery by hand',text)
   self.assertIn('court parentage/adoption order',text)
+ def test_service_proof_follows_method_and_does_not_assume_mailing_affidavit(self):
+  c=context();c.update(hennepin_packet=False,has_felony=False,parental_notice_needed=True,parent_address_known=True,parent_service_method_active='certified_mail')
+  text,_=render('Application_for_name_change_next_steps.docx',c)
+  self.assertIn('return receipt card and a copy of the hearing letter',text)
+  self.assertIn('whether you must also file an affidavit',text)
+  self.assertNotIn('You must get a separate form',text)
+  self.assertNotIn('14 days',text)
+  self.assertNotIn('Affidavit of Service - Combined',text)
+  c['parent_service_method_active']='personal_service'
+  text,_=render('Application_for_name_change_next_steps.docx',c)
+  self.assertIn('Instructions for Affidavit of Personal Service',text)
+  self.assertIn('Bring the completed affidavit to the hearing',text)
+  c['parent_address_known']=False
+  text,_=render('Application_for_name_change_next_steps.docx',c)
+  self.assertIn('bring the signed affidavit to court',text)
+ def test_felony_combined_proof_and_extra_recipient_are_conditional(self):
+  c=context();c.update(has_felony=True)
+  for kind in ('minnesota','other_state','federal'):
+   c['felony_notice_data']=[dict(current_name='Robin Original',requested_name='Robin Newname',kind=kind,authority='Example prosecutor')]
+   text,_=render('Application_for_name_change_next_steps.docx',c)
+   self.assertIn('A blank Affidavit of Service - Combined is included',text)
+   self.assertIn('Make a separate copy for each recipient',text)
+   self.assertIn('which delivery method is allowed',text)
+   self.assertIn('Leave delivery facts and the signature blank until service happens',text)
+   self.assertEqual('1400 Bremer Tower' in text,kind!='minnesota')
+ def test_official_combined_form_is_blank_and_not_a_completed_filing(self):
+  import ast,hashlib,yaml
+  from pypdf import PdfReader
+  q=ROOT/'docassemble/ApplicationForNameChange/data/questions'
+  blocks=list(yaml.safe_load_all((q/'Application_for_name_change.yml').read_text(encoding='utf-8')))
+  flow=next(b['code'] for b in blocks if b and b.get('mandatory'))
+  assignment=next(n for n in ast.parse(flow).body if isinstance(n,ast.Assign) and ast.unparse(n.targets[0])=='Felony_service_affidavit.enabled')
+  for felony in (True,False):
+   from types import SimpleNamespace
+   obj=SimpleNamespace(enabled=None)
+   exec(compile(ast.Module(body=[assignment],type_ignores=[]),'<packet enable>','exec'),dict(Felony_service_affidavit=obj,has_felony=felony))
+   self.assertEqual(obj.enabled,felony)
+  objects={key:value for b in blocks if b for item in b.get('objects',[]) for key,value in item.items()}
+  self.assertIn('Felony_service_affidavit',objects['al_user_bundle'])
+  self.assertNotIn('Felony_service_affidavit',objects['al_court_bundle'])
+  pdf=ROOT/'docassemble/ApplicationForNameChange/data/static/SOP105.pdf'
+  self.assertEqual(hashlib.sha256(pdf.read_bytes()).digest(),hashlib.sha256((ROOT/'reference/court-originals/SOP105.pdf').read_bytes()).digest())
+  r=PdfReader(pdf)
+  self.assertEqual(len(r.pages),1)
+  self.assertIn('first class mail',r.pages[0].extract_text())
  def test_core_release_and_order(self):
   c=context();text,_=render('criminal_history_releases.docx',c)
   self.assertEqual(text.count('Criminal History Check Release'),2)

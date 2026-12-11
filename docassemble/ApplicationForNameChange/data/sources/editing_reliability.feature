@@ -23,7 +23,7 @@ Feature: Editing an assembled family packet
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -57,8 +57,8 @@ Feature: Editing an assembled family packet
       | children[0].name.first | First | |
       | children[0].name.last | Child | |
       | children[0].birthdate | 01/02/2013 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
       | parents_nonapplicant_name_first | Other | |
       | parents_nonapplicant_name_last | Parent | |
       | parents_nonapplicant_address_address | 456 Sample Avenue | |
@@ -161,7 +161,7 @@ Feature: Editing an assembled family packet
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -201,12 +201,12 @@ Feature: Editing an assembled family packet
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | parents_nonapplicant_name_first | Other | |
       | parents_nonapplicant_name_last | Parent | |
       | parents_nonapplicant_address_address | 456 Sample Avenue | |
@@ -336,7 +336,7 @@ Feature: Editing an assembled family packet
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -376,12 +376,12 @@ Feature: Editing an assembled family packet
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | Avery | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Blair | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Casey | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | Avery | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Blair | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Casey | |
+      | children[2].requested_last | Newname | |
       | parents_nonapplicant_name_first | Other | |
       | parents_nonapplicant_name_last | Parent | |
       | parents_nonapplicant_address_address | 456 Sample Avenue | |
@@ -462,8 +462,8 @@ Feature: Editing an assembled family packet
       | children[2].name_change_relief | name_only | |
       | children[2].name_change_other_parent_status | one_known | |
       | children[2].name_change_shared_parent_confirmed | True | |
-      | children3_name_first_change | Devin | |
-      | children3_name_last_change | Newname | |
+      | children[2].requested_first | Devin | |
+      | children[2].requested_last | Newname | |
       | children[2].release_other_names | | |
       | children[2].release_sex | Female | |
       | children[2].release_race | White | |
@@ -539,12 +539,12 @@ Feature: Editing an assembled family packet
       | children[2].name.first | Third | |
       | children[2].name.last | SurnameThree | |
       | children[2].birthdate | 01/02/2015 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
-      | children2_name_first_change | Second | |
-      | children2_name_last_change | Newname | |
-      | children3_name_first_change | Third | |
-      | children3_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
+      | children[1].requested_first | Second | |
+      | children[1].requested_last | Newname | |
+      | children[2].requested_first | Third | |
+      | children[2].requested_last | Newname | |
       | parents_nonapplicant_name_first | Other | |
       | parents_nonapplicant_name_last | Parent | |
       | parents_nonapplicant_address_address | 456 Sample Avenue | |
@@ -573,10 +573,10 @@ Feature: Editing an assembled family packet
       | party2_name_of_offense | Example federal offense | |
       | party2_date_of_offense | 2011 | |
       | party2_state_of_offense | Minnesota | |
-      | felony_notices[0].person_index | 1 | |
+      | felony_notices[0].person | spouses[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Hennepin County prosecutor | |
-      | felony_notices[1].person_index | 0 | |
+      | felony_notices[1].person | users[0] | |
       | felony_notices[1].kind | federal | |
       | felony_notices[1].authority | United States Attorney | |
       | children[0].name_change_parent_role | legal_parent | |
@@ -632,7 +632,7 @@ Feature: Editing an assembled family packet
     And I should see the phrase "The person you selected for this notice is no longer applying."
     When I get to "download Application_for_name_change" with this data:
       | var | value | trigger |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County prosecutor | |
     When I archive the downloaded PDF "felony_name_change_notices.pdf" as "before-spouse-removal.pdf"

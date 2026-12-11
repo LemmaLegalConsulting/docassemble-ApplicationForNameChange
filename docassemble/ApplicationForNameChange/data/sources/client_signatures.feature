@@ -32,7 +32,7 @@ Feature: Client signing and document consistency
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -134,7 +134,7 @@ Feature: Client signing and document consistency
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |
@@ -168,8 +168,8 @@ Feature: Client signing and document consistency
       | children[0].name.first | First | |
       | children[0].name.last | Child | |
       | children[0].birthdate | 01/02/2010 | |
-      | children1_name_first_change | First | |
-      | children1_name_last_change | Newname | |
+      | children[0].requested_first | First | |
+      | children[0].requested_last | Newname | |
       | parents_nonapplicant_name_first | Other | |
       | parents_nonapplicant_name_last | Parent | |
       | parents_nonapplicant_address_address | 456 Sample Avenue | |
@@ -191,6 +191,7 @@ Feature: Client signing and document consistency
       | parent_notice_exception_court_confirmed | True | |
     Then I download "Application_for_name_change.pdf"
     And the downloaded PDF "Application_for_name_change.pdf" should contain "First"
+    And the downloaded PDF "Application_for_name_change.pdf" field "children1_birthdate" should equal "01/02/2010"
     And I download "Application_for_name_change_next_steps.pdf"
     And the downloaded PDF "Application_for_name_change_next_steps.pdf" should have no empty content pages
     And the downloaded PDF "Application_for_name_change_next_steps.pdf" should contain "certified mail"
@@ -250,7 +251,7 @@ Feature: Client signing and document consistency
       | parent_address_known | True | |
       | court_administrator_address | 15 West Kellogg Boulevard | |
       | court_administrator_city_state_zip | St. Paul, MN 55102 | |
-      | felony_notices[0].person_index | 0 | |
+      | felony_notices[0].person | users[0] | |
       | felony_notices[0].kind | minnesota | |
       | felony_notices[0].authority | Ramsey County, Minnesota | |
       | users[0].name.first | Robin | |

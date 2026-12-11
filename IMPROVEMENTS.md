@@ -4,7 +4,7 @@ Updated 2026-11-25 after parent/child eligibility, document-layout integration, 
 
 ## Implemented
 
-The December 1 follow-up replaces the fee-waiver Word adaptation with the official FEE102 six-page PDF (Rev 07/24). Its printed content is preserved; answers, X marks, optional signatures, and confidential continuations are added.
+The December 1 follow-up replaces the fee-waiver Word adaptation with the official FEE102 six-page PDF (Rev 07/24). Its printed content is preserved; answers, X marks and optional signatures are added. The December 4 native-attachment refactor keeps exactly six court pages and routes capacity limits to correction/self-help guidance, without adding overflow pages.
 
 On November 30, the user chose to keep the tested applicant scope, retain separate court-specified parent-notification paperwork, and improve the existing fee-waiver experience. The interview and printable next steps now explain these paths for people without legal training. Broader applicant categories and automated mailing/search affidavits remain future work. See DECISIONS.md for the wording standard.
 
@@ -19,10 +19,11 @@ Financial/family validation now includes structured household members, expense c
 The confirmed changes are implemented locally; verification is recorded in TEST_RESULTS.md. The mailing affidavit remains pending its approved template:
 
 - Offer electronic, typed `/s/ Name`, and print-and-sign choices for the appropriate signers.
-- Use X marks in application checkboxes. Keep PDFs editable, per the user’s follow-up. Keep requested names and changes consistent between the application and proposed order, including after edits.
+- Use X marks in application checkboxes. Flatten completed application and FEE102 PDFs, per the December 3 follow-up. Use Helvetica-compatible answer text capped at 10 points and numeric child DOB table cells. Keep requested names and changes consistent between the application and proposed order, including after edits.
 - Use full official form titles in app-authored instructions; retain identifiers on official documents.
 - Preserve and regression-test Hennepin's February 2026 rules, including county changes.
 - Add the mailing affidavit once the client provides the approved template. Keep current guidance in place meanwhile; do not substitute personal-service proof.
+- December 10 client feedback: felony packets now include the official blank Affidavit of Service - Combined for the actual server to complete after service. Court confirmation of permitted felony service methods/party labels remains pending. This form does not replace certified-mail parental proof or the Hennepin mailing affidavit.
 
 ## Remaining priorities
 

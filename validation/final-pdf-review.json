@@ -1,0 +1,308 @@
+{
+  "date": "2026-12-07",
+  "branch": "codex/child-dob-format",
+  "base_main": "2c9f283711199fe972bc1439aec05614b3ee93b5",
+  "local_unit_tests_passed": 53,
+  "local_native_tests_skipped": 6,
+  "docker_unit_tests_passed": 59,
+  "navigation_tests_passed": 10,
+  "interview_checker": {
+    "errors": 0,
+    "warnings": 17,
+    "infos": 52
+  },
+  "browser_scenarios": {
+    "Hennepin family selects distinct signature methods and matching individual orders": {
+      "status": "passed",
+      "run": "20261204-111933"
+    },
+    "Robin types a signature and signs again after editing the requested name": {
+      "status": "passed",
+      "run": "20261204-112254"
+    },
+    "Spouses choose different signatures and keep the financial request private": {
+      "status": "passed",
+      "run": "20261204-113442"
+    },
+    "Long Latin names and declarations receive space guidance": {
+      "status": "passed",
+      "run": "20261204-112254"
+    },
+    "CJK names survive PDF form fields and companion documents": {
+      "status": "passed",
+      "run": "20261204-112254"
+    },
+    "A family needing multiple minor signatures receives space guidance": {
+      "status": "passed",
+      "run": "20261204-112254"
+    },
+    "Robin receives SNAP and requests a fee waiver": {
+      "status": "passed",
+      "run": "20261204-113442"
+    },
+    "Robin explains expenses and assets for a fee waiver": {
+      "status": "passed",
+      "run": "20261204-113442"
+    },
+    "Structured finances calculate totals and recalculate after income edits": {
+      "status": "passed",
+      "run": "20261204-113442"
+    }
+  },
+  "browser_runs": [
+    {
+      "run": "20261204-111933",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "run": "20261204-112254",
+      "passed": 4,
+      "failed": 3
+    },
+    {
+      "run": "20261204-113442",
+      "passed": 4,
+      "failed": 0
+    }
+  ],
+  "interrupted_run": "20261204-112935: superseded after identifying PDF objects in saved interview state; fixed and rerun",
+  "installed_production_files_match": 52,
+  "removed_modules": [
+    "document_layout.py",
+    "pdf_layout.py",
+    "fee_waiver.py",
+    "family_eligibility.py",
+    "editing.py",
+    "signing.py",
+    "validation.py"
+  ],
+  "native_attachment_objects": "ALDocument",
+  "final_application_editable_fields": 0,
+  "final_fee_editable_fields": 0,
+  "application_pages": 6,
+  "fee_pages": 6,
+  "overflow_pages": false,
+  "child_dob_format": "MM/DD/YYYY",
+  "answer_font": "Helvetica-compatible Liberation Sans, with Noto Sans SC when all entered characters are covered",
+  "font_points": 10,
+  "maximum_single_line_height_points": 14,
+  "original_court_page_content_streams_unchanged": true,
+  "github_pushed": false,
+  "review_site_updated": false,
+  "source_sha256": {
+    "docassemble/ApplicationForNameChange/data/questions/Application_for_name_change.yml": "ca6a6fbb4dec08965db78c1da03345851d41b9ec2f6a41f8a82fe4f8f928f148",
+    "docassemble/ApplicationForNameChange/data/questions/native_documents.yml": "3f7d5a4be4c29c02a4fff462131f9ad50c60500afe31be7bddc7e65f2b9fd4c2",
+    "docassemble/ApplicationForNameChange/data/questions/fee_waiver_pdf.yml": "3dc47a5cc198e702b3f2326db9b55a2f6dede8686f51f8e4bb6b3ab3b4b87832",
+    "docassemble/ApplicationForNameChange/data/templates/Application_for_name_change.pdf": "1643fbbda8f275e09c8c1773a02f521524d435f2423474689c32bfe62fb16697",
+    "docassemble/ApplicationForNameChange/data/templates/FEE102.pdf": "724182f23136638038c94366b0ab1e7cdb6c319df8efc33c56c5bef65ac1c40b",
+    "docassemble/ApplicationForNameChange/data/templates/Application_for_name_change_next_steps.docx": "22797c39fe27efaa0673175168ea22e64df99d6d50a1d5094ba8e3fe99194407",
+    "docassemble/ApplicationForNameChange/data/questions/financial_validation.yml": "43d983ec7ced84148bc6544b107c588671a4134de1a2a0a853ce22df1f41c4b1",
+    "docassemble/ApplicationForNameChange/data/questions/signatures.yml": "f11e272e17c16339a4f29d725de0615bab2477a49f239ab46429bbe16ea35e49",
+    "docassemble/ApplicationForNameChange/data/questions/parent_child_eligibility.yml": "6b284acd6fab776ec1fee0c612c5b4eee3d2a9b40e859716b8fefff4213d8ff8"
+  },
+  "direct_fee_bindings": {
+    "run": "20261204-115005",
+    "scenarios": {
+      "Spouses choose different signatures and keep the financial request private": "passed",
+      "Robin has a legal aid lawyer": "passed",
+      "Structured finances calculate totals and recalculate after income edits": "passed"
+    },
+    "fields": 117,
+    "comparison_cases": 100,
+    "legacy_answer_dictionaries_removed": true,
+    "development_scripts_excluded_from_wheel": true,
+    "wheel_python_files": 6,
+    "github_pushed": false
+  },
+  "native_helper_cleanup": {
+    "run": "20261204-135722",
+    "scenarios": {
+      "Robin types a signature and signs again after editing the requested name": "passed",
+      "Hennepin family selects distinct signature methods and matching individual orders": "passed",
+      "Spouses choose different signatures and keep the financial request private": "passed",
+      "Deleting a child keeps requested names with the remaining children": "passed",
+      "Removing a spouse requires reviewing a felony notice assigned to that spouse": "passed",
+      "Hennepin unknown address needs a search affidavit": "passed",
+      "Guardian continues adults only and keeps the child listed": "passed",
+      "A county notice exception needs court confirmation": "passed",
+      "Mixed parent groups refer and one child can remain listed without a request": "passed",
+      "Structured finances calculate totals and recalculate after income edits": "passed",
+      "A partial requested child name must be completed": "passed"
+    },
+    "docker_tests_passed": 55,
+    "remaining_helpers": [
+      "editing.py",
+      "validation.py",
+      "signing.py"
+    ],
+    "remaining_public_functions": 5,
+    "moved_to_yaml": [
+      "parent and county rules",
+      "current-year guideline lookup and calculation",
+      "name validation",
+      "native household and property review display",
+      "native signature answer clearing",
+      "direct requested-name attribute storage"
+    ],
+    "retained": [
+      "legacy person/row identity and answer reassignment",
+      "exact-cent arithmetic",
+      "reviewed-document fingerprint"
+    ],
+    "native_attachment_fixes_preserved": true,
+    "github_pushed": false
+  },
+  "runtime_helper_modules": [],
+  "native_people_and_currency": {
+    "browser_runs": [
+      {
+        "run": "20261204-144111",
+        "passed": 5,
+        "failed": 0
+      },
+      {
+        "run": "20261204-145007",
+        "passed": 9,
+        "failed": 0
+      }
+    ],
+    "scenarios": {
+      "Robin types a signature and signs again after editing the requested name": {
+        "status": "passed",
+        "run": "20261204-144111"
+      },
+      "Deleting a child keeps requested names with the remaining children": {
+        "status": "passed",
+        "run": "20261204-144111"
+      },
+      "Removing a spouse requires reviewing a felony notice assigned to that spouse": {
+        "status": "passed",
+        "run": "20261204-144111"
+      },
+      "Structured finances calculate totals and recalculate after income edits": {
+        "status": "passed",
+        "run": "20261204-144111"
+      },
+      "A partial requested child name must be completed": {
+        "status": "passed",
+        "run": "20261204-144111"
+      },
+      "Hennepin family selects distinct signature methods and matching individual orders": {
+        "status": "passed",
+        "run": "20261204-145007"
+      },
+      "Spouses choose different signatures and keep the financial request private": {
+        "status": "passed",
+        "run": "20261204-145007"
+      },
+      "Long Latin names and declarations receive space guidance": {
+        "status": "passed",
+        "run": "20261204-145007"
+      },
+      "CJK names survive PDF form fields and companion documents": {
+        "status": "passed",
+        "run": "20261204-145007"
+      },
+      "A family needing multiple minor signatures receives space guidance": {
+        "status": "passed",
+        "run": "20261204-145007"
+      },
+      "Guardian continues adults only and keeps the child listed": {
+        "status": "passed",
+        "run": "20261204-145007"
+      },
+      "A county notice exception needs court confirmation": {
+        "status": "passed",
+        "run": "20261204-145007"
+      },
+      "Mixed parent groups refer and one child can remain listed without a request": {
+        "status": "passed",
+        "run": "20261204-145007"
+      },
+      "Changing filing county recalculates district and order count": {
+        "status": "passed",
+        "run": "20261204-145007"
+      }
+    },
+    "child_collection": "ALPeopleList",
+    "requested_names": "Attributes on each ALIndividual",
+    "notice_selection": "Native object_radio; selected person object",
+    "money_datatype": "currency",
+    "money_totals": "Inline Decimal arithmetic on native currency values",
+    "signature_check": "YAML expression; no PDF objects retained in saved state",
+    "native_list_pickle_and_alias_test_passed": true,
+    "prior_name_answer_migration_test_passed": true,
+    "installed_python_files": [
+      "docassemble/__init__.py",
+      "docassemble/ApplicationForNameChange/__init__.py"
+    ],
+    "github_pushed": false
+  },
+  "lean_distribution_cleanup": {
+    "date": "2026-12-07",
+    "browser_run": "20261207-153734",
+    "browser_scenarios_passed": 7,
+    "full_browser_suite_run": false,
+    "scenarios": {
+      "A family needing multiple minor signatures receives space guidance": "passed",
+      "CJK names survive PDF form fields and companion documents": "passed",
+      "Hennepin family selects distinct signature methods and matching individual orders": "passed",
+      "Long Latin names and declarations receive space guidance": "passed",
+      "Robin types a signature and signs again after editing the requested name": "passed",
+      "Spouses choose different signatures and keep the financial request private": "passed",
+      "Structured finances calculate totals and recalculate after income edits": "passed"
+    },
+    "docker_unit_tests_passed": 59,
+    "host_unit_tests_passed": 53,
+    "host_native_tests_skipped": 6,
+    "interview_checker": {
+      "errors": 0,
+      "warnings": 17,
+      "infos": 52
+    },
+    "package": {
+      "wheel": "docassemble_applicationfornamechange-1.0-py3-none-any.whl",
+      "wheel_bytes": 8273587,
+      "sdist_bytes": 8247233,
+      "version": "1.0",
+      "test_data_excluded": true,
+      "unused_assets_excluded": true,
+      "required_assets_present": true
+    },
+    "source_distribution_rebuild_matches_wheel": true,
+    "installed_resource_files": 34,
+    "installed_runtime_helpers": 0,
+    "pruned_artifact_directories": 58,
+    "pruned_artifact_bytes": 832491894,
+    "pdf_template_hashes_unchanged": true,
+    "github_pushed": false,
+    "review_site_updated": false
+  },
+  "client_service_and_capacity_followup": {
+    "date": "2026-12-10",
+    "browser_run": "20261210-142303",
+    "docker_unit_tests_passed": 62,
+    "browser_scenarios_passed": 4,
+    "browser_steps_passed": 52,
+    "full_browser_suite_run": false,
+    "scenarios": {
+      "Alexandria receives guidance when the full property description does not fit": "passed",
+      "CJK names survive PDF form fields and companion documents": "passed",
+      "Hennepin known address uses certified mail": "passed",
+      "Robin requests birth-record relief and discloses a felony": "passed"
+    },
+    "full_long_property_fixture_unchanged": true,
+    "property_field_fit_and_full_value_preservation_checked": true,
+    "official_blank_service_form": "SOP105.pdf",
+    "official_service_pdf_unmodified": true,
+    "interview_checker": {
+      "errors": 0,
+      "warnings": 17,
+      "infos": 52,
+      "automatic_url_checks": false
+    },
+    "printed_instruction_routes_visually_reviewed": 4,
+    "github_results": "Pending on the next PR update"
+  }
+}

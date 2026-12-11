@@ -1,6 +1,6 @@
 # Name change packet scope and comparison
 
-Implementation updated December 1, 2026; parent/child court review was performed November 25, 2026. This is a development implementation for an adult application, including a spouse and up to five children requesting name changes. It is a packet preparation tool; court approval, filing, execution, and service still happen separately.
+Implementation updated December 10, 2026 with client service-form feedback; parent/child court review was performed November 25, 2026. This is a development implementation for an adult application, including a spouse and up to five children requesting name changes. It is a packet preparation tool; court approval, filing, execution, and service still happen separately.
 
 ## What the packet generates
 
@@ -9,7 +9,7 @@ Implementation updated December 1, 2026; parent/child court review was performed
 | NAM102 application, current court revision 7/23 | Supported adult route | Review and sign; included spouse and minors 14+ also sign |
 | NAM103 criminal-history release | Covered people age 10+; omitted for verified sole-adult dissolution exception | Sign; court/BCA completes verification |
 | NAM107 proposed order | All supported routes; separate copies for each requesting person in Hennepin | Court completes hearing/service findings, judicial relief, and signature |
-| NAM104 felony notice | Each disclosed felony, with selected person and jurisdiction | Serve the authority and application; federal/out-of-state cases also require Attorney General notice; provide proof of service |
+| NAM104 felony notice and official blank SOP105 Combined service affidavit | Each disclosed felony, with selected person and jurisdiction | Serve the authority and application; federal/out-of-state cases also require Attorney General notice. Confirm allowed method/party labels with court staff; actual server completes a separate proof for each recipient after service and files it |
 | NAM105 inmate affidavit | First request during this confinement | Review the confinement declaration and reason, then execute |
 | Hearing notice and NAM205 personal-service affidavit | Included children with one identified other parent and known address | Obtain hearing details; actual server completes delivery facts and affidavit |
 | Hearing notice and NAM207 publication request | Identified other parent with unknown address outside Hennepin | File application before signing its declaration; judge decides alternative notice; newspaper supplies publication proof |
@@ -42,7 +42,7 @@ Archived originals, retrieval dates, URLs, and SHA-256 hashes are in `reference/
 - Minor-only applications use a separate court packet (NAM202); this adult interview provides a referral. Prior-granted-name birth-record replacement in an existing case (NAM113/114) is not implemented.
 - Multiple non-applicant parents and more than five requested child names/felony rows still need automated sheets and per-person notice handling. NAM102 now generates full-value continuation pages for text that cannot fit at 9 points, plus individual manual signature blocks for included children age 14 or older. These supplements need the same court/client acceptance review as the packet.
 - Hennepin's certified-mail affidavit is not generated; NAM205 must not be used as mailing proof. Confirm the prepared individual orders and local service workflow with court/client reviewers.
-- Publication newspaper notices/proof, felony proof of service, contested objections, and repeat inmate constitutional-right cases are not automated. Judicial approval and actual completed service cannot be prefilled.
+- Publication newspaper notices/proof, contested objections, and repeat inmate constitutional-right cases are not automated. Felony packets include the official blank Affidavit of Service - Combined at the client's request, pending further court confirmation of the applicable service workflow. It does not establish that any method is authorized or service occurred; delivery facts/signatures remain for the actual server afterward. Judicial approval and actual completed service cannot be prefilled.
 - The unidentified-parent route uses a conservative confirmation of all four Hennepin guide conditions; local court review still controls notice.
 - Household, expense and property disclosures use structured entries. The sourced annual guideline comparison has a stale-year fallback; court review still controls eligibility and local acceptance.
 

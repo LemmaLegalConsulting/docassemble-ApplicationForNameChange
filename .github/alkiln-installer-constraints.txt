@@ -1,0 +1,3 @@
+# Only used by the isolated-server action's docassemblecli installation.
+# Requests 2.34.2 rejects its NamedTemporaryFile multipart uploads.
+requests==2.32.5

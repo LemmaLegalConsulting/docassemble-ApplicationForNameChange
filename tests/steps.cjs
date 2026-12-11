@@ -34,16 +34,14 @@ function pdfRuntime(){
  return execFileSync('python3',['-c',code],{encoding:'utf8'}).trim();
 }
 Then('the downloaded PDF {string} field {string} should equal {string}',async(file,field,expected)=>{
- const code="import sys; from pypdf import PdfReader; fields=PdfReader(sys.argv[1]).get_fields() or {}; assert sys.argv[2] in fields, 'Missing field '+sys.argv[2]; actual=str(fields[sys.argv[2]].get('/V','')); assert actual==sys.argv[3], repr(actual)+' != '+repr(sys.argv[3])";
- execFileSync(pdfRuntime(),['-c',code,path.join(scope.paths.scenario,file),field,expected]);
+ execFileSync(pdfRuntime(),[path.join(__dirname,'pdf_assertions.py'),path.join(scope.paths.scenario,file),field,expected]);
 });
 Then('the official fee PDF {word} should total {string}',async(kind,expected)=>{
  if(!['expenses','equity'].includes(kind))throw Error('Unknown financial total');
- const code="import sys; from decimal import Decimal; from pypdf import PdfReader; fields=PdfReader(sys.argv[1]).get_fields(); amounts=[str(f.get('/V','')) for n,f in fields.items() if (n.startswith('expense_') and not n.endswith('_description') if sys.argv[2]=='expenses' else n.endswith('_equity'))]; actual=sum((Decimal(v) for v in amounts if v),Decimal(0)); assert actual==Decimal(sys.argv[3]), str(actual)";
- execFileSync(pdfRuntime(),['-c',code,path.join(scope.paths.scenario,'fee_waiver_affidavit.pdf'),kind,expected]);
+ execFileSync(pdfRuntime(),[path.join(__dirname,'pdf_assertions.py'),path.join(scope.paths.scenario,'fee_waiver_affidavit.pdf'),kind,expected]);
 });
 Then('the fee PDF should use the six official court pages',async()=>{
- const code="import sys; from pypdf import PdfReader; r=PdfReader(sys.argv[1]); assert len(r.pages)>=6; texts=[' '.join(p.extract_text().split()) for p in r.pages[:6]]; assert all('FEE102' in t and ('Page '+str(i+1)+' of 6') in t for i,t in enumerate(texts)); assert all('CONFIDENTIAL' in t for t in texts)";
+ const code="import sys; from pypdf import PdfReader; r=PdfReader(sys.argv[1]); assert not r.get_fields() ; assert not any(a.get_object().get('/Subtype')=='/Widget' for p in r.pages for a in p.get('/Annots',[])); assert len(r.pages)==6; texts=[' '.join(p.extract_text().split()) for p in r.pages[:6]]; assert all('FEE102' in t and ('Page '+str(i+1)+' of 6') in t for i,t in enumerate(texts)); assert all('CONFIDENTIAL' in t for t in texts)";
  execFileSync(pdfRuntime(),['-c',code,path.join(scope.paths.scenario,'fee_waiver_affidavit.pdf')]);
 });
 Then('the fee PDF should have a drawn signature on court page 6',async()=>{

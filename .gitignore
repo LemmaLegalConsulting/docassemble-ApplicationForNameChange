@@ -45,3 +45,4 @@ share/python-wheels/
 .alkiln-artifacts/
 runtime_config.json
 node_modules/
+output/

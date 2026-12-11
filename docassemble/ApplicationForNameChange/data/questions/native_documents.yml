@@ -1,0 +1,156 @@
+---
+code: |
+  import json
+  from pathlib import Path
+  native_font_coverage = json.loads(Path(path_and_mimetype('docassemble.ApplicationForNameChange:data/sources/native_font_coverage.json')[0]).read_text(encoding='utf-8'))
+  native_pdf_geometry = json.loads(Path(path_and_mimetype('docassemble.ApplicationForNameChange:data/sources/native_pdf_fields.json')[0]).read_text(encoding='utf-8'))
+---
+code: |
+  # Prefer the Helvetica-compatible face. Use the bundled CJK face when it
+  # covers every entered character; never omit unsupported text.
+  native_text_parts = [person.name.full() for person in packet_people]
+  for native_person in packet_people:
+    native_address = vars(native_person).get('address')
+    if native_address is not None:
+      native_text_parts.extend(str(part) for part in vars(native_address).values())
+    native_text_parts.append(str(vars(native_person).get('packet_signed_place', '')))
+  for native_variable in ['applicant_requested_name', 'spouse_requested_name', 'birth_requested_name', 'child_requested_pairs', 'listed_children_summary', 'listed_spouse_summary', 'packet_caption', 'packet_requested_caption', 'users1_other_statements', 'name_of_person_and_description_of_person_with_claim_interest_or_lien', 'parents_nonapplicant_name_first', 'parents_nonapplicant_name_middle', 'parents_nonapplicant_name_last', 'parents_nonapplicant_address_address', 'parents_nonapplicant_city_state_zip', 'county_and_state_where_signed', 'felony_summary']:
+    if defined(native_variable):
+      native_text_parts.append(str(value(native_variable)))
+  if Fee_waiver_affidavit.enabled:
+    if fee_legal_services:
+      native_text_parts.extend([fee_lawyer_name, fee_lawyer_program])
+    elif fee_public_assistance == 'other':
+      native_text_parts.append(fee_other_program)
+    if fee_financial_details:
+      native_text_parts.append(fee_income_sources)
+      for native_household_person in fee_household_people:
+        native_text_parts.append(native_household_person.full_name)
+        if native_household_person.relationship == 'dependent':
+          native_text_parts.append(native_household_person.relationship_detail)
+        if native_household_person.relationship != 'spouse' and native_household_person.monthly_take_home > 0:
+          native_text_parts.append(native_household_person.income_source)
+      if not not_married:
+        native_text_parts.append(fee_spouse_income_sources if fee_spouse_income_known else fee_spouse_income_unknown_reason)
+    if fee_full_details:
+      native_text_parts.append(fee_other_reasons)
+      if fee_expense_other > 0:
+        native_text_parts.append(fee_expense_other_description)
+      native_text_parts.extend(item.description for item in fee_vehicles + fee_personal_property)
+  native_characters = set(' '.join(native_text_parts)) - set('\n\r\t')
+  native_pdf_font = ''
+  for native_font_name, native_ranges in native_font_coverage.items():
+    if all(any(start <= ord(character) <= end for start, end in native_ranges) for character in native_characters):
+      native_pdf_font = native_font_name
+      break
+  if not native_pdf_font:
+    native_form_capacity_issues = ['Some entered characters are not available in this form’s fonts. We cannot print your full information accurately.']
+    force_ask('native_form_capacity_help')
+---
+code: |
+  from collections import Counter
+  native_form_capacity_issues = []
+  if fee_financial_details:
+    if len(fee_household_people) > 7:
+      native_form_capacity_issues.append('The fee request has seven household-member rows. Your household needs more rows.')
+    if sum(person.relationship != 'spouse' and person.monthly_take_home > 0 for person in fee_household_people) > 3:
+      native_form_capacity_issues.append('The fee request has three rows for other household income. Your answers need more rows.')
+  if fee_full_details:
+    native_property_counts = Counter(item.kind for item in fee_property)
+    for native_kind, native_limit in [('vehicle', 2), ('home', 1), ('real_estate', 1), ('personal', 3)]:
+      if native_property_counts[native_kind] > native_limit:
+        native_form_capacity_issues.append('The fee request does not have enough rows for all of your ' + native_kind.replace('_', ' ') + ' entries.')
+  if native_form_capacity_issues:
+    force_ask('native_form_capacity_help')
+  native_fee_capacity_checked = True
+---
+code: |
+  # Input validation only: PDF creation, image placement and flattening stay
+  # entirely in Docassemble's attachment engine.
+  from pypdf import PdfReader
+  from PIL import ImageFont
+  import re
+  native_form_capacity_issues = []
+  native_measure_font = ImageFont.truetype(path_and_mimetype('docassemble.ApplicationForNameChange:data/static/fonts/' + native_pdf_font)[0], 40)
+  native_signature_values = {
+    'Application_for_name_change.pdf': {
+      'applicant_typed_signature': users[0].packet_signature_output,
+      'applicant_signature_date': users[0].packet_signed_date,
+      'county_and_state_where_signed': users[0].packet_signed_place or county_and_state_where_signed,
+      'spouse_typed_signature': spouses[0].packet_signature_output if spouse_included else '',
+      'spouse_signature_date': spouses[0].packet_signed_date if spouse_included else '',
+      'county_and_state_where_signed__1': spouses[0].packet_signed_place if spouse_included else '',
+      'minor_typed_signature': native_minor_signers[0].packet_signature_output if native_minor_signers else '',
+      'minor_signature_date': native_minor_signers[0].packet_signed_date if native_minor_signers else ''},
+    'FEE102.pdf': {'fee_signature_text': users[0].packet_signature_output,
+                   'fee_date': users[0].packet_signed_date, 'fee_signed_place': users[0].packet_signed_place}}
+  for native_document in native_capacity_documents:
+    native_template = 'FEE102.pdf' if native_document is Fee_waiver_affidavit else 'Application_for_name_change.pdf'
+    native_geometry = native_pdf_geometry[native_template]
+    # Keep only plain strings in interview state. PDF objects contain reader
+    # references that cannot be restored safely with the saved interview.
+    native_values = {name: str(field.get('/V') or '') for name, field in (PdfReader(native_document.as_pdf(key='preview').path()).get_fields() or {}).items() if name in native_geometry and native_geometry[name]['kind'] == '/Tx'}
+    native_values.update({name: answer for name, answer in native_signature_values[native_template].items() if isinstance(answer, str)})
+    for native_name, native_answer in native_values.items():
+      if not native_answer:
+        continue
+      native_field = native_geometry[native_name]
+      native_rect = native_field['rect']
+      native_width = native_rect[2] - native_rect[0] - 4
+      native_line_count = 0
+      for native_paragraph in native_answer.split('\n'):
+        native_used_width = 0
+        native_line_count += 1
+        for native_token in re.findall(r'\S+|[ \t]+', native_paragraph):
+          native_token_width = sum(native_measure_font.getlength(character) for character in native_token) / 4
+          if native_used_width + native_token_width > native_width and native_used_width:
+            native_line_count += 1
+            native_used_width = 0
+            native_token = native_token.lstrip()
+          for native_character in native_token:
+            native_character_width = native_measure_font.getlength(native_character) / 4
+            if native_used_width + native_character_width > native_width:
+              native_line_count += 1
+              native_used_width = 0
+            native_used_width += native_character_width
+      native_allowed_lines = max(1, int((native_rect[3] - native_rect[1] - 2) / 14)) if native_field['multiline'] else 1
+      if native_line_count > native_allowed_lines:
+        if 'signature' in native_name:
+          native_form_capacity_issues.append('A typed signature on ' + native_document.title + ' does not fit. Choose drawing the signature or signing after printing.')
+        else:
+          native_form_capacity_issues.append('An answer on page ' + str(native_field['page']) + ' of ' + native_document.title + ' does not fit in its space.')
+  native_form_capacity_issues = list(dict.fromkeys(native_form_capacity_issues))
+  if native_form_capacity_issues:
+    force_ask('native_form_capacity_help')
+  native_pdf_fit_checked = True
+---
+id: native form capacity
+event: native_form_capacity_help
+question: These answers need more space than this form provides
+subquestion: |
+  % for native_issue in native_form_capacity_issues:
+  * ${ native_issue }
+  % endfor
+
+  This app does not add extra pages or shorten your information to make it fit.
+  Keep your full legal names and all required facts. Do not leave out people,
+  income, or property to get past this screen.
+
+  If an answer is incorrect, review and correct it. If it is correct, ask a
+  court Self-Help Center how to complete the paperwork. This is a limit of this
+  app, not a decision that you cannot ask the court for a name change.
+
+  ${ action_button_html(url_action('review_Application_for_name_change'), label='Review your answers') }
+  % if defined('signature_timing'):
+  ${ action_button_html(url_action('review_packet_signatures'), label='Review signing choices') }
+  % endif
+  % if request_fee_waiver:
+  ${ action_button_html(url_action('request_fee_waiver'), label='Review the fee-waiver choice') }
+  % endif
+  % if defined('native_minor_signers') and len(native_minor_signers) > 1:
+  ${ action_button_html(url_action('exclude_all_child_requests'), label='Prepare the adult request only') }
+  % endif
+
+  [Find a Court Self-Help Center](https://mncourts.gov/help-topics/self-help-centers)
+buttons:
+  - Restart: restart

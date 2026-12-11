@@ -1,4 +1,9 @@
 ---
+code: |
+  import json
+  from pathlib import Path
+  fee_guideline_table = json.loads(Path(path_and_mimetype('docassemble.ApplicationForNameChange:data/sources/poverty_guidelines.json')[0]).read_text(encoding='utf-8'))
+---
 objects:
   - fee_household_people: DAList.using(object_type=DAObject, complete_attribute="complete")
   - fee_property: DAList.using(object_type=DAObject, complete_attribute="complete")
@@ -253,7 +258,15 @@ subquestion: |
 
   **Household size:** ${ fee_household_size }, including you
 
-  **Other household members:** ${ fee_household_members }
+  **Other household members:**
+
+  % if fee_household_people:
+  % for household_person in fee_household_people:
+  * ${ household_person.full_name }, age ${ household_person.age }, ${ household_person.relationship_detail if household_person.relationship == 'dependent' else household_person.relationship }
+  % endfor
+  % else:
+  None
+  % endif
 
   **Yearly household income:** ${ currency(fee_yearly_income) }
 
@@ -264,7 +277,16 @@ subquestion: |
   % if not fee_below_poverty_guideline:
   **Monthly expense total:** ${ currency(fee_expense_total) }
 
-  **Property and equity:** ${ fee_assets }
+  **Property and equity:**
+
+  % if fee_property:
+  % for property_item in fee_property:
+  * ${ property_item.description }: value ${ currency(property_item.estimated_value) }; amount owed ${ currency(property_item.amount_owed) }; equity ${ currency(property_item.estimated_value - property_item.amount_owed) }
+  % endfor
+  Total equity: ${ currency(fee_property_total_equity) }
+  % else:
+  None
+  % endif
   % endif
 
   ${ action_button_html(url_action('fee_household_people.revisit'), label='Edit household members') }

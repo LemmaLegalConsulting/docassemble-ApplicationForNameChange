@@ -10,8 +10,19 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, TextStringObject
 from reportlab.pdfgen.canvas import Canvas
 
-from docassemble.ApplicationForNameChange.signing import packet_fingerprint, clear_packet_signatures
-from docassemble.ApplicationForNameChange.pdf_layout import checkbox_appearance, repair_application
+from scripts.configure_native_pdf_templates import checkbox_appearance
+
+
+def fingerprint(files):
+    source=Path(__file__).resolve().parents[1]/'docassemble/ApplicationForNameChange/data/questions/signatures.yml'
+    code=next(b['code'] for b in yaml.safe_load_all(source.read_text(encoding='utf-8')) if b and 'current_signature_context =' in b.get('code',''))
+    documents=[SimpleNamespace(filename=name,enabled=True,as_pdf=lambda key,p=path:SimpleNamespace(path=lambda:str(p))) for name,path in files]
+    state=dict(signature_documents=documents)
+    exec(code,state)
+    # Imported modules/classes are handled by Docassemble; only a digest is
+    # retained from the PDF-reading expression. No readers/fields/pages leak.
+    assert set(state) <= {'__builtins__','signature_documents','hashlib','json','PdfReader','current_signature_context'}
+    return state['current_signature_context']
 
 
 class PacketSigning(unittest.TestCase):
@@ -23,12 +34,12 @@ class PacketSigning(unittest.TestCase):
             cleared, asked = [], []
             state = dict(signature_timing='now', signature_people=people,
                          action_argument=lambda key: requested,
-                         clear_packet_signatures=lambda people, undefine: cleared.extend(people),
-                         undefine=lambda name: None, force_ask=asked.append)
+                         undefine=lambda *names: cleared.extend(names), force_ask=asked.append)
             code = next(block['code'] for block in blocks if block.get('event') == 'change_packet_person_signature')
             exec(code, state)
             if requested == 'users[0]':
-                self.assertEqual(cleared, people)
+                self.assertIn('users[0].packet_signature_consent', cleared)
+                self.assertFalse(any(n.startswith('spouses[99]') for n in cleared))
                 self.assertEqual(asked, ['users[0].packet_signature_method'])
             else:
                 self.assertFalse(cleared)
@@ -42,9 +53,9 @@ class PacketSigning(unittest.TestCase):
         for previous, reset, review in [(None, True, False), ('old', True, True), ('new', False, False)]:
             with self.subTest(previous=previous):
                 cleared = []
-                state = dict(current_signature_context='new', signature_timing='now', packet_people=[], clear_packet_signatures=lambda people, undefine: cleared.append(True))
+                state = dict(current_signature_context='new', signature_timing='now', packet_people=[SimpleNamespace(instanceName='users[0]')])
                 state['defined'] = lambda name: name in state
-                state['undefine'] = lambda name: state.pop(name, None)
+                state['undefine'] = lambda *names: [(cleared.append(name),state.pop(name,None)) for name in names]
                 if previous is not None:
                     state['signed_packet_context'] = previous
                 if review:
@@ -62,22 +73,9 @@ class PacketSigning(unittest.TestCase):
         reader = PdfReader(path)
         signatures = [ref.get_object() for ref in reader.pages[5]['/Annots']
                       if ref.get_object().get('/FT') == '/Sig']
-        self.assertEqual(len(signatures), 2)
+        self.assertEqual(len(signatures), 3)
         for widget in signatures:
             self.assertEqual(widget['/P'].indirect_reference, reader.pages[5].indirect_reference)
-
-    def test_final_output_removes_only_image_placement_widgets_and_remains_editable(self):
-        path = Path(__file__).resolve().parents[1] / 'docassemble/ApplicationForNameChange/data/templates/Application_for_name_change.pdf'
-        with TemporaryDirectory() as folder:
-            output = Path(folder) / 'output.pdf'
-            repair_application(path, output)
-            original = PdfReader(path).get_fields()
-            final = PdfReader(output).get_fields()
-            self.assertEqual(set(original) - set(final), {'applicant_drawn_signature', 'spouse_drawn_signature'})
-            self.assertTrue(any(field['/FT'] == '/Tx' for field in final.values()))
-            self.assertTrue(any(field['/FT'] == '/Btn' for field in final.values()))
-            for page in PdfReader(output).pages:
-                self.assertFalse(any(ref.get_object().get('/FT') == '/Sig' for ref in page.get('/Annots', [])))
 
     def test_review_fingerprint_ignores_metadata_but_catches_checkbox_and_name_edits(self):
         with TemporaryDirectory() as folder:
@@ -95,39 +93,29 @@ class PacketSigning(unittest.TestCase):
                     field = writer.pages[0]['/Annots'][index - 2].get_object()
                     field[NameObject('/V')] = NameObject('/Off') if index == 2 else TextStringObject('Robin Reviewed')
                 writer.write(path)
-            hashes = [packet_fingerprint([('application', path)]) for path in paths]
+            hashes = [fingerprint([('application', path)]) for path in paths]
             self.assertEqual(hashes[0], hashes[1])
             self.assertNotEqual(hashes[0], hashes[2])
             self.assertNotEqual(hashes[0], hashes[3])
 
     def test_signature_reset_targets_each_person_without_changing_names(self):
-        removed = []
-        people = [SimpleNamespace(instanceName='users[0]'), SimpleNamespace(instanceName='children[2]')]
-        clear_packet_signatures(people, removed.append)
-        self.assertIn('users[0].packet_signature_consent', removed)
-        self.assertIn('children[2].packet_signature_image', removed)
-        self.assertFalse(any('.name.' in item for item in removed))
+        source = Path(__file__).resolve().parents[1]/'docassemble/ApplicationForNameChange/data/questions/signatures.yml'
+        code=next(b['code'] for b in yaml.safe_load_all(source.read_text(encoding='utf-8')) if b and b.get('event')=='change_packet_signature_timing')
+        removed=[]
+        people=[SimpleNamespace(instanceName='users[0]'),SimpleNamespace(instanceName='children[2]')]
+        exec(code,dict(packet_people=people,undefine=lambda *names:removed.extend(names),force_ask=lambda name:None))
+        self.assertIn('users[0].packet_signature_consent',removed)
+        self.assertIn('children[2].packet_signature_image',removed)
+        self.assertIn('signature_timing',removed)
+        self.assertFalse(any('.name.' in name for name in removed))
 
     def test_checked_mark_is_two_crossing_lines_not_a_tick(self):
         writer = PdfWriter()
         checked = checkbox_appearance(writer, [0, 0, 10, 10], True).get_object().get_data()
         unchecked = checkbox_appearance(writer, [0, 0, 10, 10], False).get_object().get_data()
-        self.assertIn(b'1.6 1.6 m 8.4 8.4 l 1.6 8.4 m 8.4 1.6 l', checked)
+        self.assertEqual(checked.count(b' l S'), 2)
         self.assertNotIn(b' l', unchecked)
 
-    def test_each_minor_gets_only_their_selected_signature(self):
-        from test_pdf_layout import PortableApplication
-        with TemporaryDirectory() as folder:
-            source, output = [Path(folder) / name for name in ('source.pdf', 'signed.pdf')]
-            PortableApplication().source(source, {'name': 'Parent Example'})
-            repair_application(source, output, [
-                dict(name='Avery Original', signature='/s/ Avery Original', date='December 1, 2026', place='Hennepin County, Minnesota'),
-                dict(name='Casey Original', signature='', date='', place=''),
-            ])
-            text = '\n'.join(page.extract_text() for page in PdfReader(output).pages)
-            self.assertIn('/s/ Avery Original', text)
-            self.assertNotIn('/s/ Casey Original', text)
-            self.assertIn('Hennepin County, Minnesota', text)
 
 
 if __name__ == '__main__':

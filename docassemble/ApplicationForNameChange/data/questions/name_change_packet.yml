@@ -6,8 +6,8 @@ objects:
   - Personal_service_instructions: ALStaticDocument.using(title="Instructions for Affidavit of Personal Service", filename="NAM204.pdf", enabled=False)
   - Publication_instructions: ALStaticDocument.using(title="Instructions for Publishing Notice for Name Change of a Minor", filename="NAM206.pdf", enabled=False)
   - Fee_waiver_instructions: ALStaticDocument.using(title="Instructions - Request to Waive Court Fees and Costs", filename="FEE101.pdf", enabled=False)
-  - Hennepin_name_change_instructions: ALStaticDocument.using(title="Fourth Judicial District Supplemental Name Change Guide", filename="NAM101-supp.pdf", enabled=False)
   - Inmate_fee_waiver_form: ALStaticDocument.using(title="Inmate’s Affidavit to Request Fee Waiver (complete separately)", filename="FEE201.pdf", enabled=False)
+  - Felony_service_affidavit: ALStaticDocument.using(title="Affidavit of Service - Combined (complete after service)", filename="SOP105.pdf", enabled=False)
   - Proposed_name_change_order: ALDocument.using(title="Proposed Order Granting Name Change", filename="proposed_name_change_order", enabled=True, has_addendum=False)
   - Criminal_history_releases: ALDocument.using(title="Criminal History Check Release", filename="criminal_history_releases", enabled=False, has_addendum=False)
   - Felony_name_change_notices: ALDocument.using(title="Name Change Notice for Person with a Felony Conviction", filename="felony_name_change_notices", enabled=False, has_addendum=False)
@@ -15,7 +15,7 @@ objects:
   - Parental_hearing_notice: ALDocument.using(title="Notice of Hearing - Minor Name Change", filename="parental_hearing_notice", enabled=False, has_addendum=False)
   - Parental_personal_service: ALDocument.using(title="Affidavit of Personal Service", filename="parental_personal_service", enabled=False, has_addendum=False)
   - Parental_publication_request: ALDocument.using(title="Affidavit in Support of Order for Publication and Order for Publication", filename="parental_publication_request", enabled=False, has_addendum=False)
-  - Fee_waiver_affidavit: OfficialFeeWaiver.using(title="Affidavit to Request Fee Waiver", filename="fee_waiver_affidavit", enabled=False, has_addendum=False)
+  - Fee_waiver_affidavit: ALDocument.using(title="Affidavit to Request Fee Waiver", filename="fee_waiver_affidavit", enabled=False, has_addendum=False)
 ---
 comment: |
   Minnesota judicial district for each county, used to fill the court caption.
@@ -198,12 +198,18 @@ subquestion: |
 
   The prosecutor who got this conviction must get a notice. For a federal or out-of-state
   conviction, the Minnesota Attorney General must also get a notice.
+
+  Your packet will include a blank **Affidavit of Service - Combined**.
+  Ask court staff which delivery method is allowed.
+  Also ask how to label the parties on that form for a name-change case.
+  The form's mail choice does not mean mailing is allowed in every case.
+  The person who actually delivers or mails the papers completes and signs it afterward.
+  File proof for each required recipient. The app does not serve anyone or fill in
+  delivery facts that have not happened.
 fields:
-  - Person convicted: felony_notices[i].person_index
-    datatype: integer
-    choices:
-      code: |
-        [{index: person.name.full()} for index, person in enumerate(packet_people)]
+  - Person convicted: felony_notices[i].person
+    datatype: object_radio
+    choices: packet_people
   - Court where the person was convicted: felony_notices[i].kind
     input type: radio
     choices:

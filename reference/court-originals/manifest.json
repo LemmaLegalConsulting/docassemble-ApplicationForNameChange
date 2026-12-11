@@ -93,5 +93,11 @@
     "url": "https://mncourts.gov/_media/migration/courtforms/name-change/nam207.pdf",
     "retrieved": "2026-10-04",
     "sha256": "353f3af393ee2041152a534d238428740b0142661323bfdcd1161c910a48288e"
+  },
+  {
+    "file": "SOP105.pdf",
+    "url": "https://mncourts.gov/_media/migration/courtforms/service-of-process/sop105_current.pdf",
+    "retrieved": "2026-12-10",
+    "sha256": "0d88d0e933a8c02d63e0d08e915c1289296bb1894841f86a0f740bd7f1fbb9a4"
   }
 ]
