@@ -130,7 +130,7 @@ The former `fee_waiver_affidavit.docx` adaptation is removed. `ALDocument` fills
 
 Run `python -m scripts.configure_native_pdf_templates` after changing template fields to refresh fixed 10-point Helvetica styles, 14-point single-line heights, X checkbox artwork, and the field geometry/font-coverage JSON. This is a build-time utility, not an installed interview renderer. Keep the editable PDF sources. Native Docassemble handles final flattening and drawn signature placement. The original application has one minor signature area; requests needing more receive self-help guidance. The original court text and judicial areas remain unchanged.
 
-`tests/test_native_documents.py` exercises the actual Docassemble engine inside Docker, including flat six-page outputs, all five DOB cells, Unicode, X marks, native drawn signatures, and editable internal previews. `tests/pdf_assertions.py` reads visible text and checkbox pixels, independent of custom metadata. Run it with the container's application Python as part of unittest discovery. The ordinary host suite skips the five native-only engine tests.
+`tests/test_native_documents.py` exercises the actual Docassemble engine inside Docker, including flat six-page outputs, all five DOB cells, Unicode, X marks, native drawn signatures, and editable internal previews. `tests/pdf_assertions.py` reads visible text and checkbox pixels, independent of custom metadata. Run it with the container's application Python as part of unittest discovery. The ordinary host suite skips native-only engine tests; use Docker for those results.
 
 ## Interview logic and remaining development scripts — December 4, 2026
 
