@@ -26,6 +26,42 @@ def render(name,c):
   text+='\n'+'\n'.join(c.text for t in doc.tables for row in t.rows for c in row.cells)
   return text,doc
 class PacketTemplates(unittest.TestCase):
+ def test_next_steps_follow_actions_and_hide_unneeded_notice(self):
+  c=context();c.update(spouse_included=False,request_fee_waiver=False)
+  text,doc=render('Application_for_name_change_next_steps.docx',c)
+  headings=[p.text for p in doc.paragraphs if p.style.name=='Heading 1']
+  self.assertEqual(headings,['1. Check and sign your forms','2. File your request','3. Get ready for your hearing','4. After the judge approves your request','5. Find forms and help'])
+  self.assertIn('Prepared for Robin Original in Ramsey County',text)
+  self.assertNotIn('included spouse must sign',text)
+  self.assertNotIn('minor signature line',text)
+  self.assertNotIn('Affidavit to Request Fee Waiver',text)
+  self.assertTrue(any(p.style.name=='List Bullet' for p in doc.paragraphs))
+  self.assertEqual(text.count('Minnesota Name Change\nNext Steps'),1)
+  for section in doc.sections:
+   self.assertFalse(section.footer._element.xpath('.//w:fldSimple | .//w:instrText'))
+   self.assertFalse(any(p.text.strip() for p in section.footer.paragraphs))
+ def test_next_steps_print_urls_and_number_conditional_notice(self):
+  c=context();c.update(hennepin_packet=True,has_felony=True)
+  text,doc=render('Application_for_name_change_next_steps.docx',c)
+  headings=[p.text for p in doc.paragraphs if p.style.name=='Heading 1']
+  self.assertEqual([h.split('.')[0] for h in headings],['1','2','3','4','5','6'])
+  self.assertIn('3. Give the required notice',headings)
+  self.assertIn('court’s separate document, Instructions - Name Change Applicants',text)
+  for link in doc.element.xpath('.//w:hyperlink'):
+   url=doc.part.rels[link.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id')].target_ref
+   visible=''.join(link.xpath('.//w:t/text()'))
+   self.assertIn('('+url+')',visible)
+ def test_unknown_parent_address_does_not_direct_delivery_to_known_address(self):
+  c=context();c.update(parental_notice_needed=True,parent_address_known=False,parent_service_method_active='personal_service')
+  text,_=render('Application_for_name_change_next_steps.docx',c)
+  self.assertIn('wait for an order before arranging publication',text)
+  self.assertNotIn('Personal service means delivery by hand',text)
+  self.assertNotIn('Children’s other parent: Fill in',text)
+ def test_divorce_exception_does_not_ask_for_missing_release(self):
+  c=context();c.update(release_people=[],users1_divorced_seeking_change_to_legal_name_on_birth_certificate=True)
+  text,_=render('Application_for_name_change_next_steps.docx',c)
+  self.assertIn('File certified copies of your birth certificate',text)
+  self.assertNotIn('Check or sign one Criminal History Check Release',text)
  def test_hennepin_guide_and_local_mail_deadline_are_county_specific(self):
   for county in ['Hennepin','Ramsey']:
    with self.subTest(county=county):
