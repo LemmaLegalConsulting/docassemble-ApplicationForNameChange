@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-11",
+  "main_commit": "2897a06dcc6427615d5e6fd8ef4c52560b4484c7",
+  "hosted_main_scenarios_passed": 58,
+  "workflow_run": 48815041579,
+  "artifact_id": 16543503669,
+  "example_documents": 12,
+  "source_pdf_bytes_preserved": true,
+  "all_sample_pages_visually_reviewed": true,
+  "checklist_pages": 1,
+  "child_date_verified": "01/02/2010",
+  "final_application_and_fee_pdfs_flattened": true,
+  "review_site": "https://mn-name-change-client-review-2026.lemma-legal-1113.chatgpt.site",
+  "site_deployment": "appgdep_6b1c2b4114c481919b23c891aba7cc09",
+  "site_publication": "succeeded",
+  "site_audience_unchanged": true,
+  "review_page_checks": [
+    "320px layout without horizontal overflow",
+    "Keyboard skip link and visible focus",
+    "Feedback retained after reload",
+    "Downloaded response contains current date/commit and fictional answers",
+    "ZIP download and all 18 local links verified"
+  ],
+  "usability_limitations": [
+    "In-app local interview showed session/page-expiry resets; the independent isolated Chromium rerun completed successfully without suppressing errors",
+    "Physical-device and full screen-reader testing not performed"
+  ],
+  "pending_client_decisions": [
+    "Felony service methods and Combined affidavit party labels",
+    "Approved Hennepin certified-mail affidavit",
+    "Client approval and production hosting/support"
+  ],
+  "responsive_usability": {
+    "status": "passed",
+    "scenarios_passed": 3,
+    "steps_passed": 75,
+    "screen_observations": 103,
+    "widths_css_pixels": [
+      320,
+      390
+    ],
+    "horizontal_overflow_findings": 0,
+    "unlabelled_form_controls": 0,
+    "keyboard_navigation_exercised": true,
+    "coverage": [
+      "Adult edit and re-signing",
+      "Hennepin family distinct signatures and separate orders",
+      "Spouse signatures and confidential fee request"
+    ],
+    "evidence": ".alkiln-artifacts/client-ready-2026-12-11/responsive-final"
+  },
+  "client_review_signoff": "Ready for client review of the supported scope; not public-launch or full accessibility approval"
+}

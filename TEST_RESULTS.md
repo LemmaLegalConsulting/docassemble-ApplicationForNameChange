@@ -1,3 +1,15 @@
+## December 11, 2026: Mobile usability rerun completed
+
+The clean isolated Chromium rerun completed: **3 scenarios and all 75 steps passed**. Covered adult requested-name edits/re-signing, Hennepin parent/child signature choices and separate orders, and spouse signing with a confidential fee request. Audited **103 screen observations at 320px and 390px**, with zero horizontal-overflow findings and zero unlabeled observed form controls. Keyboard Tab navigation reached the review/edit and document controls in each scenario; PDF download assertions passed. Raw evidence remains ignored in .alkiln-artifacts/client-ready-2026-12-11/responsive-final.
+
+This supersedes the pending responsive-run status below. The earlier engine-restart interruption remains preserved, and in-app browser session resets were not suppressed or called fixed. The independently completed rerun supports client review of the current scope. Physical-device and full screen-reader/tagged-PDF evaluation, remaining court service confirmations, production hosting/support and client launch approval remain separate. See validation/client-review-ready.json for the consolidated record.
+
+## December 11, 2026: Merged-main client review refresh
+
+Both main workflows passed after PR #12 merged; all 58 hosted ALKiln scenarios passed on 2897a06 (run 48815041579). Refreshed all three fictional examples from that exact passing artifact and preserved all 12 source PDFs byte-for-byte. Verified flattened application/fee downloads, the numeric child DOB, one-page fillable checklist, every local link and download. Rendered and visually inspected every sample page plus the checklist and official blank service supplement. Updated the existing review site without changing its audience. See validation/client-review-ready.json for provenance and deployment.
+
+The review page passed a 320px layout check, keyboard skip/focus checks, feedback persistence and response/ZIP downloads. The in-app local interview repeatedly showed session/page-expiry resets. An independent Docker mobile audit was interrupted by another agent restarting the engine, with a 504 page in its partial report; it is not a passing usability run. Preserved that report and started a clean isolated rerun at 320/390px. Physical-device and full assistive-technology checks remain separate. No application logic was changed during this review refresh.
+
 ## December 10, 2026: Correct the remaining long-property regression and publish service updates
 
 The preceding full GitHub run successfully set up the server and passed validation, then passed 57 of 58 browser scenarios. Its only failure expected a final download for an oversized property description, which correctly reached native form-capacity guidance. Updated that legacy scenario to require the guidance, self-help link and blocked final application/order/release downloads. The complete 1,622-character fixture row is unchanged; no answer was shortened and no overflow pages were restored. Real native PDF tests now cover a fitting property description and an oversized description that retains its full field value while routing to guidance.

@@ -19,7 +19,7 @@ Implementation updated December 10, 2026 with client service-form feedback; pare
 | Hennepin certified-mail instructions | Known-address other parent in Hennepin | Obtain court mailing affidavit; actual mailing, delivery records, and affidavit are still required |
 | Personalized next steps | All supported routes | Review the checklist with the forms |
 
-FEE102 uses the official six-page court PDF with fillable answer fields added. Original page artwork, wording, court instructions, identifiers, and QR codes are preserved. Answers that exceed a field or row capacity appear on labeled confidential continuation pages with the applicant and court file number. It is individually downloadable and excluded from the combined public court bundle. Other documents may also contain sensitive information; follow the court's filing classifications.
+FEE102 uses the official six-page court PDF with native answer bindings. Original page artwork, wording, court instructions, identifiers, and QR codes are preserved. The final application and fee PDFs are flattened; internal previews retain fields for review/signature checks. No continuation pages are generated. Full answers that exceed field or row capacity lead to correction/self-help guidance before final downloads. The fee request is individually downloadable and excluded from the combined public court bundle. Other documents may also contain sensitive information; follow the court's filing classifications.
 
 ## LHI comparison actually performed
 
@@ -40,7 +40,7 @@ Archived originals, retrieval dates, URLs, and SHA-256 hashes are in `reference/
 ## Boundaries still needing work
 
 - Minor-only applications use a separate court packet (NAM202); this adult interview provides a referral. Prior-granted-name birth-record replacement in an existing case (NAM113/114) is not implemented.
-- Multiple non-applicant parents and more than five requested child names/felony rows still need automated sheets and per-person notice handling. NAM102 now generates full-value continuation pages for text that cannot fit at 9 points, plus individual manual signature blocks for included children age 14 or older. These supplements need the same court/client acceptance review as the packet.
+- Multiple non-applicant parents and requests exceeding the original forms' row or signature capacity are outside supported automation. The application retains fixed 10-point text and its original pages/signature spaces. Full answers are preserved and routed to correction/self-help guidance; no automated sheets, continuation pages or extra minor-signature blocks are added.
 - Hennepin's certified-mail affidavit is not generated; NAM205 must not be used as mailing proof. Confirm the prepared individual orders and local service workflow with court/client reviewers.
 - Publication newspaper notices/proof, contested objections, and repeat inmate constitutional-right cases are not automated. Felony packets include the official blank Affidavit of Service - Combined at the client's request, pending further court confirmation of the applicable service workflow. It does not establish that any method is authorized or service occurred; delivery facts/signatures remain for the actual server afterward. Judicial approval and actual completed service cannot be prefilled.
 - The unidentified-parent route uses a conservative confirmation of all four Hennepin guide conditions; local court review still controls notice.
